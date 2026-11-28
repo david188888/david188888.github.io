@@ -67,6 +67,15 @@ const selectorFixtures = {
     },
     getHomeInternships: [
       {
+        id: "iosf-ventures-ai-investment",
+        time: "Nov 2026 - Present",
+        title: "IOSF Ventures · AI Investment Intern",
+        meta: "Shenzhen, China",
+        description:
+          "AI-frontier research and investment support at IOSF Ventures, the AI arm of IOSG Ventures: mapping the compute, agent-infrastructure, and agent-application layers, and testing those theses through company due diligence, founder calls, and investment memos.",
+        works: [],
+      },
+      {
         id: "z-potentials-research",
         time: "Oct 2026 - Present",
         title: "Z Potentials · Intern",
@@ -106,6 +115,11 @@ const selectorFixtures = {
       },
     ],
     getCvInternships: [
+      {
+        id: "iosf-ventures-ai-investment",
+        role: "IOSF Ventures · AI Investment Intern",
+        detail: "Shenzhen, China · Nov 2026 - Present",
+      },
       {
         id: "z-potentials-research",
         role: "Z Potentials · Intern",
@@ -295,6 +309,15 @@ const selectorFixtures = {
     },
     getHomeInternships: [
       {
+        id: "iosf-ventures-ai-investment",
+        time: "2026 年 11 月 - 至今",
+        title: "IOSF Ventures · AI 投资实习生",
+        meta: "中国深圳",
+        description:
+          "在 IOSF Ventures（IOSG Ventures 旗下 AI 前沿基金）参与行业研究与投资支持：梳理算力、Agent 基础设施与 Agent 应用三层的机会，并通过公司尽职调查、创始人访谈与投资备忘录检验判断。",
+        works: [],
+      },
+      {
         id: "z-potentials-research",
         time: "2026 年 10 月 - 至今",
         title: "Z Potentials · 实习生",
@@ -330,6 +353,11 @@ const selectorFixtures = {
       },
     ],
     getCvInternships: [
+      {
+        id: "iosf-ventures-ai-investment",
+        role: "IOSF Ventures · AI 投资实习生",
+        detail: "中国深圳 · 2026 年 11 月 - 至今",
+      },
       {
         id: "z-potentials-research",
         role: "Z Potentials · 实习生",

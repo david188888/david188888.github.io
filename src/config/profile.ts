@@ -107,6 +107,17 @@ export const educationRecords: readonly EducationRecord[] = [
 
 export const internshipRecords: readonly InternshipRecord[] = [
   {
+    id: "iosf-ventures-ai-investment",
+    period: { en: "Nov 2026 - Present", zh: "2026 年 11 月 - 至今" },
+    company: { en: "IOSF Ventures", zh: "IOSF Ventures" },
+    role: { en: "AI Investment Intern", zh: "AI 投资实习生" },
+    location: { en: "Shenzhen, China", zh: "中国深圳" },
+    description: {
+      en: "AI-frontier research and investment support at IOSF Ventures, the AI arm of IOSG Ventures: mapping the compute, agent-infrastructure, and agent-application layers, and testing those theses through company due diligence, founder calls, and investment memos.",
+      zh: "在 IOSF Ventures（IOSG Ventures 旗下 AI 前沿基金）参与行业研究与投资支持：梳理算力、Agent 基础设施与 Agent 应用三层的机会，并通过公司尽职调查、创始人访谈与投资备忘录检验判断。",
+    },
+  },
+  {
     id: "z-potentials-research",
     period: { en: "Oct 2026 - Present", zh: "2026 年 10 月 - 至今" },
     company: { en: "Z Potentials", zh: "Z Potentials" },

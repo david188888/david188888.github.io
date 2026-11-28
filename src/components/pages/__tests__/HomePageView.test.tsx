@@ -112,7 +112,7 @@ describe("HomePageView", () => {
       expect(html).toContain(`href="${record.reportUrl}"`);
       expect(existsSync(`public${record.reportUrl}`)).toBe(true);
     });
-    expect(html).toContain("开放战略研究 / 科技VC实习机会");
+    expect(html).toContain("目前在 IOSF Ventures（IOSG）做 AI 前沿投资研究");
     expect(html).toContain("行业分析和洞察与个人网站 · © 2026");
   });
 
@@ -148,8 +148,8 @@ describe("HomePageView", () => {
 
     const summary =
       locale === "zh"
-        ? "我具备软件工程与数据科学的教育背景，并同时关注技术如何走向产品与商业化，以及这些变化如何沿产业链重新分配价值。"
-        : "I have a background in software engineering and data science. I focus on how technology translates into products and commercialization, as well as how these changes redistribute value across the industry chain.";
+        ? "我在 AI 研究与早期投资之间工作：研究前沿技术如何走向产品与商业化，以及这些变化如何沿产业链重新分配价值。"
+        : "I work between AI research and early-stage investing: how frontier technology becomes products and commercialization, and how that shift redistributes value along the industry chain.";
     expect(html).toContain(summary);
     expect(html).not.toContain("语音语言模型 · 安全与隐私");
     expect(html).not.toContain("AI 产业链研究");

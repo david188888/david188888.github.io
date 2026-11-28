@@ -73,9 +73,9 @@ const homeCopy: Record<Locale, HomeCopy> = {
     profileGreeting: "Hi",
     profileIntroduction: ", I'm ",
     profileSummary:
-      "I have a background in software engineering and data science. I focus on how technology translates into products and commercialization, as well as how these changes redistribute value across the industry chain.",
+      "I work between AI research and early-stage investing: how frontier technology becomes products and commercialization, and how that shift redistributes value along the industry chain.",
     links: { cv: "View CV", github: "GitHub", googleScholar: "Google Scholar", email: "Contact me" },
-    profileFoot: "Open to strategy research / technology VC internships",
+    profileFoot: "AI Investment Intern at IOSF Ventures (IOSG)",
     featureLabel: "Industry Memos · Latest memo",
     fallbackCta: "Browse all Industry Memos",
     lensSteps: [
@@ -99,7 +99,7 @@ const homeCopy: Record<Locale, HomeCopy> = {
     educationDescription: "Academic training in software engineering and data science.",
     coursesLabel: "Coursework",
     experienceTitle: "Experience",
-    experienceDescription: "Research translated into production speech systems.",
+    experienceDescription: "AI-frontier investment research, plus production speech systems.",
     researchTitle: "Selected Research",
     researchDescription: "Speech-language-model safety, privacy, and spoken dialogue intelligence.",
     paperLabel: "Read the paper ↗",
@@ -121,9 +121,9 @@ const homeCopy: Record<Locale, HomeCopy> = {
     profileGreeting: "你好",
     profileIntroduction: "，我叫",
     profileSummary:
-      "我具备软件工程与数据科学的教育背景，并同时关注技术如何走向产品与商业化，以及这些变化如何沿产业链重新分配价值。",
+      "我在 AI 研究与早期投资之间工作：研究前沿技术如何走向产品与商业化，以及这些变化如何沿产业链重新分配价值。",
     links: { cv: "查看简历", github: "GitHub", googleScholar: "Google Scholar", email: "联系我" },
-    profileFoot: "开放战略研究 / 科技VC实习机会",
+    profileFoot: "目前在 IOSF Ventures（IOSG）做 AI 前沿投资研究",
     featureLabel: "行业思考 · 最新文章",
     fallbackCta: "查看全部行业思考",
     lensSteps: [
@@ -135,7 +135,7 @@ const homeCopy: Record<Locale, HomeCopy> = {
     educationDescription: "软件工程与数据科学方向的学习经历。",
     coursesLabel: "主修课程",
     experienceTitle: "实习经历",
-    experienceDescription: "将语音研究转化为生产系统与低时延应用。",
+    experienceDescription: "AI 前沿方向的投资研究，以及生产级语音系统研发。",
     researchTitle: "论文研究",
     researchDescription: "围绕语音语言模型安全、隐私与语音对话智能的研究。",
     paperLabel: "阅读论文 ↗",
