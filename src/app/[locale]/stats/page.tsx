@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { authorConfig } from "@/config/author";
 import { StatsPageView } from "@/components/pages/StatsPageView";
+import { buildPageTitleDirectory } from "@/lib/analytics/site-pages";
 import { isLocale, locales } from "@/i18n/locales";
 import { getMessages } from "@/i18n/messages";
 
@@ -32,5 +33,6 @@ export default async function LocaleStatsPage({ params }: LocaleStatsPageProps) 
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  return <StatsPageView locale={locale} />;
+  const pageTitles = buildPageTitleDirectory();
+  return <StatsPageView locale={locale} pageTitles={pageTitles} />;
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { defaultLocale } from "@/i18n/locales";
 import { StatsPageView } from "@/components/pages/StatsPageView";
 import { authorConfig } from "@/config/author";
+import { buildPageTitleDirectory } from "@/lib/analytics/site-pages";
 import { getMessages } from "@/i18n/messages";
 
 const { stats } = getMessages(defaultLocale).pages;
@@ -13,5 +14,6 @@ export const metadata: Metadata = {
 };
 
 export default function StatsPage() {
-  return <StatsPageView locale={defaultLocale} />;
+  const pageTitles = buildPageTitleDirectory();
+  return <StatsPageView locale={defaultLocale} pageTitles={pageTitles} />;
 }

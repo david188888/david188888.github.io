@@ -9,15 +9,19 @@ import {
 } from "@/lib/auth/author";
 import { defaultLocale, type Locale } from "@/i18n/locales";
 import { getMessages } from "@/i18n/messages";
+import type { PageTitleDirectory } from "@/lib/analytics/page-titles";
 import { StatsDashboard } from "@/components/analytics/StatsDashboard";
 import { BrowserExclusionControl } from "@/components/analytics/BrowserExclusionControl";
+import styles from "@/components/analytics/StatsDashboard.module.css";
 
 interface StatsPageViewProps {
   locale?: Locale;
+  pageTitles?: PageTitleDirectory;
 }
 
-export function StatsPageView({ locale = defaultLocale }: StatsPageViewProps) {
+export function StatsPageView({ locale = defaultLocale, pageTitles = {} }: StatsPageViewProps) {
   const { stats } = getMessages(locale).pages;
+  const en = locale === "en";
   const [authenticated, setAuthenticated] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -48,50 +52,82 @@ export function StatsPageView({ locale = defaultLocale }: StatsPageViewProps) {
   }
 
   return (
-    <main className="min-h-screen px-5 py-10 sm:px-8">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <header>
-          <h1 className="mt-0 text-3xl font-serif">{stats.dashboardTitle}</h1>
-          <p className="text-sm text-[var(--global-text-color-light)] break-words">
-            {stats.analyticsFor}
-          </p>
-        </header>
+    <main className={styles.shell}>
+      <div className={styles.inner}>
+        <StatsDashboard
+          locale={locale}
+          pageTitles={pageTitles}
+          settingsAnchorId="stats-settings"
+        />
 
-        <BrowserExclusionControl locale={locale} />
-        <StatsDashboard locale={locale} />
+        <details id="stats-settings" className={styles.settingsDetails}>
+          <summary className={styles.settingsSummary}>
+            <span>
+              {en
+                ? "Settings · Browser exclusion, data methodology & author tools"
+                : "设置 · 排除本机访问、统计口径说明与作者批注工具"}
+            </span>
+            <span>▾</span>
+          </summary>
 
-        <details className="border-t border-[var(--global-border-color)] pt-5">
-          <summary className="cursor-pointer text-sm text-[var(--global-text-color-light)]">{stats.authorToolsTitle}</summary>
-          <p className="mt-3 text-sm text-[var(--global-text-color-light)]">{stats.authorToolsDescription}</p>
-          {authenticated ? (
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
-              <p>{stats.authorToolsUnlocked}</p>
-              <button onClick={handleLogout} className="text-[var(--global-link-color)] underline">{stats.signOut}</button>
+          <div className={styles.settingsBody}>
+            <BrowserExclusionControl locale={locale} />
+
+            <div className={styles.settingBlock}>
+              <h3 className={styles.settingTitle}>{stats.coverageTitle}</h3>
+              <p className={styles.settingDesc}>{stats.coverageDescription}</p>
+              <p className={styles.settingHint}>{stats.dataNote}</p>
             </div>
-          ) : (
-            <form onSubmit={handleLogin} className="mt-4 max-w-sm flex flex-col gap-3">
-              <label htmlFor="stats-username" className="text-sm">{stats.username}</label>
-              <input
-                id="stats-username"
-                type="text"
-                autoComplete="username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[var(--global-bg-color)] border border-[var(--global-dark-border-color)]"
-              />
-              <label htmlFor="stats-password" className="text-sm">{stats.password}</label>
-              <input
-                id="stats-password"
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-[var(--global-bg-color)] border border-[var(--global-dark-border-color)]"
-              />
-              {error && <p role="alert" className="text-red-400 text-sm">{error}</p>}
-              <button type="submit" className="py-2 px-4 rounded-lg border border-[var(--global-dark-border-color)] font-medium">{stats.signIn}</button>
-            </form>
-          )}
+
+            <div className={styles.settingBlock}>
+              <h3 className={styles.settingTitle}>{stats.authorToolsTitle}</h3>
+              <p className={styles.settingDesc}>{stats.authorToolsDescription}</p>
+
+              {authenticated ? (
+                <div className={styles.settingRow}>
+                  <p className={styles.settingDesc}>{stats.authorToolsUnlocked}</p>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className={styles.btnSecondary}
+                  >
+                    {stats.signOut}
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleLogin} className={styles.authForm}>
+                  <div className={styles.fieldGroup}>
+                    <label htmlFor="stats-username">{stats.username}</label>
+                    <input
+                      id="stats-username"
+                      type="text"
+                      autoComplete="username"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                    />
+                  </div>
+                  <div className={styles.fieldGroup}>
+                    <label htmlFor="stats-password">{stats.password}</label>
+                    <input
+                      id="stats-password"
+                      type="password"
+                      autoComplete="current-password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
+                  </div>
+                  <button type="submit" className={styles.btnSecondary}>
+                    {stats.signIn}
+                  </button>
+                  {error && (
+                    <p role="alert" className={styles.notice}>
+                      {error}
+                    </p>
+                  )}
+                </form>
+              )}
+            </div>
+          </div>
         </details>
       </div>
     </main>

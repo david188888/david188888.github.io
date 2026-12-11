@@ -1,0 +1,258 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.titleRow h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--stats-text);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.75rem;
+  color: var(--stats-muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.dotViews {
+  background: var(--stats-accent);
+}
+
+.dotUsers {
+  background: var(--stats-accent-2);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--stats-subtle-bg);
+  border: 1px solid var(--stats-border);
+}
+
+.segmented button {
+  padding: 0.3rem 0.65rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--stats-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.segmented button:hover {
+  color: var(--stats-text);
+}
+
+.segmented button.segActive {
+  background: var(--stats-card-bg);
+  color: var(--stats-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.chartStage {
+  position: relative;
+  width: 100%;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.axisBase {
+  stroke: var(--stats-border);
+  stroke-width: 1;
+}
+
+.gridLine {
+  stroke: var(--stats-border);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.axisLabel {
+  fill: var(--stats-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewsLine {
+  fill: none;
+  stroke: var(--stats-accent);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.usersLine {
+  fill: none;
+  stroke: var(--stats-accent-2);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.viewsPoint,
+.viewsPointActive {
+  fill: var(--stats-accent);
+  stroke: var(--stats-card-bg);
+  stroke-width: 2;
+}
+
+.usersPoint,
+.usersPointActive {
+  fill: var(--stats-accent-2);
+  stroke: var(--stats-card-bg);
+  stroke-width: 2;
+}
+
+.crosshair {
+  stroke: var(--stats-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.65;
+}
+
+.crosshairGroup {
+  pointer-events: none;
+}
+
+.tooltip {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 10;
+  min-width: 148px;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  background: var(--stats-tooltip-bg);
+  border: 1px solid var(--stats-border-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.tooltipDate {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--stats-muted);
+  margin-bottom: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipRows {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  font-size: 0.78rem;
+  color: var(--stats-text);
+}
+
+.tooltipLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--stats-muted);
+}
+
+.tooltipRow strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.tableDetails {
+  border-top: 1px solid var(--stats-border);
+  padding-top: 0.65rem;
+}
+
+.tableDetails summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--stats-muted);
+  user-select: none;
+}
+
+.tableDetails summary:hover {
+  color: var(--stats-text);
+}
+
+.tableScroll {
+  max-height: 240px;
+  overflow-y: auto;
+  margin-top: 0.5rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--stats-border);
+  text-align: left;
+}
+
+.table th {
+  color: var(--stats-muted);
+  font-weight: 500;
+}
+
+.table td:not(:first-child),
+.table th:not(:first-child) {
+  text-align: right;
+}
+
+.empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--stats-muted);
+  font-size: 0.85rem;
+}
