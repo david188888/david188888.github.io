@@ -66,20 +66,6 @@ export const publicationCategoryOrder: readonly PublicationCategory[] = [
 
 export const educationRecords: readonly EducationRecord[] = [
   {
-    id: "scnu-beng",
-    period: { en: "Bachelor's Degree", zh: "本科" },
-    institution: { en: "South China Normal University", zh: "华南师范大学" },
-    degree: { en: "B.Eng. in Software Engineering", zh: "软件工程工学学士（双学位）" },
-    description: { en: "Overall GPA: 4.06.", zh: "综合 GPA：4.06" },
-    courses: [
-      { name: { en: "Python Data Analysis and Applications", zh: "Python程序设计基础" }, score: 99 },
-      { name: { en: "Software Process and Management", zh: "软件过程与管理" }, score: 95 },
-      { name: { en: "Probability Theory and Mathematical Statistics", zh: "自然语言处理" }, score: 99 },
-      { name: { en: "Data Structures and Algorithms", zh: "数据挖掘与可视化" }, score: 99 },
-    ],
-    cvSupplement: { en: "GPA: 4.06", zh: "GPA：4.06" },
-  },
-  {
     id: "cuhksz-msc-data-science",
     period: { en: "September 2026 — June 2028", zh: "2026 年 9 月 — 2028 年 6 月" },
     institution: {
@@ -102,6 +88,20 @@ export const educationRecords: readonly EducationRecord[] = [
         zh: "香港中文大学（深圳）· 数据科学理学硕士",
       },
     },
+  },
+  {
+    id: "scnu-beng",
+    period: { en: "Bachelor's Degree", zh: "本科" },
+    institution: { en: "South China Normal University", zh: "华南师范大学" },
+    degree: { en: "B.Eng. in Software Engineering", zh: "软件工程工学学士（双学位）" },
+    description: { en: "Overall GPA: 4.06.", zh: "综合 GPA：4.06" },
+    courses: [
+      { name: { en: "Python Data Analysis and Applications", zh: "Python程序设计基础" }, score: 99 },
+      { name: { en: "Software Process and Management", zh: "软件过程与管理" }, score: 95 },
+      { name: { en: "Probability Theory and Mathematical Statistics", zh: "自然语言处理" }, score: 99 },
+      { name: { en: "Data Structures and Algorithms", zh: "数据挖掘与可视化" }, score: 99 },
+    ],
+    cvSupplement: { en: "GPA: 4.06", zh: "GPA：4.06" },
   },
 ];
 
@@ -194,7 +194,7 @@ export const publicationRecords: readonly PublicationRecord[] = [
       label: { en: "Demo page", zh: "演示页面" },
     },
     category: "conferences",
-    venue: { en: "NeurIPS 2026 · Under Review", zh: "NeurIPS 2026 · 审稿中" },
+    venue: { en: "IEEE/ACM TASLP · Journal", zh: "IEEE/ACM TASLP · 期刊" },
     authorship: { en: "Second author", zh: "第二作者" },
     title: {
       en: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",

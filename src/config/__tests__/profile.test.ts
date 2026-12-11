@@ -22,19 +22,6 @@ const selectorFixtures = {
   en: {
     getHomeEducation: [
       {
-        id: "scnu-beng",
-        time: "Bachelor's Degree",
-        title: "South China Normal University",
-        meta: "B.Eng. in Software Engineering",
-        description: "Overall GPA: 4.06.",
-        courses: [
-          { name: "Python Data Analysis and Applications", score: 99 },
-          { name: "Software Process and Management", score: 95 },
-          { name: "Probability Theory and Mathematical Statistics", score: 99 },
-          { name: "Data Structures and Algorithms", score: 99 },
-        ],
-      },
-      {
         id: "cuhksz-msc-data-science",
         time: "September 2026 — June 2028",
         title: "The Chinese University of Hong Kong, Shenzhen",
@@ -48,17 +35,30 @@ const selectorFixtures = {
           { name: "Blockchain" },
         ],
       },
-    ],
-    getCvEducation: [
       {
         id: "scnu-beng",
-        school: "South China Normal University",
-        detail: "B.Eng. in Software Engineering · GPA: 4.06",
+        time: "Bachelor's Degree",
+        title: "South China Normal University",
+        meta: "B.Eng. in Software Engineering",
+        description: "Overall GPA: 4.06.",
+        courses: [
+          { name: "Python Data Analysis and Applications", score: 99 },
+          { name: "Software Process and Management", score: 95 },
+          { name: "Probability Theory and Mathematical Statistics", score: 99 },
+          { name: "Data Structures and Algorithms", score: 99 },
+        ],
       },
+    ],
+    getCvEducation: [
       {
         id: "cuhksz-msc-data-science",
         school: "The Chinese University of Hong Kong, Shenzhen",
         detail: "M.Sc. in Data Science · September 2026 — June 2028",
+      },
+      {
+        id: "scnu-beng",
+        school: "South China Normal University",
+        detail: "B.Eng. in Software Engineering · GPA: 4.06",
       },
     ],
     getIncomingEducation: {
@@ -149,7 +149,7 @@ const selectorFixtures = {
       },
       {
         id: "voxsafebench",
-        venue: "NeurIPS 2026 · Under Review",
+        venue: "IEEE/ACM TASLP · Journal",
         authorship: "Second author",
         title: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
         description:
@@ -190,7 +190,7 @@ const selectorFixtures = {
         id: "voxsafebench",
         title: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
         permalink: "https://arxiv.org/abs/2604.14548",
-        venue: "NeurIPS 2026 · Under Review",
+        venue: "IEEE/ACM TASLP · Journal",
         date: "2026-04-01",
         excerpt: "Second author.",
         paperUrl: "https://arxiv.org/abs/2604.14548",
@@ -230,7 +230,7 @@ const selectorFixtures = {
         id: "voxsafebench",
         title: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
         permalink: "https://arxiv.org/abs/2604.14548",
-        venue: "NeurIPS 2026 · Under Review",
+        venue: "IEEE/ACM TASLP · Journal",
         date: "2026-04-01",
         excerpt:
           "Introduced a benchmark for evaluating social alignment in speech language models across safety, fairness, and privacy dimensions; second author.",
@@ -264,19 +264,6 @@ const selectorFixtures = {
   zh: {
     getHomeEducation: [
       {
-        id: "scnu-beng",
-        time: "本科",
-        title: "华南师范大学",
-        meta: "软件工程工学学士（双学位）",
-        description: "综合 GPA：4.06",
-        courses: [
-          { name: "Python程序设计基础", score: 99 },
-          { name: "软件过程与管理", score: 95 },
-          { name: "自然语言处理", score: 99 },
-          { name: "数据挖掘与可视化", score: 99 },
-        ],
-      },
-      {
         id: "cuhksz-msc-data-science",
         time: "2026 年 9 月 — 2028 年 6 月",
         title: "香港中文大学（深圳）",
@@ -290,17 +277,30 @@ const selectorFixtures = {
           { name: "区块链" },
         ],
       },
-    ],
-    getCvEducation: [
       {
         id: "scnu-beng",
-        school: "华南师范大学",
-        detail: "软件工程工学学士（双学位） · GPA：4.06",
+        time: "本科",
+        title: "华南师范大学",
+        meta: "软件工程工学学士（双学位）",
+        description: "综合 GPA：4.06",
+        courses: [
+          { name: "Python程序设计基础", score: 99 },
+          { name: "软件过程与管理", score: 95 },
+          { name: "自然语言处理", score: 99 },
+          { name: "数据挖掘与可视化", score: 99 },
+        ],
       },
+    ],
+    getCvEducation: [
       {
         id: "cuhksz-msc-data-science",
         school: "香港中文大学（深圳）",
         detail: "数据科学理学硕士 · 2026 年 9 月 — 2028 年 6 月",
+      },
+      {
+        id: "scnu-beng",
+        school: "华南师范大学",
+        detail: "软件工程工学学士（双学位） · GPA：4.06",
       },
     ],
     getIncomingEducation: {
@@ -386,7 +386,7 @@ const selectorFixtures = {
       },
       {
         id: "voxsafebench",
-        venue: "NeurIPS 2026 · 审稿中",
+        venue: "IEEE/ACM TASLP · 期刊",
         authorship: "第二作者",
         title: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
         description: "提出用于评估语音语言模型社会对齐能力的基准，覆盖安全、公平与隐私维度。",
@@ -424,7 +424,7 @@ const selectorFixtures = {
         id: "voxsafebench",
         title: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
         permalink: "https://arxiv.org/abs/2604.14548",
-        venue: "NeurIPS 2026 · 审稿中",
+        venue: "IEEE/ACM TASLP · 期刊",
         date: "2026-04-01",
         excerpt: "第二作者。",
         paperUrl: "https://arxiv.org/abs/2604.14548",
@@ -463,7 +463,7 @@ const selectorFixtures = {
         id: "voxsafebench",
         title: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
         permalink: "https://arxiv.org/abs/2604.14548",
-        venue: "NeurIPS 2026 · 审稿中",
+        venue: "IEEE/ACM TASLP · 期刊",
         date: "2026-04-01",
         excerpt: "提出用于评估语音语言模型社会对齐能力的基准，覆盖安全、公平与隐私维度；第二作者。",
         paperUrl: "https://arxiv.org/abs/2604.14548",
@@ -562,8 +562,8 @@ describe("profile content", () => {
   });
 
   it("keeps the homepage master's degree expanded while the English CV stays compact", () => {
-    expect(getHomeEducation("en")[1].meta).toBe("Master of Science in Data Science");
-    expect(getCvEducation("en")[1].detail).toBe(
+    expect(getHomeEducation("en")[0].meta).toBe("Master of Science in Data Science");
+    expect(getCvEducation("en")[0].detail).toBe(
       "M.Sc. in Data Science · September 2026 — June 2028"
     );
   });
@@ -580,8 +580,9 @@ describe("profile content", () => {
   it("throws when multiple incoming summaries are configured", () => {
     withTemporaryEducationRecords(
       [
+        educationRecords[0],
         {
-          ...educationRecords[0],
+          ...educationRecords[1],
           incomingSummary: {
             label: { en: "Incoming 2025", zh: "2025 年入学" },
             value: {
@@ -590,7 +591,6 @@ describe("profile content", () => {
             },
           },
         },
-        educationRecords[1],
       ],
       () => {
         expect(() => getIncomingEducation("en")).toThrowError(

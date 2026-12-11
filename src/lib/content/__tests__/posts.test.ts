@@ -11,8 +11,8 @@ describe("getOpeningParagraphHtml", () => {
       .toBe(`<strong>My judgment.</strong> ${"Supporting reasoning. ".repeat(30).trim()}`);
   });
 
-  it("skips headings, notes, code, diagrams and lists before the first body paragraph", () => {
-    const body = "## Heading\n\n^[Margin note]\n\n```text\nExample\n```\n\n<figure>Diagram</figure>\n\n- List item\n\nOpening **argument**.\n\nNext paragraph.";
+  it("skips headings, notes, italic prefatory disclaimers, code, diagrams and lists before the first body paragraph", () => {
+    const body = "## Heading\n\n*Prefatory note or disclaimer.*\n\n^[Margin note]\n\n```text\nExample\n```\n\n<figure>Diagram</figure>\n\n- List item\n\nOpening **argument**.\n\nNext paragraph.";
     expect(getOpeningParagraphHtml(body)).toBe("Opening <strong>argument</strong>.");
   });
 

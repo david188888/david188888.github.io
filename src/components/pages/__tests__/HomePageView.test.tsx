@@ -25,7 +25,7 @@ import { HomePageView } from "../HomePageView";
 import { TradingAgentsPageView } from "../TradingAgentsPageView";
 import HomePage from "@/app/page";
 
-const sectionOrder = ["education", "experience", "research", "projects", "contact"];
+const sectionOrder = ["experience", "research", "education", "projects", "contact"];
 
 function escapeHtml(value: string) {
   return value.replaceAll("&", "&amp;");
@@ -49,7 +49,10 @@ describe("HomePageView", () => {
       expect(html.indexOf(`id="${sectionOrder[index]}"`)).toBeLessThan(html.indexOf(`id="${id}"`));
     });
     expect(html.indexOf('aria-roledescription="carousel"')).toBeLessThan(html.indexOf('class="lens-bridge"'));
-    expect(html.indexOf('class="lens-bridge"')).toBeLessThan(html.indexOf('id="education"'));
+    expect(html.indexOf('class="lens-bridge"')).toBeLessThan(html.indexOf('id="experience"'));
+    expect(html.indexOf("The Chinese University of Hong Kong, Shenzhen")).toBeLessThan(
+      html.indexOf("South China Normal University")
+    );
     expect(html).toContain("HongYu Liu");
     expect(html).toContain("South China Normal University");
     expect(html).toContain("Insta360");
@@ -98,9 +101,10 @@ describe("HomePageView", () => {
     expect(html).not.toContain("future-post");
   });
 
-  it("shows opening judgments once and offers the research demos and original competition reports", () => {
+  it("surfaces opening judgments without prefatory disclaimers and offers demos and competition reports", () => {
     const html = renderToStaticMarkup(<HomePageView locale="zh" />);
-    expect(html).toContain("调用增长不会自动让所有扩产方获利。</strong>");
+    expect(html).toContain("取代原先由搜索、应用商店和电商平台掌握的分发位置");
+    expect(html).not.toContain("本文改写自我申请");
     expect(html).not.toContain("摘自本文");
     expect(html).not.toContain("推理中的 Prefill 处理输入");
     expect(html).toContain("项目与演示 ↗");
@@ -112,7 +116,10 @@ describe("HomePageView", () => {
       expect(html).toContain(`href="${record.reportUrl}"`);
       expect(existsSync(`public${record.reportUrl}`)).toBe(true);
     });
-    expect(html).toContain("目前在 IOSF Ventures（IOSG）做 AI 前沿投资研究");
+    expect(html).toContain("IOSF Ventures");
+    expect(html).not.toContain("IOSF Ventures (IOSG)");
+    expect(html).toContain("当前开放机会");
+    expect(html).not.toContain("现任 · Present");
     expect(html).toContain("行业分析和洞察与个人网站 · © 2026");
   });
 
@@ -139,33 +146,43 @@ describe("HomePageView", () => {
     postLinks.slice(1).forEach((href) => {
       expect(html).toContain(`href="${href}" class="slide-link" tabindex="-1"`);
     });
-    expect(html).not.toContain("Read the full article");
-    expect(html).not.toContain('class="read"');
+    expect(html).toContain("Read full memo");
+    expect(html).toContain(`Browse all ${posts.length} memos`);
+    expect(html).toContain('href="/en/insights/"');
   });
 
-  it.each(["en", "zh"] as const)("leads with the confirmed profile positioning for %s", (locale) => {
+  it.each(["en", "zh"] as const)("leads with the Scheme A positioning and key signals for %s", (locale) => {
     const html = renderToStaticMarkup(<HomePageView locale={locale} />);
 
-    const summary =
-      locale === "zh"
-        ? "我在 AI 研究与早期投资之间工作：研究前沿技术如何走向产品与商业化，以及这些变化如何沿产业链重新分配价值。"
-        : "I work between AI research and early-stage investing: how frontier technology becomes products and commercialization, and how that shift redistributes value along the industry chain.";
-    expect(html).toContain(summary);
-    expect(html).not.toContain("语音语言模型 · 安全与隐私");
-    expect(html).not.toContain("AI 产业链研究");
-    expect(html).not.toContain("Speech-language models");
-    expect(html).not.toContain("AI supply-chain research");
+    expect(html).not.toContain("profile-wave");
+    expect(html).not.toContain("AI Research × Early-Stage Investing");
+    expect(html).toContain("ICLR / TASLP");
+    expect(html).not.toContain("ECAI '25 Oral");
+    if (locale === "zh") {
+      expect(html).toContain("AI 如何融入日常生活与端侧设备");
+      expect(html).toContain("当前经历");
+      expect(html).toContain("科研经历");
+      expect(html).toContain("AI &amp; Agent");
+      expect(html).toContain("多 Agent 投研系统（TradingAgents）");
+      expect(html).not.toContain("语音算法工程");
+    } else {
+      expect(html).toContain("how AI blends into everyday life and edge devices");
+      expect(html).toContain("Currently");
+      expect(html).toContain("Research");
+      expect(html).toContain("AI &amp; Agents");
+      expect(html).toContain("Multi-agent research system (TradingAgents)");
+    }
   });
 
   it("bridges the hero and the record with the three-step investment lens", () => {
     const html = renderToStaticMarkup(<HomePageView locale="zh" />);
 
-    expect(html).toContain("Investment Lens");
+    expect(html).toContain("投资与研究视角");
     expect(html).toContain("技术变化");
     expect(html).toContain("产品与商业化");
     expect(html).toContain("价值重新分配");
     expect(html.indexOf('class="home-hero-frame"')).toBeLessThan(html.indexOf('class="lens-bridge"'));
-    expect(html.indexOf('class="lens-bridge"')).toBeLessThan(html.indexOf('id="education"'));
+    expect(html.indexOf('class="lens-bridge"')).toBeLessThan(html.indexOf('id="experience"'));
   });
 
   it.each(["en", "zh"] as const)("renders every configured profile record for %s", (locale) => {
