@@ -67,7 +67,6 @@ interface HomeCopy {
   competitionsTitle: string;
   repositoryLabel: string;
   reportLabel: string;
-  closingInvite: string;
   footerNote: string;
 }
 
@@ -125,8 +124,6 @@ const homeCopy: Record<Locale, HomeCopy> = {
     competitionsTitle: "Mathematical modeling",
     repositoryLabel: "View repository ↗",
     reportLabel: "Read report (PDF) ↗",
-    closingInvite:
-      "Currently open to AI VC/CVC investing, AI product/strategy, or research internships and roles—and always happy to trade notes with founders and builders.",
     footerNote: "Industry analysis, insights and personal website · © 2026",
   },
   zh: {
@@ -181,8 +178,6 @@ const homeCopy: Record<Locale, HomeCopy> = {
     competitionsTitle: "数学建模实践",
     repositoryLabel: "查看参赛仓库 ↗",
     reportLabel: "阅读报告（PDF）↗",
-    closingInvite:
-      "目前正在寻找 AI 投资（VC / CVC）、AI 产品与战略或算法研究相关实习与工作机会；如果你在做 AI 基础设施、Agent 应用，或对同一条产业链有不同看法，也非常欢迎发邮件认识一下。",
     footerNote: "行业分析和洞察与个人网站 · © 2026",
   },
 };
@@ -557,7 +552,6 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
                 <span className="slogan-em">bet on yourself</span>
               </h2>
             </div>
-            <p className="closing-invite">{copy.closingInvite}</p>
             <div className="closing-links">
               <span className="closing-label">{links.email}</span>
               <a href={`mailto:${authorConfig.email}`}>
