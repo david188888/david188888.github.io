@@ -48,8 +48,7 @@ describe("HomePageView", () => {
     sectionOrder.slice(1).forEach((id, index) => {
       expect(html.indexOf(`id="${sectionOrder[index]}"`)).toBeLessThan(html.indexOf(`id="${id}"`));
     });
-    expect(html.indexOf('aria-roledescription="carousel"')).toBeLessThan(html.indexOf('class="lens-bridge"'));
-    expect(html.indexOf('class="lens-bridge"')).toBeLessThan(html.indexOf('id="experience"'));
+    expect(html.indexOf('aria-roledescription="carousel"')).toBeLessThan(html.indexOf('id="experience"'));
     expect(html.indexOf("The Chinese University of Hong Kong, Shenzhen")).toBeLessThan(
       html.indexOf("South China Normal University")
     );
@@ -174,15 +173,14 @@ describe("HomePageView", () => {
     }
   });
 
-  it("bridges the hero and the record with the three-step investment lens", () => {
-    const html = renderToStaticMarkup(<HomePageView locale="zh" />);
+  it("goes straight from the hero frame to the experience record without the investment lens bridge", () => {
+    const zhHtml = renderToStaticMarkup(<HomePageView locale="zh" />);
+    const enHtml = renderToStaticMarkup(<HomePageView locale="en" />);
 
-    expect(html).toContain("投资与研究视角");
-    expect(html).toContain("技术变化");
-    expect(html).toContain("产品与商业化");
-    expect(html).toContain("价值重新分配");
-    expect(html.indexOf('class="home-hero-frame"')).toBeLessThan(html.indexOf('class="lens-bridge"'));
-    expect(html.indexOf('class="lens-bridge"')).toBeLessThan(html.indexOf('id="experience"'));
+    expect(zhHtml).not.toContain("lens-bridge");
+    expect(zhHtml).not.toContain("投资与研究视角");
+    expect(enHtml).not.toContain("INVESTMENT LENS");
+    expect(zhHtml.indexOf('class="home-hero-frame"')).toBeLessThan(zhHtml.indexOf('id="experience"'));
   });
 
   it.each(["en", "zh"] as const)("renders every configured profile record for %s", (locale) => {
@@ -198,6 +196,21 @@ describe("HomePageView", () => {
       });
     });
     publicationRecords.forEach((record) => expect(html).toContain(escapeHtml(record.title[locale])));
+  });
+
+  it.each(["en", "zh"] as const)("omits authorship rank and poster labels while keeping ECAI Oral in %s", (locale) => {
+    const html = renderToStaticMarkup(<HomePageView locale={locale} />);
+
+    expect(html).toContain('<span class="paper-venue is-highlight">ECAI 2025 · Oral</span>');
+    expect(html).toContain('<span class="paper-venue is-highlight">ICLR 2026</span>');
+    expect(html).toContain('<span class="paper-venue">ADMA 2025</span>');
+    expect(html).not.toContain("First author");
+    expect(html).not.toContain("Second author");
+    expect(html).not.toContain("第一作者");
+    expect(html).not.toContain("第二作者");
+    expect(html).not.toContain("· Poster");
+    expect(html).not.toContain("· 海报");
+    expect(html).not.toContain("口头报告");
   });
 
   it("renders course scores as separate accessible badges", () => {

@@ -38,12 +38,6 @@ interface SignalRowCopy {
   secondary?: string;
 }
 
-interface LensStepCopy {
-  no: string;
-  name: string;
-  desc: string;
-}
-
 interface HomeCopy {
   profileSummary: string;
   signals: readonly SignalRowCopy[];
@@ -53,9 +47,6 @@ interface HomeCopy {
   availabilityBody: string;
   featureLabel: string;
   fallbackCta: string;
-  lensKicker: string;
-  lensSub: string;
-  lensSteps: readonly LensStepCopy[];
   experienceTitle: string;
   experienceDescription: string;
   currentBadge: string;
@@ -113,25 +104,6 @@ const homeCopy: Record<Locale, HomeCopy> = {
       "VC / CVC investment research, AI product & strategy roles, and conversations with builders.",
     featureLabel: "Industry Memos · Latest memo",
     fallbackCta: "Browse all Industry Memos",
-    lensKicker: "INVESTMENT LENS",
-    lensSub: "Three questions I stress-test across every technology and company.",
-    lensSteps: [
-      {
-        no: "01",
-        name: "Technology Shift",
-        desc: "What capability, cost structure, or interaction model has changed structurally?",
-      },
-      {
-        no: "02",
-        name: "Product & Commercialization",
-        desc: "How does it enter real workflows with unit economics that actually clear?",
-      },
-      {
-        no: "03",
-        name: "Value Redistribution",
-        desc: "Where do bargaining power, distribution, and profit pools move along the chain?",
-      },
-    ],
     experienceTitle: "Experience",
     experienceDescription: "From production speech engineering to frontier AI venture investing.",
     currentBadge: "Present",
@@ -189,13 +161,6 @@ const homeCopy: Record<Locale, HomeCopy> = {
       "VC / CVC 投资研究、AI 产品与战略实习/全职，以及一线技术与创业交流。",
     featureLabel: "行业思考 · 最新备忘录",
     fallbackCta: "查看全部行业思考",
-    lensKicker: "投资与研究视角",
-    lensSub: "我看所有技术与公司时反复验证的三层问题。",
-    lensSteps: [
-      { no: "01", name: "技术变化", desc: "什么能力、成本或交互方式出现结构性跃迁，而不只是参数微调。" },
-      { no: "02", name: "产品与商业化", desc: "它如何进入真实工作流，单位经济能否跑通，而不是停留在 Demo。" },
-      { no: "03", name: "价值重新分配", desc: "产业链的议价权、分发位置与利润池，因此会流向哪一层玩家。" },
-    ],
     experienceTitle: "实习经历",
     experienceDescription: "从语音算法研发到 AI 前沿投资研究，在技术与资本交汇的一线做判断。",
     currentBadge: "现任",
@@ -345,24 +310,6 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
                 )}
               </div>
             </section>
-
-            <section className="lens-bridge" aria-label={locale === "zh" ? "投资视角" : "Investment lens"}>
-              <div className="lens-heading">
-                <p className="lens-kicker">{copy.lensKicker}</p>
-                <p className="lens-sub">{copy.lensSub}</p>
-              </div>
-              <ol className="lens-flow">
-                {copy.lensSteps.map((step) => (
-                  <li className="lens-step" key={step.no}>
-                    <p className="lens-no" aria-hidden="true">
-                      {step.no}
-                    </p>
-                    <p className="lens-name">{step.name}</p>
-                    <p className="lens-desc">{step.desc}</p>
-                  </li>
-                ))}
-              </ol>
-            </section>
           </div>
 
           <section id="experience" className="chapter" aria-labelledby="experience-title">
@@ -437,7 +384,6 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
                   <article className="research-row" key={paper.id}>
                     <div className="paper-meta">
                       <span className={`paper-venue${isHighlight ? " is-highlight" : ""}`}>{paper.venue}</span>
-                      <span className="authorship">{paper.authorship}</span>
                     </div>
                     <h3 className="paper-title">
                       <a href={paper.paperUrl} target="_blank" rel="noopener noreferrer">

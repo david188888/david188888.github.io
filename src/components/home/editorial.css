@@ -279,25 +279,6 @@ html[lang="en"] .ed-root .profile-signals li { grid-template-columns: 76px minma
 }
 .ed-root .availability-body { font-size: 12.5px; line-height: 1.65; color: var(--ed-body-ink); }
 
-/* ── Investment Lens ─────────────────────────────────────────────────── */
-/* A thin bridge between the hero frame and the record below, deliberately
-   lighter than a chapter. */
-.ed-root .lens-bridge {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 36px;
-  padding-block: 30px 34px;
-  border-bottom: 1px solid var(--ed-line);
-}
-.ed-root .lens-kicker { margin-bottom: 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--ed-accent-text); }
-.ed-root .lens-sub { margin-top: 8px; font-size: 12.5px; line-height: 1.7; color: var(--ed-muted); }
-.ed-root .lens-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ed-root .lens-step { position: relative; padding: 2px 28px 2px 0; }
-.ed-root .lens-step + .lens-step { padding-left: 28px; border-left: 1px solid var(--ed-line); }
-.ed-root .lens-no { margin-bottom: 7px; font-family: Georgia, var(--ed-serif); font-size: 13px; font-weight: 600; color: var(--ed-accent-text); }
-.ed-root .lens-name { margin-bottom: 6px; font-size: 15px; font-weight: 700; color: var(--ed-ink); }
-.ed-root .lens-desc { font-size: 13px; line-height: 1.72; color: var(--ed-muted); max-width: 300px; }
-
 /* ── Featured insight ─────────────────────────────────────────────────── */
 .ed-root .latest-insight-carousel { min-width: 0; flex: 1; display: flex; flex-direction: column; }
 .ed-root .carousel-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
@@ -444,6 +425,8 @@ html[lang="en"] .ed-root .profile-signals li { grid-template-columns: 76px minma
   border-top: 1px solid var(--ed-line);
   padding-block: 52px 62px;
 }
+/* Hero frame already ends with a 1px bottom border; avoid a doubled seam above Experience. */
+.ed-root .home-hero + .chapter { border-top: 0; }
 .ed-root .chapter-head { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .ed-root .chapter-head h2 { font: 500 clamp(27px, 3vw, 35px) / 1.3 var(--ed-serif); }
 .ed-root .chapter-head p { color: var(--ed-muted); font-size: 13.5px; line-height: 1.85; max-width: 19em; }
@@ -480,7 +463,6 @@ html[lang="en"] .ed-root .profile-signals li { grid-template-columns: 76px minma
 .ed-root .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 12px; line-height: 1.7; }
 .ed-root .paper-venue { padding: 2px 8px; border: 1px solid var(--ed-line); color: var(--ed-accent-text); font-weight: 600; }
 .ed-root .paper-venue.is-highlight { border-color: var(--ed-accent-text); background: color-mix(in srgb, var(--ed-accent) 6%, transparent); }
-.ed-root .paper-meta .authorship { color: var(--ed-body-ink); font-weight: 600; }
 .ed-root .paper-title { font: 500 clamp(20px, 2vw, 24px) / 1.55 var(--ed-serif); margin-top: 12px; }
 .ed-root .paper-title a:hover { color: var(--ed-accent-text); }
 .ed-root .paper-link { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--ed-accent-text); border-bottom: 1px solid var(--ed-line); padding-block: 3px; }
@@ -646,10 +628,6 @@ html[lang="en"] .ed-root .profile-signals li { grid-template-columns: 76px minma
   .ed-root .latest-insight-slide h2 { font-size: 30px; }
   .ed-root .quotation { padding: 14px 16px; }
   .ed-root .quotation p { font-size: 16px; }
-  .ed-root .lens-bridge { grid-template-columns: 1fr; gap: 18px; }
-  .ed-root .lens-flow { grid-template-columns: 1fr; }
-  .ed-root .lens-step { padding: 0; }
-  .ed-root .lens-step + .lens-step { padding-left: 0; border-left: 0; border-top: 1px solid var(--ed-line); padding-top: 18px; margin-top: 18px; }
   .ed-root .chapter { grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.5fr); gap: 30px; }
   .ed-root .experience-row { grid-template-columns: 1fr; gap: 14px; }
   .ed-root .record-period { margin-top: 8px; }
@@ -681,7 +659,6 @@ html[lang="en"] .ed-root .profile-signals li { grid-template-columns: 76px minma
   .ed-root .insight-thesis { padding: 14px 16px; }
   .ed-root .quotation { margin-bottom: 22px; }
   .ed-root .quotation p { font-size: 16px; }
-  .ed-root .lens-bridge { padding-block: 25px 28px; }
   .ed-root .chapter { grid-template-columns: 1fr; gap: 28px; padding-block: 35px 42px; }
   .ed-root .chapter-head { gap: 10px; }
   .ed-root .chapter-head p { max-width: none; }

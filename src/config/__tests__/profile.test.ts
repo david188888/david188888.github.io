@@ -139,8 +139,7 @@ const selectorFixtures = {
     getHomePublications: [
       {
         id: "voxprivacy",
-        venue: "ICLR 2026 · Poster",
-        authorship: "Second author",
+        venue: "ICLR 2026",
         title: "VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models",
         description:
           "Introduced a multi-user benchmark for measuring interactional privacy risks in speech-language models.",
@@ -150,7 +149,6 @@ const selectorFixtures = {
       {
         id: "voxsafebench",
         venue: "IEEE/ACM TASLP · Journal",
-        authorship: "Second author",
         title: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
         description:
           "Introduced a benchmark for evaluating social alignment in speech language models across safety, fairness, and privacy dimensions.",
@@ -160,7 +158,6 @@ const selectorFixtures = {
       {
         id: "dialoggraph-llm",
         venue: "ECAI 2025 · Oral",
-        authorship: "First author",
         title: "DialogGraph-LLM: Graph-Informed LLMs for End-to-End Audio Dialogue Intent Recognition",
         description:
           "Proposed a graph-informed framework for end-to-end intent recognition in spoken dialogue.",
@@ -168,8 +165,7 @@ const selectorFixtures = {
       },
       {
         id: "msmt-fn",
-        venue: "ADMA 2025 · Poster",
-        authorship: "First author",
+        venue: "ADMA 2025",
         title: "Multi-segment Multitask Fusion Network for Marketing Audio Classification",
         description:
           "Proposed MSMT-FN for marketing-call attitude classification, achieving stronger results than prior baselines.",
@@ -181,9 +177,8 @@ const selectorFixtures = {
         id: "voxprivacy",
         title: "VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models",
         permalink: "https://arxiv.org/abs/2601.19956",
-        venue: "ICLR 2026 · Poster",
+        venue: "ICLR 2026",
         date: "2026-01-01",
-        excerpt: "Second author.",
         paperUrl: "https://arxiv.org/abs/2601.19956",
       },
       {
@@ -192,7 +187,6 @@ const selectorFixtures = {
         permalink: "https://arxiv.org/abs/2604.14548",
         venue: "IEEE/ACM TASLP · Journal",
         date: "2026-04-01",
-        excerpt: "Second author.",
         paperUrl: "https://arxiv.org/abs/2604.14548",
       },
       {
@@ -201,16 +195,14 @@ const selectorFixtures = {
         permalink: "https://arxiv.org/abs/2511.11000",
         venue: "ECAI 2025 · Oral",
         date: "2025-06-01",
-        excerpt: "First author.",
         paperUrl: "https://arxiv.org/abs/2511.11000",
       },
       {
         id: "msmt-fn",
         title: "Multi-segment Multitask Fusion Network for Marketing Audio Classification",
         permalink: "https://arxiv.org/abs/2511.11006",
-        venue: "ADMA 2025 · Poster",
+        venue: "ADMA 2025",
         date: "2025-01-01",
-        excerpt: "First author.",
         paperUrl: "https://arxiv.org/abs/2511.11006",
       },
     ],
@@ -219,10 +211,10 @@ const selectorFixtures = {
         id: "voxprivacy",
         title: "VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models",
         permalink: "https://arxiv.org/abs/2601.19956",
-        venue: "ICLR 2026 · Poster",
+        venue: "ICLR 2026",
         date: "2026-01-01",
         excerpt:
-          "Introduced a multi-user benchmark for measuring interactional privacy risks in speech-language models; second author.",
+          "Introduced a multi-user benchmark for measuring interactional privacy risks in speech-language models.",
         paperUrl: "https://arxiv.org/abs/2601.19956",
         category: "conferences",
       },
@@ -233,7 +225,7 @@ const selectorFixtures = {
         venue: "IEEE/ACM TASLP · Journal",
         date: "2026-04-01",
         excerpt:
-          "Introduced a benchmark for evaluating social alignment in speech language models across safety, fairness, and privacy dimensions; second author.",
+          "Introduced a benchmark for evaluating social alignment in speech language models across safety, fairness, and privacy dimensions.",
         paperUrl: "https://arxiv.org/abs/2604.14548",
         category: "conferences",
       },
@@ -244,7 +236,7 @@ const selectorFixtures = {
         venue: "ECAI 2025 · Oral",
         date: "2025-06-01",
         excerpt:
-          "Proposed a graph-informed framework for end-to-end intent recognition in spoken dialogue; first author.",
+          "Proposed a graph-informed framework for end-to-end intent recognition in spoken dialogue.",
         paperUrl: "https://arxiv.org/abs/2511.11000",
         category: "conferences",
       },
@@ -252,10 +244,10 @@ const selectorFixtures = {
         id: "msmt-fn",
         title: "Multi-segment Multitask Fusion Network for Marketing Audio Classification",
         permalink: "https://arxiv.org/abs/2511.11006",
-        venue: "ADMA 2025 · Poster",
+        venue: "ADMA 2025",
         date: "2025-01-01",
         excerpt:
-          "Proposed MSMT-FN for marketing-call attitude classification, achieving stronger results than prior baselines; first author.",
+          "Proposed MSMT-FN for marketing-call attitude classification, achieving stronger results than prior baselines.",
         paperUrl: "https://arxiv.org/abs/2511.11006",
         category: "conferences",
       },
@@ -377,8 +369,7 @@ const selectorFixtures = {
     getHomePublications: [
       {
         id: "voxprivacy",
-        venue: "ICLR 2026 · 海报",
-        authorship: "第二作者",
+        venue: "ICLR 2026",
         title: "VoxPrivacy：评估语音语言模型交互隐私的基准",
         description: "提出面向多用户场景的基准，用于衡量语音语言模型的交互隐私风险。",
         paperUrl: "https://arxiv.org/abs/2601.19956",
@@ -387,7 +378,6 @@ const selectorFixtures = {
       {
         id: "voxsafebench",
         venue: "IEEE/ACM TASLP · 期刊",
-        authorship: "第二作者",
         title: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
         description: "提出用于评估语音语言模型社会对齐能力的基准，覆盖安全、公平与隐私维度。",
         paperUrl: "https://arxiv.org/abs/2604.14548",
@@ -395,16 +385,14 @@ const selectorFixtures = {
       },
       {
         id: "dialoggraph-llm",
-        venue: "ECAI 2025 · 口头报告",
-        authorship: "第一作者",
+        venue: "ECAI 2025 · Oral",
         title: "DialogGraph-LLM：面向端到端音频对话意图识别的图增强大语言模型",
         description: "提出图增强框架，用于端到端语音对话意图识别。",
         paperUrl: "https://arxiv.org/abs/2511.11000",
       },
       {
         id: "msmt-fn",
-        venue: "ADMA 2025 · 海报",
-        authorship: "第一作者",
+        venue: "ADMA 2025",
         title: "MSMT-FN：面向营销音频分类的多片段多任务融合网络",
         description: "提出 MSMT-FN 用于营销通话态度分类，相比既有基线取得更优结果。",
         paperUrl: "https://arxiv.org/abs/2511.11006",
@@ -415,9 +403,8 @@ const selectorFixtures = {
         id: "voxprivacy",
         title: "VoxPrivacy：评估语音语言模型交互隐私的基准",
         permalink: "https://arxiv.org/abs/2601.19956",
-        venue: "ICLR 2026 · 海报",
+        venue: "ICLR 2026",
         date: "2026-01-01",
-        excerpt: "第二作者。",
         paperUrl: "https://arxiv.org/abs/2601.19956",
       },
       {
@@ -426,25 +413,22 @@ const selectorFixtures = {
         permalink: "https://arxiv.org/abs/2604.14548",
         venue: "IEEE/ACM TASLP · 期刊",
         date: "2026-04-01",
-        excerpt: "第二作者。",
         paperUrl: "https://arxiv.org/abs/2604.14548",
       },
       {
         id: "dialoggraph-llm",
         title: "DialogGraph-LLM：面向端到端音频对话意图识别的图增强大语言模型",
         permalink: "https://arxiv.org/abs/2511.11000",
-        venue: "ECAI 2025 · 口头报告",
+        venue: "ECAI 2025 · Oral",
         date: "2025-06-01",
-        excerpt: "第一作者。",
         paperUrl: "https://arxiv.org/abs/2511.11000",
       },
       {
         id: "msmt-fn",
         title: "MSMT-FN：面向营销音频分类的多片段多任务融合网络",
         permalink: "https://arxiv.org/abs/2511.11006",
-        venue: "ADMA 2025 · 海报",
+        venue: "ADMA 2025",
         date: "2025-01-01",
-        excerpt: "第一作者。",
         paperUrl: "https://arxiv.org/abs/2511.11006",
       },
     ],
@@ -453,9 +437,9 @@ const selectorFixtures = {
         id: "voxprivacy",
         title: "VoxPrivacy：评估语音语言模型交互隐私的基准",
         permalink: "https://arxiv.org/abs/2601.19956",
-        venue: "ICLR 2026 · 海报",
+        venue: "ICLR 2026",
         date: "2026-01-01",
-        excerpt: "提出面向多用户场景的基准，用于衡量语音语言模型的交互隐私风险；第二作者。",
+        excerpt: "提出面向多用户场景的基准，用于衡量语音语言模型的交互隐私风险。",
         paperUrl: "https://arxiv.org/abs/2601.19956",
         category: "conferences",
       },
@@ -465,7 +449,7 @@ const selectorFixtures = {
         permalink: "https://arxiv.org/abs/2604.14548",
         venue: "IEEE/ACM TASLP · 期刊",
         date: "2026-04-01",
-        excerpt: "提出用于评估语音语言模型社会对齐能力的基准，覆盖安全、公平与隐私维度；第二作者。",
+        excerpt: "提出用于评估语音语言模型社会对齐能力的基准，覆盖安全、公平与隐私维度。",
         paperUrl: "https://arxiv.org/abs/2604.14548",
         category: "conferences",
       },
@@ -473,9 +457,9 @@ const selectorFixtures = {
         id: "dialoggraph-llm",
         title: "DialogGraph-LLM：面向端到端音频对话意图识别的图增强大语言模型",
         permalink: "https://arxiv.org/abs/2511.11000",
-        venue: "ECAI 2025 · 口头报告",
+        venue: "ECAI 2025 · Oral",
         date: "2025-06-01",
-        excerpt: "提出图增强框架，用于端到端语音对话意图识别；第一作者。",
+        excerpt: "提出图增强框架，用于端到端语音对话意图识别。",
         paperUrl: "https://arxiv.org/abs/2511.11000",
         category: "conferences",
       },
@@ -483,9 +467,9 @@ const selectorFixtures = {
         id: "msmt-fn",
         title: "MSMT-FN：面向营销音频分类的多片段多任务融合网络",
         permalink: "https://arxiv.org/abs/2511.11006",
-        venue: "ADMA 2025 · 海报",
+        venue: "ADMA 2025",
         date: "2025-01-01",
-        excerpt: "提出 MSMT-FN 用于营销通话态度分类，相比既有基线取得更优结果；第一作者。",
+        excerpt: "提出 MSMT-FN 用于营销通话态度分类，相比既有基线取得更优结果。",
         paperUrl: "https://arxiv.org/abs/2511.11006",
         category: "conferences",
       },
@@ -549,7 +533,6 @@ describe("profile content", () => {
     }
     for (const record of publicationRecords) {
       expect(record.venue[locale]).toBeTruthy();
-      expect(record.authorship[locale]).toBeTruthy();
       expect(record.title[locale]).toBeTruthy();
       expect(record.description[locale]).toBeTruthy();
     }

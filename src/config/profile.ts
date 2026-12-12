@@ -53,7 +53,6 @@ export interface PublicationRecord {
   demo?: { url: string; label: LocalizedText };
   category: PublicationCategory;
   venue: LocalizedText;
-  authorship: LocalizedText;
   title: LocalizedText;
   description: LocalizedText;
 }
@@ -174,8 +173,7 @@ export const publicationRecords: readonly PublicationRecord[] = [
       label: { en: "Project & demos", zh: "项目与演示" },
     },
     category: "conferences",
-    venue: { en: "ICLR 2026 · Poster", zh: "ICLR 2026 · 海报" },
-    authorship: { en: "Second author", zh: "第二作者" },
+    venue: { en: "ICLR 2026", zh: "ICLR 2026" },
     title: {
       en: "VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models",
       zh: "VoxPrivacy：评估语音语言模型交互隐私的基准",
@@ -195,7 +193,6 @@ export const publicationRecords: readonly PublicationRecord[] = [
     },
     category: "conferences",
     venue: { en: "IEEE/ACM TASLP · Journal", zh: "IEEE/ACM TASLP · 期刊" },
-    authorship: { en: "Second author", zh: "第二作者" },
     title: {
       en: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
       zh: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
@@ -210,8 +207,7 @@ export const publicationRecords: readonly PublicationRecord[] = [
     date: "2025-06-01",
     paperUrl: "https://arxiv.org/abs/2511.11000",
     category: "conferences",
-    venue: { en: "ECAI 2025 · Oral", zh: "ECAI 2025 · 口头报告" },
-    authorship: { en: "First author", zh: "第一作者" },
+    venue: { en: "ECAI 2025 · Oral", zh: "ECAI 2025 · Oral" },
     title: {
       en: "DialogGraph-LLM: Graph-Informed LLMs for End-to-End Audio Dialogue Intent Recognition",
       zh: "DialogGraph-LLM：面向端到端音频对话意图识别的图增强大语言模型",
@@ -226,8 +222,7 @@ export const publicationRecords: readonly PublicationRecord[] = [
     date: "2025-01-01",
     paperUrl: "https://arxiv.org/abs/2511.11006",
     category: "conferences",
-    venue: { en: "ADMA 2025 · Poster", zh: "ADMA 2025 · 海报" },
-    authorship: { en: "First author", zh: "第一作者" },
+    venue: { en: "ADMA 2025", zh: "ADMA 2025" },
     title: {
       en: "Multi-segment Multitask Fusion Network for Marketing Audio Classification",
       zh: "MSMT-FN：面向营销音频分类的多片段多任务融合网络",
@@ -241,14 +236,6 @@ export const publicationRecords: readonly PublicationRecord[] = [
 
 function localized(value: LocalizedText, locale: Locale): string {
   return value[locale];
-}
-
-function removeTerminalPunctuation(value: string): string {
-  return value.trim().replace(/[.!?。！？]$/, "");
-}
-
-function lowerCaseFirst(value: string): string {
-  return value ? `${value[0].toLocaleLowerCase()}${value.slice(1)}` : value;
 }
 
 export function getHomeEducation(locale: Locale) {
@@ -327,7 +314,6 @@ export function getHomePublications(locale: Locale) {
   return publicationRecords.map((record) => ({
     id: record.id,
     venue: localized(record.venue, locale),
-    authorship: localized(record.authorship, locale),
     title: localized(record.title, locale),
     description: localized(record.description, locale),
     paperUrl: record.paperUrl,
@@ -336,36 +322,25 @@ export function getHomePublications(locale: Locale) {
 }
 
 export function getCvPublications(locale: Locale) {
-  return publicationRecords.map((record) => {
-    const authorship = localized(record.authorship, locale);
-    return {
-      id: record.id,
-      title: localized(record.title, locale),
-      permalink: record.paperUrl,
-      venue: localized(record.venue, locale),
-      date: record.date,
-      excerpt: locale === "zh" ? `${authorship}。` : `${authorship}.`,
-      paperUrl: record.paperUrl,
-    };
-  });
+  return publicationRecords.map((record) => ({
+    id: record.id,
+    title: localized(record.title, locale),
+    permalink: record.paperUrl,
+    venue: localized(record.venue, locale),
+    date: record.date,
+    paperUrl: record.paperUrl,
+  }));
 }
 
 export function getPublicationArchive(locale: Locale) {
-  return publicationRecords.map((record) => {
-    const description = removeTerminalPunctuation(localized(record.description, locale));
-    const authorship = localized(record.authorship, locale);
-    return {
-      id: record.id,
-      title: localized(record.title, locale),
-      permalink: record.paperUrl,
-      venue: localized(record.venue, locale),
-      date: record.date,
-      excerpt:
-        locale === "zh"
-          ? `${description}；${authorship}。`
-          : `${description}; ${lowerCaseFirst(authorship)}.`,
-      paperUrl: record.paperUrl,
-      category: record.category,
-    };
-  });
+  return publicationRecords.map((record) => ({
+    id: record.id,
+    title: localized(record.title, locale),
+    permalink: record.paperUrl,
+    venue: localized(record.venue, locale),
+    date: record.date,
+    excerpt: localized(record.description, locale),
+    paperUrl: record.paperUrl,
+    category: record.category,
+  }));
 }
