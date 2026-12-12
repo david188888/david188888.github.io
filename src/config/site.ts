@@ -1,3 +1,3 @@
 export const siteConfig = {
-  title: "HongYu Liu",
+  title: "David Liu",
 } as const;

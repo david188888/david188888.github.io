@@ -40,6 +40,7 @@ export interface InternshipRecord {
   id: string;
   period: LocalizedText;
   company: LocalizedText;
+  homeCompany?: Partial<LocalizedText>;
   role: LocalizedText;
   location: LocalizedText;
   description: LocalizedText;
@@ -53,6 +54,10 @@ export interface PublicationRecord {
   demo?: { url: string; label: LocalizedText };
   category: PublicationCategory;
   venue: LocalizedText;
+  homeCredit: LocalizedText;
+  homeTitle?: Partial<LocalizedText>;
+  homeDescription?: LocalizedText;
+  shortVenue?: string;
   title: LocalizedText;
   description: LocalizedText;
 }
@@ -66,12 +71,13 @@ export const publicationCategoryOrder: readonly PublicationCategory[] = [
 export const educationRecords: readonly EducationRecord[] = [
   {
     id: "cuhksz-msc-data-science",
-    period: { en: "September 2026 — June 2028", zh: "2026 年 9 月 — 2028 年 6 月" },
+    period: { en: "September 2026 — June 2028 (expected)", zh: "2026 年 9 月 — 2028 年 6 月（预计）" },
     institution: {
       en: "The Chinese University of Hong Kong, Shenzhen",
       zh: "香港中文大学（深圳）",
     },
     degree: { en: "Master of Science in Data Science", zh: "数据科学理学硕士" },
+    cvSupplement: { en: "September 2026 — June 2028", zh: "2026 年 9 月 — 2028 年 6 月" },
     cvDegree: { en: "M.Sc. in Data Science", zh: "数据科学理学硕士" },
     courses: [
       { name: { en: "Optimization", zh: "最优化" } },
@@ -90,9 +96,9 @@ export const educationRecords: readonly EducationRecord[] = [
   },
   {
     id: "scnu-beng",
-    period: { en: "Bachelor's Degree", zh: "本科" },
+    period: { en: "September 2022 — June 2026", zh: "2022 年 9 月 — 2026 年 6 月" },
     institution: { en: "South China Normal University", zh: "华南师范大学" },
-    degree: { en: "B.Eng. in Software Engineering", zh: "软件工程工学学士（双学位）" },
+    degree: { en: "B.Eng. in Software Engineering", zh: "软件工程本科" },
     description: { en: "Overall GPA: 4.06.", zh: "综合 GPA：4.06" },
     courses: [
       { name: { en: "Python Data Analysis and Applications", zh: "Python程序设计基础" }, score: 99 },
@@ -100,6 +106,7 @@ export const educationRecords: readonly EducationRecord[] = [
       { name: { en: "Probability Theory and Mathematical Statistics", zh: "自然语言处理" }, score: 99 },
       { name: { en: "Data Structures and Algorithms", zh: "数据挖掘与可视化" }, score: 99 },
     ],
+    cvDegree: { en: "B.Eng. in Software Engineering", zh: "软件工程工学学士（双学位）" },
     cvSupplement: { en: "GPA: 4.06", zh: "GPA：4.06" },
   },
 ];
@@ -112,8 +119,8 @@ export const internshipRecords: readonly InternshipRecord[] = [
     role: { en: "AI Investment Intern", zh: "AI 投资实习生" },
     location: { en: "Shenzhen, China", zh: "中国深圳" },
     description: {
-      en: "AI-frontier research and investment support at IOSF Ventures, the AI arm of IOSG Ventures: mapping the compute, agent-infrastructure, and agent-application layers, and testing those theses through company due diligence, founder calls, and investment memos.",
-      zh: "在 IOSF Ventures（IOSG Ventures 旗下 AI 前沿基金）参与行业研究与投资支持：梳理算力、Agent 基础设施与 Agent 应用三层的机会，并通过公司尽职调查、创始人访谈与投资备忘录检验判断。",
+      en: "I research investment opportunities in compute, agent infrastructure and applications. I contribute to due diligence, founder interviews and investment memos.",
+      zh: "研究算力、Agent 基础设施与应用领域的投资机会，参与公司尽调、创始人访谈和投资备忘录撰写。",
     },
   },
   {
@@ -123,8 +130,8 @@ export const internshipRecords: readonly InternshipRecord[] = [
     role: { en: "Intern", zh: "实习生" },
     location: { en: "Remote", zh: "远程办公" },
     description: {
-      en: "Participated in industry and company research focused on early-stage technology ventures, covering in-depth article synthesis, interviews, and industry and product research.",
-      zh: "围绕早期科技创业方向参与行业与公司研究，研究范围涵盖深度文章整理、访谈及行业和产品研究",
+      en: "I track early-stage technology companies and products, take part in interviews and help edit long-form articles.",
+      zh: "跟踪早期科技公司及产品，参与访谈和深度文章整理。",
     },
     works: [
       {
@@ -143,22 +150,24 @@ export const internshipRecords: readonly InternshipRecord[] = [
     id: "insta360-speech-algorithm",
     period: { en: "Feb 2026 - Jun 2026", zh: "2026 年 2 月 - 2026 年 6 月" },
     company: { en: "Insta360", zh: "影石Insta360" },
+    homeCompany: { zh: "影石 Insta360" },
     role: { en: "Speech Algorithm Intern", zh: "语音算法实习生" },
     location: { en: "Shenzhen, China", zh: "中国深圳" },
     description: {
-      en: "Developing production-grade speech algorithms and optimizing low-latency model inference for voice applications.",
-      zh: "参与生产级语音算法开发，并针对语音应用优化低时延模型推理能力。",
+      en: "I developed an end-to-end model that can run on a device and infer user intent directly from speech. I also helped evaluate large speech models.",
+      zh: "开发端到端语音意图识别模型，可部署在设备端，直接从语音判断用户想执行的操作。另协助开展语音大模型评测。",
     },
   },
   {
     id: "amphion-r-and-d",
     period: { en: "Jun 2025 - Sep 2025", zh: "2025 年 6 月 - 2025 年 9 月" },
     company: { en: "Amphion Technology Co., Ltd", zh: "安菲翁科技有限公司" },
+    homeCompany: { zh: "安菲翁 Amphion Technology" },
     role: { en: "R&D Intern", zh: "研发实习生" },
     location: { en: "Shenzhen, China", zh: "中国深圳" },
     description: {
-      en: "Developed core algorithms for a voice-cloning application and supported backend model integration for video translation.",
-      zh: "为语音克隆应用开发核心算法，并支持视频翻译场景中的后端模型集成。",
+      en: "I developed a text-to-speech model for voice cloning and helped integrate it into a video translation service.",
+      zh: "为语音克隆应用开发语音合成（TTS）模型，协助将模型接入视频翻译服务。",
     },
   },
 ];
@@ -173,10 +182,16 @@ export const publicationRecords: readonly PublicationRecord[] = [
       label: { en: "Project & demos", zh: "项目与演示" },
     },
     category: "conferences",
+    homeCredit: { en: "Second author", zh: "第二作者" },
     venue: { en: "ICLR 2026", zh: "ICLR 2026" },
+    homeTitle: { zh: "VoxPrivacy · 多人对话中的隐私评测" },
     title: {
       en: "VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models",
       zh: "VoxPrivacy：评估语音语言模型交互隐私的基准",
+    },
+    homeDescription: {
+      en: "When a new speaker joins, will a model respect the previous speaker’s request for confidentiality? We tested for disclosure of personal information in conversations with multiple users.",
+      zh: "当说话人发生变化时，模型能否遵守上一位用户的保密要求？我们用多用户语音对话评测模型泄露个人信息的风险。",
     },
     description: {
       en: "Introduced a multi-user benchmark for measuring interactional privacy risks in speech-language models.",
@@ -185,6 +200,7 @@ export const publicationRecords: readonly PublicationRecord[] = [
   },
   {
     id: "voxsafebench",
+    shortVenue: "IEEE/ACM TASLP",
     date: "2026-04-01",
     paperUrl: "https://arxiv.org/abs/2604.14548",
     demo: {
@@ -192,13 +208,19 @@ export const publicationRecords: readonly PublicationRecord[] = [
       label: { en: "Demo page", zh: "演示页面" },
     },
     category: "conferences",
+    homeCredit: { en: "Accepted · Second author", zh: "已录用 · 第二作者" },
     venue: {
       en: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
       zh: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
     },
+    homeTitle: { zh: "VoxSafeBench · 说话人、语气和环境如何影响模型回答" },
     title: {
       en: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
       zh: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
+    },
+    homeDescription: {
+      en: "The same words can call for a different response depending on the speaker, tone and setting. We tested whether models use relevant speech cues while ignoring irrelevant differences.",
+      zh: "即使文字内容相同，说话人、语气和环境也可能改变合适的回应。我们评测模型能否在必要时利用这些线索，同时避免无关的声音差异影响判断。",
     },
     description: {
       en: "Introduced a benchmark for evaluating social alignment in speech language models across safety, fairness, and privacy dimensions.",
@@ -210,7 +232,9 @@ export const publicationRecords: readonly PublicationRecord[] = [
     date: "2025-06-01",
     paperUrl: "https://arxiv.org/abs/2511.11000",
     category: "conferences",
+    homeCredit: { en: "First author", zh: "第一作者" },
     venue: { en: "ECAI 2025 · Oral", zh: "ECAI 2025 · Oral" },
+    homeTitle: { zh: "DialogGraph-LLM · 面向端到端音频对话意图识别的图增强大语言模型" },
     title: {
       en: "DialogGraph-LLM: Graph-Informed LLMs for End-to-End Audio Dialogue Intent Recognition",
       zh: "DialogGraph-LLM：面向端到端音频对话意图识别的图增强大语言模型",
@@ -225,7 +249,9 @@ export const publicationRecords: readonly PublicationRecord[] = [
     date: "2025-01-01",
     paperUrl: "https://arxiv.org/abs/2511.11006",
     category: "conferences",
+    homeCredit: { en: "First author", zh: "第一作者" },
     venue: { en: "ADMA 2025", zh: "ADMA 2025" },
+    homeTitle: { zh: "MSMT-FN · 面向营销音频分类的多片段多任务融合网络" },
     title: {
       en: "Multi-segment Multitask Fusion Network for Marketing Audio Classification",
       zh: "MSMT-FN：面向营销音频分类的多片段多任务融合网络",
@@ -277,7 +303,8 @@ export function getHomeInternships(locale: Locale) {
   return internshipRecords.map((record) => ({
     id: record.id,
     time: localized(record.period, locale),
-    title: `${localized(record.company, locale)} · ${localized(record.role, locale)}`,
+    company: record.homeCompany?.[locale] ?? localized(record.company, locale),
+    role: localized(record.role, locale),
     meta: localized(record.location, locale),
     description: localized(record.description, locale),
     works: (record.works ?? []).map((work) => ({
@@ -316,9 +343,10 @@ export function getCvInternships(locale: Locale) {
 export function getHomePublications(locale: Locale) {
   return publicationRecords.map((record) => ({
     id: record.id,
-    venue: localized(record.venue, locale),
-    title: localized(record.title, locale),
-    description: localized(record.description, locale),
+    venue: record.shortVenue ?? localized(record.venue, locale),
+    credit: localized(record.homeCredit, locale),
+    title: record.homeTitle?.[locale] ?? localized(record.title, locale),
+    description: localized(record.homeDescription ?? record.description, locale),
     paperUrl: record.paperUrl,
     ...(record.demo ? { demo: { url: record.demo.url, label: localized(record.demo.label, locale) } } : {}),
   }));

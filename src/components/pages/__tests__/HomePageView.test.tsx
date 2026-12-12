@@ -2,18 +2,17 @@ import React from "react";
 import { existsSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import {
-  educationRecords,
-  internshipRecords,
-  publicationRecords,
-} from "@/config/profile";
+import { educationRecords, internshipRecords, publicationRecords } from "@/config/profile";
 import { authorConfig } from "@/config/author";
 import { competitionRecords, openSourceProjects } from "@/config/projects";
+import { featuredResearch } from "@/config/featuredResearch";
 import { getPublishedPosts } from "@/lib/content/posts";
 
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-    <a href={String(href)} {...props}>{children}</a>
+    <a href={String(href)} {...props}>
+      {children}
+    </a>
   ),
 }));
 
@@ -25,7 +24,7 @@ import { HomePageView } from "../HomePageView";
 import { TradingAgentsPageView } from "../TradingAgentsPageView";
 import HomePage from "@/app/page";
 
-const sectionOrder = ["experience", "research", "education", "projects", "contact"];
+const sectionOrder = ["experience", "projects", "research", "education", "contact"];
 
 function escapeHtml(value: string) {
   return value.replaceAll("&", "&amp;");
@@ -40,7 +39,7 @@ describe("HomePageView", () => {
     expect(html).not.toContain("South China Normal University");
   });
 
-  it("renders the approved reading order and opens on the latest essay", () => {
+  it("renders the approved reading order and opens on the featured analysis", () => {
     const html = renderToStaticMarkup(<HomePageView locale="en" />);
 
     expect(html).toContain('id="profile-name"');
@@ -52,7 +51,7 @@ describe("HomePageView", () => {
     expect(html.indexOf("The Chinese University of Hong Kong, Shenzhen")).toBeLessThan(
       html.indexOf("South China Normal University")
     );
-    expect(html).toContain("HongYu Liu");
+    expect(html).toContain("David Liu");
     expect(html).toContain("South China Normal University");
     expect(html).toContain("Insta360");
     expect(html).not.toContain("home-section-rail");
@@ -65,12 +64,12 @@ describe("HomePageView", () => {
     expect(html).toContain("Google Scholar");
   });
 
-  it("shows the coursework recorded for each degree", () => {
+  it("keeps education concise on the homepage", () => {
     const html = renderToStaticMarkup(<HomePageView locale="en" />);
-
-    expect(html).toContain("Market Microstructure and Algorithmic Trading");
-    expect(html).toContain("Data Structures and Algorithms");
-    expect(html).not.toContain("Matriculation: Sep 2026");
+    expect(html).toContain("June 2028 (expected)");
+    expect(html).toContain("Software Engineering");
+    expect(html).not.toContain("education-courses");
+    expect(html).not.toContain("course-score");
   });
 
   it("keeps upstream credit and merged status honest in the projects section", () => {
@@ -86,10 +85,8 @@ describe("HomePageView", () => {
       });
     });
     expect(html).not.toContain("已合并");
-    competitionRecords.forEach((record) => {
-      expect(html).toContain(`${record.award.zh} · ${record.awardTopPercent.zh}`);
-      expect(englishHtml).toContain(`${record.award.en} · ${record.awardTopPercent.en}`);
-    });
+    expect(html).not.toContain('class="contest"');
+    expect(englishHtml).not.toContain('class="contest"');
     expect(englishHtml).not.toContain("Percent");
     expect(html).not.toContain("获奖比例：");
   });
@@ -100,77 +97,63 @@ describe("HomePageView", () => {
     expect(html).not.toContain("future-post");
   });
 
-  it("surfaces opening judgments without prefatory disclaimers and offers demos and competition reports", () => {
+  it("surfaces opening judgments without prefatory disclaimers and links demos", () => {
     const html = renderToStaticMarkup(<HomePageView locale="zh" />);
-    expect(html).toContain("取代原先由搜索、应用商店和电商平台掌握的分发位置");
+    expect(html).toContain("我看好个人助手成为交易入口");
     expect(html).not.toContain("本文改写自我申请");
     expect(html).not.toContain("摘自本文");
     expect(html).not.toContain("推理中的 Prefill 处理输入");
     expect(html).toContain("项目与演示 ↗");
     expect(html).toContain("演示页面 ↗");
-    publicationRecords.filter((record) => record.demo).forEach((record) => {
-      expect(html).toContain(`href="${record.demo!.url}"`);
-    });
+    publicationRecords
+      .filter((record) => record.demo)
+      .forEach((record) => {
+        expect(html).toContain(`href="${record.demo!.url}"`);
+      });
     competitionRecords.forEach((record) => {
-      expect(html).toContain(`href="${record.reportUrl}"`);
+      expect(html).not.toContain(`href="${record.reportUrl}"`);
       expect(existsSync(`public${record.reportUrl}`)).toBe(true);
     });
     expect(html).toContain("IOSF Ventures");
     expect(html).not.toContain("IOSF Ventures (IOSG)");
-    expect(html).toContain("当前开放机会");
+    expect(html).toContain("当前关注");
     expect(html).not.toContain("现任 · Present");
-    expect(html).toContain("行业分析和洞察与个人网站 · © 2026");
+    expect(html).toContain("© 2026 刘泓宇");
   });
 
-  it("represents the newest published insights in an accessible auto-advancing carousel", () => {
-    const posts = getPublishedPosts("en").slice(0, 5);
-    const html = renderToStaticMarkup(<HomePageView locale="en" />);
-
-    expect(html).toContain('aria-roledescription="carousel"');
-    expect(html).toContain("Previous article");
-    expect(html).toContain("Next article");
-    expect(html).toContain(`1 / ${posts.length}`);
-    expect(html).not.toContain("latest-insight-dots");
-    expect(html).not.toContain("latest-insight-toggle");
-    expect(html).not.toContain("Pause automatic rotation");
-
-    const postLinks = posts.map((post) => `/en/insights/${post.slug}/`);
-    expect((html.match(/class="latest-insight-slide"/g) ?? [])).toHaveLength(posts.length);
-    postLinks.forEach((href, index) => {
-      expect(html).toContain(`href="${href}"`);
-      if (index > 0) expect(html.indexOf(postLinks[index - 1])).toBeLessThan(html.indexOf(href));
-    });
-    // The slide title is the article link; only the active slide is focusable.
-    expect(html).toContain(`href="${postLinks[0]}" class="slide-link" tabindex="0"`);
-    postLinks.slice(1).forEach((href) => {
-      expect(html).toContain(`href="${href}" class="slide-link" tabindex="-1"`);
-    });
-    expect(html).toContain("Read full memo");
-    expect(html).toContain(`Browse all ${posts.length} memos`);
-    expect(html).toContain('href="/en/insights/"');
-  });
-
-  it.each(["en", "zh"] as const)("leads with the Scheme A positioning and key signals for %s", (locale) => {
+  it.each(["en", "zh"] as const)("links every featured analysis to a published %s article", (locale) => {
+    const posts = getPublishedPosts(locale);
     const html = renderToStaticMarkup(<HomePageView locale={locale} />);
-
-    expect(html).not.toContain("profile-wave");
-    expect(html).not.toContain("AI Research × Early-Stage Investing");
-    expect(html).toContain("ICLR / TASLP");
-    expect(html).not.toContain("ECAI '25 Oral");
-    if (locale === "zh") {
-      expect(html).toContain("AI 如何融入日常生活与端侧设备");
-      expect(html).toContain("当前经历");
-      expect(html).toContain("科研经历");
-      expect(html).toContain("AI &amp; Agent");
-      expect(html).toContain("多 Agent 投研系统（TradingAgents）");
-      expect(html).not.toContain("语音算法工程");
-    } else {
-      expect(html).toContain("how AI blends into everyday life and edge devices");
-      expect(html).toContain("Currently");
-      expect(html).toContain("Research");
-      expect(html).toContain("AI &amp; Agents");
-      expect(html).toContain("Multi-agent research system (TradingAgents)");
+    const prefix = locale === "en" ? "/en" : "";
+    expect(html).toContain("01 / 04");
+    expect(html).toContain(locale === "en" ? "Next article" : "下一篇");
+    expect(html).toContain(locale === "en" ? "$312.5B" : "3,125 亿美元");
+    expect(html).toContain('<details class="model">');
+    expect(html).toContain('href="' + prefix + '/insights/"');
+    for (const card of featuredResearch) {
+      expect(posts.some((post) => post.slug === card.slug)).toBe(true);
+      expect(html).toContain('href="' + prefix + "/insights/" + card.slug + '/"');
+      expect(html).toContain(card[locale].tab);
     }
+  });
+
+  it.each(["en", "zh"] as const)("keeps the %s profile focused and names local", (locale) => {
+    const html = renderToStaticMarkup(<HomePageView locale={locale} />);
+    const profile = html.split("</aside>")[0];
+    const name = locale === "zh" ? "刘泓宇" : "David Liu";
+    expect(profile).toContain('<h1 id="profile-name">' + name + "</h1>");
+    expect(html).not.toMatch(/Hongyu Liu/i);
+    if (locale === "zh") expect(html).not.toContain("David Liu");
+    for (const key of ["IOSF Ventures", "Insta360", "ICLR 2026", "IEEE/ACM TASLP", "TradingAgents"]) {
+      expect(profile).toContain(key);
+    }
+    expect(profile).not.toMatch(
+      /Z Potentials|安菲翁|Amphion|港中深语音团队|speech team|第二作者|Second author/
+    );
+    expect(html).toContain(locale === "zh" ? "港中深语音团队" : "speech team at CUHK-Shenzhen");
+    expect(html).toContain('src="/images/david-liu.png"');
+    expect(existsSync("public/images/david-liu.png")).toBe(true);
+    for (const [, id] of profile.matchAll(/href="#([^"]+)"/g)) expect(html).toContain('id="' + id + '"');
   });
 
   it("goes straight from the hero frame to the experience record without the investment lens bridge", () => {
@@ -188,39 +171,29 @@ describe("HomePageView", () => {
 
     educationRecords.forEach((record) => expect(html).toContain(record.institution[locale]));
     internshipRecords.forEach((record) => {
-      expect(html).toContain(escapeHtml(record.company[locale]));
+      expect(html).toContain(escapeHtml(record.homeCompany?.[locale] ?? record.company[locale]));
       expect(html).toContain(escapeHtml(record.role[locale]));
       record.works?.forEach((work) => {
         expect(html).toContain(escapeHtml(work.title));
         expect(html).toContain(work.url);
       });
     });
-    publicationRecords.forEach((record) => expect(html).toContain(escapeHtml(record.title[locale])));
+    publicationRecords.forEach((record) =>
+      expect(html).toContain(escapeHtml(record.homeTitle?.[locale] ?? record.title[locale]))
+    );
   });
 
-  it.each(["en", "zh"] as const)("omits authorship rank and poster labels while keeping ECAI Oral in %s", (locale) => {
+  it.each(["en", "zh"] as const)("keeps %s credits in paper details", (locale) => {
     const html = renderToStaticMarkup(<HomePageView locale={locale} />);
-
-    expect(html).toContain('<span class="paper-venue"><span>ECAI 2025</span><span class="paper-venue-qual"> · Oral</span></span>');
-    expect(html).toContain('<span class="paper-venue">ICLR 2026</span>');
-    expect(html).toContain('<span class="paper-venue">IEEE/ACM Transactions on Audio, Speech, and Language Processing</span>');
-    expect(html).toContain('<span class="paper-venue">ADMA 2025</span>');
-    expect(html).not.toContain("paper-venue is-highlight");
-    expect(html).not.toContain("First author");
-    expect(html).not.toContain("Second author");
-    expect(html).not.toContain("第一作者");
-    expect(html).not.toContain("第二作者");
-    expect(html).not.toContain("· Poster");
-    expect(html).not.toContain("· 海报");
-    expect(html).not.toContain("口头报告");
-  });
-
-  it("renders course scores as separate accessible badges", () => {
-    const html = renderToStaticMarkup(<HomePageView locale="zh" />);
-
-    expect(html).toContain('<span>Python程序设计基础</span>');
-    expect(html).toContain('<span class="course-score" aria-label="99 points">99</span>');
-    expect(html).not.toContain("Python程序设计基础（99分）");
+    const research = html.split('id="research"')[1].split("</section>")[0];
+    expect(research).toContain("ECAI 2025");
+    expect(research).toContain("Oral");
+    expect(research).toContain("ICLR 2026");
+    expect(research).toContain("IEEE/ACM TASLP");
+    expect(research).toContain("ADMA 2025");
+    expect(research).toContain(locale === "zh" ? "已录用 · 第二作者" : "Accepted · Second author");
+    expect(research).toContain(locale === "zh" ? "第一作者" : "First author");
+    expect(research).not.toMatch(/Poster|海报/);
   });
 });
 
@@ -234,6 +207,10 @@ describe("TradingAgentsPageView", () => {
     expect(html).toContain('src="/videos/tradingagents-demo-20261008.mp4"');
     expect(html).toContain(locale === "zh" ? "上游与个人扩展" : "Upstream and personal extension");
     expect(html).toContain(locale === "zh" ? "不构成投资建议" : "not investment advice");
-    expect(html).toContain(locale === "zh" ? "当前 Reader 展示一条 2026 年 10 月 6 日保存的 002130.SZ 样例" : "The current Reader displays a saved 002130.SZ sample from 6 October 2026");
+    expect(html).toContain(
+      locale === "zh"
+        ? "当前 Reader 展示一条 2026 年 10 月 6 日保存的 002130.SZ 样例"
+        : "The current Reader displays a saved 002130.SZ sample from 6 October 2026"
+    );
   });
 });

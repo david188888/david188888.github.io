@@ -5,11 +5,11 @@ import { defaultLocale, type Locale } from "@/i18n/locales";
 import { EditorialThemeToggle } from "./EditorialThemeToggle";
 
 const sectionLinks = [
-  { id: "insights", href: "/insights/", label: { en: "Industry Analysis & Memos", zh: "行业分析和思考" } },
+  { id: "insights", href: "/insights/", label: { en: "Analysis", zh: "深度研究" } },
   { id: "experience", href: "#experience", label: { en: "Experience", zh: "实习" } },
-  { id: "research", href: "#research", label: { en: "Research", zh: "科研" } },
+  { id: "projects", href: "#projects", label: { en: "Projects", zh: "项目与开源" } },
+  { id: "research", href: "#research", label: { en: "Papers", zh: "论文" } },
   { id: "education", href: "#education", label: { en: "Education", zh: "教育" } },
-  { id: "projects", href: "#projects", label: { en: "Projects & Competitions", zh: "项目与竞赛" } },
   { id: "contact", href: "#contact", label: { en: "Contact", zh: "联系" } },
 ];
 
@@ -36,7 +36,8 @@ export function EditorialMasthead({ locale = defaultLocale, variant = "home" }: 
   return (
     <header className="masthead">
       <Link className="wordmark" href={localizedHref("/", locale)}>
-        {locale === "zh" ? "主页" : "Home"}<span>.</span>
+        {locale === "zh" ? "主页" : "Home"}
+        <span>.</span>
       </Link>
       {variant === "project" ? (
         <nav className="masthead-nav" aria-label={navLabel}>
@@ -47,17 +48,36 @@ export function EditorialMasthead({ locale = defaultLocale, variant = "home" }: 
       ) : (
         <nav className="masthead-nav" aria-label={navLabel}>
           {sectionLinks.map((item) => {
-            const href = sectionHref(item.href, variant, locale);
+            const href = sectionHref(
+              variant === "home" && item.id === "insights" ? "#insights" : item.href,
+              variant,
+              locale
+            );
             return href.startsWith("#") ? (
-              <a key={item.id} href={href}>{item.label[locale]}</a>
+              <a key={item.id} href={href}>
+                {item.label[locale]}
+              </a>
             ) : (
-              <Link key={item.id} href={href}>{item.label[locale]}</Link>
+              <Link key={item.id} href={href}>
+                {item.label[locale]}
+              </Link>
             );
           })}
         </nav>
       )}
       <div className="masthead-tools">
-        <LanguageSwitcher variant="editorial" />
+        {variant === "home" ? (
+          <Link
+            className="masthead-lang"
+            href={locale === "zh" ? "/en/" : "/"}
+            hrefLang={locale === "zh" ? "en" : "zh-CN"}
+          >
+            <span className="masthead-globe" aria-hidden="true" />
+            {locale === "zh" ? "English" : "中文"} ↗
+          </Link>
+        ) : (
+          <LanguageSwitcher variant="editorial" />
+        )}
         <span className="masthead-divider" aria-hidden="true" />
         <EditorialThemeToggle locale={locale} />
       </div>

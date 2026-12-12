@@ -7,12 +7,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   // No `template`: every route composes its own title with the name spelled for
-  // its locale. A single `%s | HongYu Liu` template would append the English
+  // its locale. A single `%s | David Liu` template would append the English
   // name to Chinese pages and could not be bypassed by a child page. (Next's
   // object form requires `template`, so this is the plain-string form instead.)
-  title: "HongYu Liu",
+  title: "David Liu",
   description:
-    "Industry memos by HongYu Liu — AI infrastructure and supply chain, consumer and platform markets, and how technical change becomes a business fact.",
+    "David Liu’s investment analysis, speech AI research and open-source projects.",
   icons: {
     icon: "/images/favicon.ico",
   },

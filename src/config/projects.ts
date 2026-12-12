@@ -60,7 +60,7 @@ export const openSourceProjects: readonly OpenSourceProject[] = [
         pullRequestUrl: "https://github.com/proma-ai/Proma/pull/1147",
         summary: {
           en: "Fixed broken symlinks aborting the whole Skill scan.",
-          zh: "修复失效符号链接导致 Skill 扫描中断的问题。",
+          zh: "修复失效符号链接导致技能扫描中断的问题。",
         },
         merged: true,
       },

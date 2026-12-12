@@ -50,7 +50,7 @@ describe("Insights section builders", () => {
     const article = buildInsightArticleSections("zh", { ...post, locale: "zh" });
     const header = renderToStaticMarkup(<>{article[0].content}</>);
 
-    expect(header).toContain("返回行业思考");
+    expect(header).toContain("返回深度研究");
     expect(header).toContain('href="/insights/"');
   });
 });

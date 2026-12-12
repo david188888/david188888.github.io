@@ -1,174 +1,145 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { featuredResearch, type valuation } from "@/config/featuredResearch";
+import { localizedHref } from "@/i18n/links";
 import type { Locale } from "@/i18n/locales";
 
-export interface LatestInsightCard {
-  slug: string;
-  title: string;
-  openingParagraphHtml: string;
-  date?: string;
-  tags: string[];
-  href: string;
+function Wave({ index }: { index: number }) {
+  return (
+    <svg viewBox="0 0 160 34" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth=".6">
+      {Array.from({ length: 17 }, (_, i) => {
+        const t = (i - 8) / 8;
+        const path = Array.from({ length: 161 }, (_, x) => {
+          const a = x / 160;
+          const y =
+            17 +
+            Math.sin(a * Math.PI) ** 2 *
+              (10 + 4 * Math.cos(12 * a)) *
+              Math.sin((13 + index * 2.6) * a + t * 1.8) +
+            t * 1.6;
+          return (x ? "L" : "M") + x + "," + y.toFixed(2);
+        }).join("");
+        return <path key={i} d={path} opacity=".67" />;
+      })}
+    </svg>
+  );
 }
 
-interface LatestInsightCarouselProps {
+function Valuation({ model }: { model: (typeof valuation)[Locale] }) {
+  return (
+    <details className="model">
+      <summary>{model.summary}</summary>
+      <dl>
+        {model.steps.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>{model.note}</p>
+    </details>
+  );
+}
+
+interface Props {
   locale: Locale;
-  cards: readonly LatestInsightCard[];
-  featureLabel: string;
-  insightsHref: string;
+  posts: { slug: string; date?: string }[];
 }
 
-function splitTitle(title: string): [string, string | null] {
-  const match = title.match(/^([^：:]{1,40}[：:])([\s\S]+)$/);
-  if (!match) return [title, null];
-  return [match[1], match[2].trim()];
-}
-
-const carouselCopy = {
-  en: {
-    label: "Latest memos",
-    previous: "Previous article",
-    next: "Next article",
-    thesisLabel: "Core Thesis",
-    readMemo: "Read full memo",
-    browseAll: (count: number) => `Browse all ${count} memos`,
-  },
-  zh: {
-    label: "最新思考",
-    previous: "上一篇文章",
-    next: "下一篇文章",
-    thesisLabel: "核心判断",
-    readMemo: "阅读这篇备忘录",
-    browseAll: (count: number) => `全部行业思考（${count} 篇）`,
-  },
-} as const;
-
-const AUTO_ADVANCE_MS = 12000;
-
-/**
- * Auto-advances so the latest writing stays in view, pauses while the reader
- * focuses or hovers the carousel, and never rotates under
- * prefers-reduced-motion.
- */
-export function LatestInsightCarousel({
-  locale,
-  cards,
-  featureLabel,
-  insightsHref,
-}: LatestInsightCarouselProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [focusPaused, setFocusPaused] = useState(false);
-  const [hoverPaused, setHoverPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const copy = carouselCopy[locale];
+export function LatestInsightCarousel({ locale, posts }: Props) {
+  const [active, setActive] = useState(0);
+  const zh = locale === "zh";
+  const allHref = localizedHref("/insights/", locale);
+  const label = zh ? "深度研究" : "In-depth research";
+  const cards = featuredResearch.filter((card) => posts.some((post) => post.slug === card.slug));
   const count = cards.length;
-  const hasMultiple = count > 1;
-  const isPaused = focusPaused || hoverPaused || reducedMotion;
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setReducedMotion(media.matches);
-    updatePreference();
-    media.addEventListener("change", updatePreference);
-    return () => media.removeEventListener("change", updatePreference);
-  }, []);
-
-  useEffect(() => {
-    if (!hasMultiple || isPaused) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % count);
-    }, AUTO_ADVANCE_MS);
-    return () => window.clearInterval(timer);
-  }, [count, hasMultiple, isPaused]);
-
-  if (count === 0) return null;
-
-  const activeCard = cards[activeIndex] ?? cards[0];
-
-  const move = (offset: number) => {
-    setActiveIndex((current) => (current + offset + count) % count);
-  };
-
+  if (!count)
+    return (
+      <div id="insights" className="insight-wrap">
+        <Link href={allHref}>{label} ↗</Link>
+      </div>
+    );
+  const selected = cards[active] ?? cards[0];
+  const date = posts.find((post) => post.slug === selected.slug)?.date;
+  const pad = (n: number) => String(n).padStart(2, "0");
   return (
     <section
-      className={`latest-insight-carousel${isPaused ? " is-paused" : ""}`}
-      aria-label={copy.label}
-      aria-roledescription="carousel"
-      onMouseEnter={() => setHoverPaused(true)}
-      onMouseLeave={() => setHoverPaused(false)}
-      onFocusCapture={() => setFocusPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusPaused(false);
-      }}
+      className="insight-wrap"
+      id="insights"
+      aria-label={label}
+      aria-roledescription={zh ? "轮播" : "carousel"}
     >
       <div className="carousel-head">
-        <p className="section-label">{featureLabel}</p>
-        {hasMultiple ? (
-          <div className="carousel-controls" aria-label={copy.label}>
-            <p className="carousel-counter" aria-live="off">
-              {activeIndex + 1} / {count}
-            </p>
-            <button type="button" onClick={() => move(-1)} aria-label={copy.previous}>
-              <span aria-hidden="true">←</span>
-            </button>
-            <button type="button" onClick={() => move(1)} aria-label={copy.next}>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        ) : null}
-      </div>
-
-      <div className="latest-insight-viewport">
-        <div
-          className="latest-insight-track"
-          style={{ transform: `translateX(-${activeIndex * 100}%)` }}
-        >
-          {cards.map((card, index) => {
-            const [titleHead, titleSubject] = splitTitle(card.title);
-            const isActive = index === activeIndex;
-            return (
-              <article
-                className="latest-insight-slide"
-                key={card.slug}
-                aria-hidden={!isActive}
-                aria-label={`${index + 1} / ${count}`}
-              >
-                <div className="feature-meta">
-                  <span>{card.tags.join(" · ")}</span>
-                  {card.date ? <time dateTime={card.date}>{card.date.replaceAll("-", ".")}</time> : null}
-                </div>
-                <h2 id={index === 0 ? "feature-title" : undefined}>
-                  <Link className="slide-link" href={card.href} tabIndex={isActive ? 0 : -1}>
-                    <span>{titleHead}</span>
-                    {titleSubject ? <span className="subject">{titleSubject}</span> : null}
-                  </Link>
-                </h2>
-                <div className="insight-thesis">
-                  <span className="insight-thesis-label">{copy.thesisLabel}</span>
-                  <p dangerouslySetInnerHTML={{ __html: card.openingParagraphHtml }} />
-                </div>
-              </article>
-            );
-          })}
+        <p className="section-label">
+          {label}
+          <span>／</span>
+          <small>{zh ? "精选" : "Featured"}</small>
+        </p>
+        <div className="carousel-controls">
+          <span className="carousel-counter">
+            {pad(active + 1)} / {pad(count)}
+          </span>
+          <button
+            aria-label={zh ? "上一篇" : "Previous article"}
+            onClick={() => setActive((active + count - 1) % count)}
+          >
+            ←
+          </button>
+          <button aria-label={zh ? "下一篇" : "Next article"} onClick={() => setActive((active + 1) % count)}>
+            →
+          </button>
         </div>
       </div>
-
+      <div className="modes" role="group" aria-label={zh ? "研究视角" : "Topics"}>
+        {cards.map((card, i) => (
+          <button key={card.slug} aria-pressed={active === i} onClick={() => setActive(i)}>
+            {card[locale].tab}
+          </button>
+        ))}
+        <Wave index={active} />
+      </div>
+      <div id="reading" aria-live="polite">
+        {cards.map((card) => {
+          const copy = card[locale];
+          return (
+            <article key={card.slug} hidden={card !== selected}>
+              <h2>
+                <Link href={localizedHref("/insights/" + card.slug + "/", locale)}>
+                  {copy.line1}
+                  <br />
+                  {copy.line2}
+                </Link>
+              </h2>
+              <div className="insight-thesis">
+                <span className="insight-thesis-label">{zh ? "我的判断" : "My take"}</span>
+                <p>
+                  <strong>{copy.claim}</strong> {copy.explanation}
+                </p>
+              </div>
+              <p className="method">
+                <b>{copy.method}</b>
+                {copy.evidence}
+              </p>
+              {"valuation" in card && <Valuation model={card.valuation[locale]} />}
+            </article>
+          );
+        })}
+      </div>
       <div className="carousel-foot">
-        <Link className="read-primary" href={activeCard.href}>
-          <span>{copy.readMemo}</span>
-          <span aria-hidden="true">→</span>
-        </Link>
-        <Link className="read-all" href={insightsHref}>
-          {copy.browseAll(count)} <span aria-hidden="true">↗</span>
+        <div>
+          <Link className="read-primary" href={localizedHref("/insights/" + selected.slug + "/", locale)}>
+            {selected[locale].cta}
+            <span aria-hidden="true">→</span>
+          </Link>
+          {date && <time dateTime={date}>{date.replaceAll("-", ".")}</time>}
+        </div>
+        <Link className="read-all" href={allHref}>
+          {zh ? "全部深度研究" : "All research"} ↗
         </Link>
       </div>
-      {hasMultiple ? (
-        <div className="carousel-progress-track" aria-hidden="true">
-          <div className="carousel-progress-bar" key={activeIndex} />
-        </div>
-      ) : null}
     </section>
   );
 }

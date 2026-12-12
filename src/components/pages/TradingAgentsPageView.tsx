@@ -19,7 +19,7 @@ const copy = {
   en: {
     kicker: "Project work / Extending an open-source framework",
     title: "TradingAgents",
-    subtitle: "A multi-agent workbench for China A-share company research",
+    subtitle: "Multi-agent equity research reports and evidence checks",
     intro:
       "Researching a company means weighing its financial performance, business changes, disclosures and market pricing together. TradingAgents brings those materials into a research record: what has changed, what supports the judgement, which explanations need checking, and what to investigate next. It supports company research, catalyst analysis and reviews of holding theses.",
     repository: "My repository ↗",
@@ -77,7 +77,7 @@ const copy = {
   zh: {
     kicker: "项目实践 / 开源框架扩展",
     title: "TradingAgents",
-    subtitle: "面向 A 股公司研究的多 Agent 工作台",
+    subtitle: "多智能体研报生成与证据核查",
     intro:
       "研究一家公司，需要把财务表现、业务变化、重要公告和市场定价放在一起判断。TradingAgents 将这些资料组织成一份研究记录：公司有哪些值得关注的变化，判断依据是什么，哪些解释仍需核查，以及下一步应该查什么。支持公司研究、催化因素分析与持仓假设复核。",
     repository: "我的项目仓库 ↗",

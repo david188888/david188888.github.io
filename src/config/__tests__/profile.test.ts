@@ -23,29 +23,51 @@ const selectorFixtures = {
     getHomeEducation: [
       {
         id: "cuhksz-msc-data-science",
-        time: "September 2026 — June 2028",
+        time: "September 2026 — June 2028 (expected)",
         title: "The Chinese University of Hong Kong, Shenzhen",
         meta: "Master of Science in Data Science",
         description: null,
         courses: [
-          { name: "Optimization" },
-          { name: "Machine Learning" },
-          { name: "Data Mining" },
-          { name: "Market Microstructure and Algorithmic Trading" },
-          { name: "Blockchain" },
+          {
+            name: "Optimization",
+          },
+          {
+            name: "Machine Learning",
+          },
+          {
+            name: "Data Mining",
+          },
+          {
+            name: "Market Microstructure and Algorithmic Trading",
+          },
+          {
+            name: "Blockchain",
+          },
         ],
       },
       {
         id: "scnu-beng",
-        time: "Bachelor's Degree",
+        time: "September 2022 — June 2026",
         title: "South China Normal University",
         meta: "B.Eng. in Software Engineering",
         description: "Overall GPA: 4.06.",
         courses: [
-          { name: "Python Data Analysis and Applications", score: 99 },
-          { name: "Software Process and Management", score: 95 },
-          { name: "Probability Theory and Mathematical Statistics", score: 99 },
-          { name: "Data Structures and Algorithms", score: 99 },
+          {
+            name: "Python Data Analysis and Applications",
+            score: 99,
+          },
+          {
+            name: "Software Process and Management",
+            score: 95,
+          },
+          {
+            name: "Probability Theory and Mathematical Statistics",
+            score: 99,
+          },
+          {
+            name: "Data Structures and Algorithms",
+            score: 99,
+          },
         ],
       },
     ],
@@ -69,19 +91,21 @@ const selectorFixtures = {
       {
         id: "iosf-ventures-ai-investment",
         time: "Nov 2026 - Present",
-        title: "IOSF Ventures · AI Investment Intern",
+        company: "IOSF Ventures",
+        role: "AI Investment Intern",
         meta: "Shenzhen, China",
         description:
-          "AI-frontier research and investment support at IOSF Ventures, the AI arm of IOSG Ventures: mapping the compute, agent-infrastructure, and agent-application layers, and testing those theses through company due diligence, founder calls, and investment memos.",
+          "I research investment opportunities in compute, agent infrastructure and applications. I contribute to due diligence, founder interviews and investment memos.",
         works: [],
       },
       {
         id: "z-potentials-research",
         time: "Oct 2026 - Present",
-        title: "Z Potentials · Intern",
+        company: "Z Potentials",
+        role: "Intern",
         meta: "Remote",
         description:
-          "Participated in industry and company research focused on early-stage technology ventures, covering in-depth article synthesis, interviews, and industry and product research.",
+          "I track early-stage technology companies and products, take part in interviews and help edit long-form articles.",
         works: [
           {
             id: "zp-a16z-openai-computer-use",
@@ -91,26 +115,32 @@ const selectorFixtures = {
             meta: "Z Potentials WeChat · 2026-11-08",
             summary:
               "Chinese long-form piece on a16z's conversation with OpenAI's product lead about Computer Use, published on Z Potentials' WeChat account.",
-            reads: { value: "18,000", unit: "reads", asOf: "as of 2026-11-08" },
+            reads: {
+              value: "18,000",
+              unit: "reads",
+              asOf: "as of 2026-11-08",
+            },
           },
         ],
       },
       {
         id: "insta360-speech-algorithm",
         time: "Feb 2026 - Jun 2026",
-        title: "Insta360 · Speech Algorithm Intern",
+        company: "Insta360",
+        role: "Speech Algorithm Intern",
         meta: "Shenzhen, China",
         description:
-          "Developing production-grade speech algorithms and optimizing low-latency model inference for voice applications.",
+          "I developed an end-to-end model that can run on a device and infer user intent directly from speech. I also helped evaluate large speech models.",
         works: [],
       },
       {
         id: "amphion-r-and-d",
         time: "Jun 2025 - Sep 2025",
-        title: "Amphion Technology Co., Ltd · R&D Intern",
+        company: "Amphion Technology Co., Ltd",
+        role: "R&D Intern",
         meta: "Shenzhen, China",
         description:
-          "Developed core algorithms for a voice-cloning application and supported backend model integration for video translation.",
+          "I developed a text-to-speech model for voice cloning and helped integrate it into a video translation service.",
         works: [],
       },
     ],
@@ -140,24 +170,33 @@ const selectorFixtures = {
       {
         id: "voxprivacy",
         venue: "ICLR 2026",
+        credit: "Second author",
         title: "VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models",
         description:
-          "Introduced a multi-user benchmark for measuring interactional privacy risks in speech-language models.",
+          "When a new speaker joins, will a model respect the previous speaker’s request for confidentiality? We tested for disclosure of personal information in conversations with multiple users.",
         paperUrl: "https://arxiv.org/abs/2601.19956",
-        demo: { url: "https://jensenyx.github.io/VoxPrivacy.github.io/", label: "Project & demos" },
+        demo: {
+          url: "https://jensenyx.github.io/VoxPrivacy.github.io/",
+          label: "Project & demos",
+        },
       },
       {
         id: "voxsafebench",
-        venue: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
+        venue: "IEEE/ACM TASLP",
+        credit: "Accepted · Second author",
         title: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
         description:
-          "Introduced a benchmark for evaluating social alignment in speech language models across safety, fairness, and privacy dimensions.",
+          "The same words can call for a different response depending on the speaker, tone and setting. We tested whether models use relevant speech cues while ignoring irrelevant differences.",
         paperUrl: "https://arxiv.org/abs/2604.14548",
-        demo: { url: "https://amphionteam.github.io/VoxSafeBench_demopage/", label: "Demo page" },
+        demo: {
+          url: "https://amphionteam.github.io/VoxSafeBench_demopage/",
+          label: "Demo page",
+        },
       },
       {
         id: "dialoggraph-llm",
         venue: "ECAI 2025 · Oral",
+        credit: "First author",
         title: "DialogGraph-LLM: Graph-Informed LLMs for End-to-End Audio Dialogue Intent Recognition",
         description:
           "Proposed a graph-informed framework for end-to-end intent recognition in spoken dialogue.",
@@ -166,6 +205,7 @@ const selectorFixtures = {
       {
         id: "msmt-fn",
         venue: "ADMA 2025",
+        credit: "First author",
         title: "Multi-segment Multitask Fusion Network for Marketing Audio Classification",
         description:
           "Proposed MSMT-FN for marketing-call attitude classification, achieving stronger results than prior baselines.",
@@ -235,8 +275,7 @@ const selectorFixtures = {
         permalink: "https://arxiv.org/abs/2511.11000",
         venue: "ECAI 2025 · Oral",
         date: "2025-06-01",
-        excerpt:
-          "Proposed a graph-informed framework for end-to-end intent recognition in spoken dialogue.",
+        excerpt: "Proposed a graph-informed framework for end-to-end intent recognition in spoken dialogue.",
         paperUrl: "https://arxiv.org/abs/2511.11000",
         category: "conferences",
       },
@@ -257,29 +296,51 @@ const selectorFixtures = {
     getHomeEducation: [
       {
         id: "cuhksz-msc-data-science",
-        time: "2026 年 9 月 — 2028 年 6 月",
+        time: "2026 年 9 月 — 2028 年 6 月（预计）",
         title: "香港中文大学（深圳）",
         meta: "数据科学理学硕士",
         description: null,
         courses: [
-          { name: "最优化" },
-          { name: "机器学习" },
-          { name: "数据挖掘" },
-          { name: "市场微观结构与算法交易" },
-          { name: "区块链" },
+          {
+            name: "最优化",
+          },
+          {
+            name: "机器学习",
+          },
+          {
+            name: "数据挖掘",
+          },
+          {
+            name: "市场微观结构与算法交易",
+          },
+          {
+            name: "区块链",
+          },
         ],
       },
       {
         id: "scnu-beng",
-        time: "本科",
+        time: "2022 年 9 月 — 2026 年 6 月",
         title: "华南师范大学",
-        meta: "软件工程工学学士（双学位）",
+        meta: "软件工程本科",
         description: "综合 GPA：4.06",
         courses: [
-          { name: "Python程序设计基础", score: 99 },
-          { name: "软件过程与管理", score: 95 },
-          { name: "自然语言处理", score: 99 },
-          { name: "数据挖掘与可视化", score: 99 },
+          {
+            name: "Python程序设计基础",
+            score: 99,
+          },
+          {
+            name: "软件过程与管理",
+            score: 95,
+          },
+          {
+            name: "自然语言处理",
+            score: 99,
+          },
+          {
+            name: "数据挖掘与可视化",
+            score: 99,
+          },
         ],
       },
     ],
@@ -303,18 +364,20 @@ const selectorFixtures = {
       {
         id: "iosf-ventures-ai-investment",
         time: "2026 年 11 月 - 至今",
-        title: "IOSF Ventures · AI 投资实习生",
+        company: "IOSF Ventures",
+        role: "AI 投资实习生",
         meta: "中国深圳",
         description:
-          "在 IOSF Ventures（IOSG Ventures 旗下 AI 前沿基金）参与行业研究与投资支持：梳理算力、Agent 基础设施与 Agent 应用三层的机会，并通过公司尽职调查、创始人访谈与投资备忘录检验判断。",
+          "研究算力、Agent 基础设施与应用领域的投资机会，参与公司尽调、创始人访谈和投资备忘录撰写。",
         works: [],
       },
       {
         id: "z-potentials-research",
         time: "2026 年 10 月 - 至今",
-        title: "Z Potentials · 实习生",
+        company: "Z Potentials",
+        role: "实习生",
         meta: "远程办公",
-        description: "围绕早期科技创业方向参与行业与公司研究，研究范围涵盖深度文章整理、访谈及行业和产品研究",
+        description: "跟踪早期科技公司及产品，参与访谈和深度文章整理。",
         works: [
           {
             id: "zp-a16z-openai-computer-use",
@@ -322,25 +385,31 @@ const selectorFixtures = {
             url: "https://mp.weixin.qq.com/s/M8SINitZJx-dBl9kQs2kHQ",
             byline: "主编",
             meta: "Z Potentials 公众号 · 2026-11-08",
-            summary: undefined,
-            reads: { value: "1.8 万", unit: "阅读", asOf: "截至 2026-11-08" },
+            reads: {
+              value: "1.8 万",
+              unit: "阅读",
+              asOf: "截至 2026-11-08",
+            },
           },
         ],
       },
       {
         id: "insta360-speech-algorithm",
         time: "2026 年 2 月 - 2026 年 6 月",
-        title: "影石Insta360 · 语音算法实习生",
+        company: "影石 Insta360",
+        role: "语音算法实习生",
         meta: "中国深圳",
-        description: "参与生产级语音算法开发，并针对语音应用优化低时延模型推理能力。",
+        description:
+          "开发端到端语音意图识别模型，可部署在设备端，直接从语音判断用户想执行的操作。另协助开展语音大模型评测。",
         works: [],
       },
       {
         id: "amphion-r-and-d",
         time: "2025 年 6 月 - 2025 年 9 月",
-        title: "安菲翁科技有限公司 · 研发实习生",
+        company: "安菲翁 Amphion Technology",
+        role: "研发实习生",
         meta: "中国深圳",
-        description: "为语音克隆应用开发核心算法，并支持视频翻译场景中的后端模型集成。",
+        description: "为语音克隆应用开发语音合成（TTS）模型，协助将模型接入视频翻译服务。",
         works: [],
       },
     ],
@@ -370,30 +439,42 @@ const selectorFixtures = {
       {
         id: "voxprivacy",
         venue: "ICLR 2026",
-        title: "VoxPrivacy：评估语音语言模型交互隐私的基准",
-        description: "提出面向多用户场景的基准，用于衡量语音语言模型的交互隐私风险。",
+        credit: "第二作者",
+        title: "VoxPrivacy · 多人对话中的隐私评测",
+        description:
+          "当说话人发生变化时，模型能否遵守上一位用户的保密要求？我们用多用户语音对话评测模型泄露个人信息的风险。",
         paperUrl: "https://arxiv.org/abs/2601.19956",
-        demo: { url: "https://jensenyx.github.io/VoxPrivacy.github.io/", label: "项目与演示" },
+        demo: {
+          url: "https://jensenyx.github.io/VoxPrivacy.github.io/",
+          label: "项目与演示",
+        },
       },
       {
         id: "voxsafebench",
-        venue: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
-        title: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
-        description: "提出用于评估语音语言模型社会对齐能力的基准，覆盖安全、公平与隐私维度。",
+        venue: "IEEE/ACM TASLP",
+        credit: "已录用 · 第二作者",
+        title: "VoxSafeBench · 说话人、语气和环境如何影响模型回答",
+        description:
+          "即使文字内容相同，说话人、语气和环境也可能改变合适的回应。我们评测模型能否在必要时利用这些线索，同时避免无关的声音差异影响判断。",
         paperUrl: "https://arxiv.org/abs/2604.14548",
-        demo: { url: "https://amphionteam.github.io/VoxSafeBench_demopage/", label: "演示页面" },
+        demo: {
+          url: "https://amphionteam.github.io/VoxSafeBench_demopage/",
+          label: "演示页面",
+        },
       },
       {
         id: "dialoggraph-llm",
         venue: "ECAI 2025 · Oral",
-        title: "DialogGraph-LLM：面向端到端音频对话意图识别的图增强大语言模型",
+        credit: "第一作者",
+        title: "DialogGraph-LLM · 面向端到端音频对话意图识别的图增强大语言模型",
         description: "提出图增强框架，用于端到端语音对话意图识别。",
         paperUrl: "https://arxiv.org/abs/2511.11000",
       },
       {
         id: "msmt-fn",
         venue: "ADMA 2025",
-        title: "MSMT-FN：面向营销音频分类的多片段多任务融合网络",
+        credit: "第一作者",
+        title: "MSMT-FN · 面向营销音频分类的多片段多任务融合网络",
         description: "提出 MSMT-FN 用于营销通话态度分类，相比既有基线取得更优结果。",
         paperUrl: "https://arxiv.org/abs/2511.11006",
       },
@@ -546,9 +627,7 @@ describe("profile content", () => {
 
   it("keeps the homepage master's degree expanded while the English CV stays compact", () => {
     expect(getHomeEducation("en")[0].meta).toBe("Master of Science in Data Science");
-    expect(getCvEducation("en")[0].detail).toBe(
-      "M.Sc. in Data Science · September 2026 — June 2028"
-    );
+    expect(getCvEducation("en")[0].detail).toBe("M.Sc. in Data Science · September 2026 — June 2028");
   });
 
   it("throws when no incoming summary is configured", () => {
