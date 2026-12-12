@@ -19,9 +19,9 @@ interface HomePageViewProps {
 const homeCopy = {
   zh: {
     investment: "投资研究",
-    investing: "研究 AI 算力与智能体，参与公司尽调",
+    investing: "研究 AI垂直应用与Agent Infra方向，参与公司尽调",
     engineering: "模型研发",
-    speech: "开发可在端侧部署的语音意图识别模型",
+    speech: "研发语音意图识别模型与语音大模型评测",
     focus: "当前关注",
     interests: "企业战略、战略投资与 AI 商业化",
     study: "数据科学硕士在读 · 2028 届",
