@@ -348,6 +348,7 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
                               <div>
                                 <p className="record-work-meta">
                                   <span className="record-work-byline">{work.byline}</span>
+                                  <span aria-hidden="true">·</span>
                                   <span>{work.meta}</span>
                                 </p>
                                 <a className="record-work-title" href={work.url} target="_blank" rel="noopener noreferrer" lang="zh-CN">
@@ -376,14 +377,21 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
             </header>
             <div className="record-list">
               {papers.map((paper) => {
-                const isHighlight =
-                  paper.venue.includes("ICLR") ||
-                  paper.venue.includes("Oral") ||
-                  paper.venue.includes("TASLP");
+                const [venueMain, ...venueQualParts] = paper.venue.split(" · ");
+                const venueQual = venueQualParts.join(" · ");
                 return (
                   <article className="research-row" key={paper.id}>
                     <div className="paper-meta">
-                      <span className={`paper-venue${isHighlight ? " is-highlight" : ""}`}>{paper.venue}</span>
+                      <span className="paper-venue">
+                        {venueQual ? (
+                          <>
+                            <span>{venueMain}</span>
+                            <span className="paper-venue-qual"> · {venueQual}</span>
+                          </>
+                        ) : (
+                          venueMain
+                        )}
+                      </span>
                     </div>
                     <h3 className="paper-title">
                       <a href={paper.paperUrl} target="_blank" rel="noopener noreferrer">

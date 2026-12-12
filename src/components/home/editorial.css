@@ -439,7 +439,8 @@ html[lang="en"] .ed-root .profile-signals li { grid-template-columns: 76px minma
 .ed-root .experience-row:last-child { padding-bottom: 0; }
 .ed-root .record-org-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .ed-root .record-org { font: 500 23px / 1.3 Georgia, var(--ed-serif); overflow-wrap: anywhere; }
-.ed-root .badge-current { display: inline-block; padding: 2px 8px; border: 1px solid var(--ed-accent-text); font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--ed-accent-text); }
+.ed-root .badge-current { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--ed-accent-text); }
+.ed-root .badge-current::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--ed-accent-text); }
 .ed-root .record-period { font-size: 12px; line-height: 1.7; color: var(--ed-muted); margin-top: 10px; font-variant-numeric: tabular-nums; }
 .ed-root .record-role { font-size: 15.5px; font-weight: 600; line-height: 1.55; color: var(--ed-ink); }
 .ed-root .record-description { color: var(--ed-body-ink); font-size: 13.5px; line-height: 1.85; margin-top: 10px; }
@@ -449,8 +450,8 @@ html[lang="en"] .ed-root .profile-signals li { grid-template-columns: 76px minma
 .ed-root .record-work-stat { display: flex; flex-direction: column; gap: 5px; min-width: 82px; padding: 4px 14px 0 0; border-right: 1px solid var(--ed-line); }
 .ed-root .record-work-stat strong { font: 600 28px / 1 Georgia, var(--ed-serif); color: var(--ed-accent-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ed-root .record-work-stat span { color: var(--ed-muted); font-size: 11px; letter-spacing: 0.06em; }
-.ed-root .record-work-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--ed-muted); font-size: 11.5px; line-height: 1.7; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
-.ed-root .record-work-byline { color: var(--ed-accent-text); border: 1px solid var(--ed-accent-text); padding: 1px 7px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+.ed-root .record-work-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; color: var(--ed-muted); font-size: 11.5px; line-height: 1.7; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+.ed-root .record-work-byline { color: var(--ed-accent-text); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; }
 .ed-root .record-work-asof { color: var(--ed-muted); font-size: 11px; margin-top: 8px; font-variant-numeric: tabular-nums; }
 .ed-root .record-work-title { display: inline; font: 500 14.5px / 1.7 var(--ed-serif); border-bottom: 1px solid var(--ed-line); color: var(--ed-ink); overflow-wrap: anywhere; }
 .ed-root .record-work-title:hover { color: var(--ed-accent-text); border-color: var(--ed-accent-text); }
@@ -460,10 +461,10 @@ html[lang="en"] .ed-root .profile-signals li { grid-template-columns: 76px minma
 .ed-root .research-row { padding-block: 26px; border-top: 1px solid var(--ed-line); }
 .ed-root .research-row:first-child { padding-top: 0; border: 0; }
 .ed-root .research-row:last-child { padding-bottom: 0; }
-.ed-root .paper-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 12px; line-height: 1.7; }
-.ed-root .paper-venue { padding: 2px 8px; border: 1px solid var(--ed-line); color: var(--ed-accent-text); font-weight: 600; }
-.ed-root .paper-venue.is-highlight { border-color: var(--ed-accent-text); background: color-mix(in srgb, var(--ed-accent) 6%, transparent); }
-.ed-root .paper-title { font: 500 clamp(20px, 2vw, 24px) / 1.55 var(--ed-serif); margin-top: 12px; }
+.ed-root .paper-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; line-height: 1.65; }
+.ed-root .paper-venue { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; font-family: Georgia, var(--ed-serif); font-size: 13.5px; font-style: italic; font-weight: 500; letter-spacing: 0.015em; color: var(--ed-accent-text); }
+.ed-root .paper-venue-qual { font-family: var(--ed-sans); font-style: normal; font-size: 11.5px; font-weight: 500; letter-spacing: 0.04em; color: var(--ed-muted); }
+.ed-root .paper-title { font: 500 clamp(20px, 2vw, 24px) / 1.55 var(--ed-serif); margin-top: 8px; }
 .ed-root .paper-title a:hover { color: var(--ed-accent-text); }
 .ed-root .paper-link { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--ed-accent-text); border-bottom: 1px solid var(--ed-line); padding-block: 3px; }
 .ed-root .paper-link:hover { border-color: var(--ed-accent-text); }
@@ -477,9 +478,9 @@ html[lang="en"] .ed-root .profile-signals li { grid-template-columns: 76px minma
 .ed-root .degree { font-size: 14px; font-weight: 500; line-height: 1.7; color: var(--ed-body-ink); }
 .ed-root .education-detail { font-size: 13px; line-height: 1.8; color: var(--ed-muted); }
 .ed-root .courses-label { margin: 10px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--ed-muted); }
-.ed-root .education-courses { margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.ed-root .education-courses li { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.6; color: var(--ed-body-ink); border: 1px solid var(--ed-line); padding: 4px 10px; }
-.ed-root .course-score { display: inline-grid; place-items: center; min-width: 24px; height: 19px; padding-inline: 5px; border: 1px solid var(--ed-accent-text); border-radius: 999px; color: var(--ed-accent-text); font-size: 10.5px; font-weight: 600; line-height: 1; letter-spacing: 0.03em; }
+.ed-root .education-courses { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 7px 8px; }
+.ed-root .education-courses li { display: inline-flex; align-items: baseline; gap: 7px; font-size: 12.5px; line-height: 1.6; color: var(--ed-body-ink); background: var(--ed-wash); border-radius: 3px; padding: 4px 10px; }
+.ed-root .course-score { color: var(--ed-accent-text); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* ── Projects ─────────────────────────────────────────────────────────── */
 .ed-root .project-feature { display: grid; gap: 16px; }

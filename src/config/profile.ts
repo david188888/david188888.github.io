@@ -192,7 +192,10 @@ export const publicationRecords: readonly PublicationRecord[] = [
       label: { en: "Demo page", zh: "演示页面" },
     },
     category: "conferences",
-    venue: { en: "IEEE/ACM TASLP · Journal", zh: "IEEE/ACM TASLP · 期刊" },
+    venue: {
+      en: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
+      zh: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
+    },
     title: {
       en: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
       zh: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",

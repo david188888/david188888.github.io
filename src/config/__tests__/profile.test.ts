@@ -148,7 +148,7 @@ const selectorFixtures = {
       },
       {
         id: "voxsafebench",
-        venue: "IEEE/ACM TASLP · Journal",
+        venue: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
         title: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
         description:
           "Introduced a benchmark for evaluating social alignment in speech language models across safety, fairness, and privacy dimensions.",
@@ -185,7 +185,7 @@ const selectorFixtures = {
         id: "voxsafebench",
         title: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
         permalink: "https://arxiv.org/abs/2604.14548",
-        venue: "IEEE/ACM TASLP · Journal",
+        venue: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
         date: "2026-04-01",
         paperUrl: "https://arxiv.org/abs/2604.14548",
       },
@@ -222,7 +222,7 @@ const selectorFixtures = {
         id: "voxsafebench",
         title: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
         permalink: "https://arxiv.org/abs/2604.14548",
-        venue: "IEEE/ACM TASLP · Journal",
+        venue: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
         date: "2026-04-01",
         excerpt:
           "Introduced a benchmark for evaluating social alignment in speech language models across safety, fairness, and privacy dimensions.",
@@ -377,7 +377,7 @@ const selectorFixtures = {
       },
       {
         id: "voxsafebench",
-        venue: "IEEE/ACM TASLP · 期刊",
+        venue: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
         title: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
         description: "提出用于评估语音语言模型社会对齐能力的基准，覆盖安全、公平与隐私维度。",
         paperUrl: "https://arxiv.org/abs/2604.14548",
@@ -411,7 +411,7 @@ const selectorFixtures = {
         id: "voxsafebench",
         title: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
         permalink: "https://arxiv.org/abs/2604.14548",
-        venue: "IEEE/ACM TASLP · 期刊",
+        venue: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
         date: "2026-04-01",
         paperUrl: "https://arxiv.org/abs/2604.14548",
       },
@@ -447,7 +447,7 @@ const selectorFixtures = {
         id: "voxsafebench",
         title: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
         permalink: "https://arxiv.org/abs/2604.14548",
-        venue: "IEEE/ACM TASLP · 期刊",
+        venue: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
         date: "2026-04-01",
         excerpt: "提出用于评估语音语言模型社会对齐能力的基准，覆盖安全、公平与隐私维度。",
         paperUrl: "https://arxiv.org/abs/2604.14548",

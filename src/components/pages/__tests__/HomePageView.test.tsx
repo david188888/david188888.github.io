@@ -201,9 +201,11 @@ describe("HomePageView", () => {
   it.each(["en", "zh"] as const)("omits authorship rank and poster labels while keeping ECAI Oral in %s", (locale) => {
     const html = renderToStaticMarkup(<HomePageView locale={locale} />);
 
-    expect(html).toContain('<span class="paper-venue is-highlight">ECAI 2025 · Oral</span>');
-    expect(html).toContain('<span class="paper-venue is-highlight">ICLR 2026</span>');
+    expect(html).toContain('<span class="paper-venue"><span>ECAI 2025</span><span class="paper-venue-qual"> · Oral</span></span>');
+    expect(html).toContain('<span class="paper-venue">ICLR 2026</span>');
+    expect(html).toContain('<span class="paper-venue">IEEE/ACM Transactions on Audio, Speech, and Language Processing</span>');
     expect(html).toContain('<span class="paper-venue">ADMA 2025</span>');
+    expect(html).not.toContain("paper-venue is-highlight");
     expect(html).not.toContain("First author");
     expect(html).not.toContain("Second author");
     expect(html).not.toContain("第一作者");
