@@ -48,11 +48,7 @@ export function EditorialMasthead({ locale = defaultLocale, variant = "home" }: 
       ) : (
         <nav className="masthead-nav" aria-label={navLabel}>
           {sectionLinks.map((item) => {
-            const href = sectionHref(
-              variant === "home" && item.id === "insights" ? "#insights" : item.href,
-              variant,
-              locale
-            );
+            const href = sectionHref(item.href, variant, locale);
             return href.startsWith("#") ? (
               <a key={item.id} href={href}>
                 {item.label[locale]}

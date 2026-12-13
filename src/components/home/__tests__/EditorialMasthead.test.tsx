@@ -15,6 +15,15 @@ vi.mock("@/components/navigation/LanguageSwitcher", () => ({
 import { EditorialMasthead } from "../EditorialMasthead";
 
 describe("EditorialMasthead", () => {
+  it.each([
+    ["zh", "/insights/", "深度研究"],
+    ["en", "/en/insights/", "Analysis"],
+  ] as const)("links the %s home navigation to the insights page", (locale, href, label) => {
+    const html = renderToStaticMarkup(<EditorialMasthead locale={locale} />);
+
+    expect(html).toContain(`<a href="${href}">${label}</a>`);
+  });
+
   it("keeps branding, navigation, and utilities in dedicated logical groups", () => {
     const html = renderToStaticMarkup(<EditorialMasthead locale="zh" />);
 
