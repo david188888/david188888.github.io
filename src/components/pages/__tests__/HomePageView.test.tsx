@@ -203,14 +203,14 @@ describe("TradingAgentsPageView", () => {
 
     expect(html).toContain("https://github.com/david188888/TradingAgents");
     expect(html).toContain("https://github.com/TauricResearch/TradingAgents");
-    expect(html).toContain('poster="/images/tradingagents-demo-poster-20261008.jpg"');
-    expect(html).toContain('src="/videos/tradingagents-demo-20261008.mp4"');
+    expect(html).toContain('poster="/images/tradingagents-demo-poster-20261213.jpg"');
+    expect(html).toContain('src="/videos/tradingagents-demo-20261213.mp4"');
     expect(html).toContain(locale === "zh" ? "上游与个人扩展" : "Upstream and personal extension");
     expect(html).toContain(locale === "zh" ? "不构成投资建议" : "not investment advice");
     expect(html).toContain(
       locale === "zh"
-        ? "当前 Reader 展示一条 2026 年 10 月 6 日保存的 002130.SZ 样例"
-        : "The current Reader displays a saved 002130.SZ sample from 6 October 2026"
+        ? "2026 年 12 月 13 日在 Web 工作台真实运行的 002130.SZ V9 研究"
+        : "A real V9 study of 002130.SZ run on 13 December 2026"
     );
   });
 });

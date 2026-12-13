@@ -24,9 +24,9 @@ const copy = {
       "Researching a company means weighing its financial performance, business changes, disclosures and market pricing together. TradingAgents brings those materials into a research record: what has changed, what supports the judgement, which explanations need checking, and what to investigate next. It supports company research, catalyst analysis and reviews of holding theses.",
     repository: "My repository ↗",
     upstream: "Upstream project ↗",
-    demoLabel: "24-second project demo",
+    demoLabel: "25-second project demo",
     caption:
-      "The current Reader displays a saved 002130.SZ sample from 6 October 2026, recorded with the earlier V5 workflow. English narration and captions accompany the original Chinese interface; the sample retains partial / LOW_CONFIDENCE limitations.",
+      "A real V9 study of 002130.SZ run on 13 December 2026 in the Web workbench: three isolated specialists, decision verification, independent challenge and one round of replies before synthesis. English narration and captions accompany the original Chinese interface.",
     architectureKicker: "Upstream and personal extension",
     architectureTitle: "Organising agents like a research team",
     upstreamTitle: "The foundation: LangGraph and multi-agent collaboration",
@@ -58,13 +58,13 @@ const copy = {
     runnerNote:
       "The current Web research workflow is orchestrated directly by a dedicated Python runner; the classic LangGraph workflow remains in the project.",
     architectureSource: "View this project's research architecture ↗",
-    exampleTitle: "From a thematic connection to business evidence",
+    exampleTitle: "From a growth story to evidence of delivery",
     exampleIntro:
-      "The historical sample in the video examines Woer Heat-Shrinkable Material (002130.SZ) and its connection to the AI supply chain, as of 6 October 2026. The saved record turns a broad industry narrative into three questions for further investigation.",
+      "The sample in the video studies Woer Heat-Shrinkable Material (002130.SZ), with materials as of 13 December 2026. All 17 Insights went through decision verification and independent challenge, and the synthesis is neutral.",
     findings: [
-      { title: "What do the saved materials establish?", body: "Consolidated financial data, disclosure titles, prices and valuation context support observations about company totals and market positioning." },
-      { title: "What remains unconfirmed?", body: "Those materials do not establish the share of revenue, customers or orders tied to AI. Insufficient evidence also does not establish that the business connection is absent." },
-      { title: "What should be checked next?", body: "Examine product and customer breakdowns, full disclosures and the use of project funds to distinguish direct supply, indirect benefits and ordinary capacity expansion." },
+      { title: "What do the saved materials establish?", body: "Current-generation high-speed cables are in stable volume production and the high-speed communication cable business is still growing; operating cash flow improved year on year, and better expense efficiency partly offset gross-margin pressure." },
+      { title: "What remains unconfirmed?", body: "Pilot validation of the next-generation product cannot yet be treated as certain earnings growth; revenue growth has not translated proportionally into profit, and inventory is growing faster than revenue." },
+      { title: "What should be checked next?", body: "Verify whether next-generation high-speed cables have product-level volume orders and customer confirmation, then track whether inventory converts into sales and cash, and the utilisation and returns of new capacity." },
     ],
     readerBody:
       "In the Reader, a judgement links to its supporting facts and saved sources. Specialist outputs and challenge comments remain available alongside it. Keeping judgements, evidence and open questions together gives researchers a starting point for further due diligence.",
@@ -82,9 +82,9 @@ const copy = {
       "研究一家公司，需要把财务表现、业务变化、重要公告和市场定价放在一起判断。TradingAgents 将这些资料组织成一份研究记录：公司有哪些值得关注的变化，判断依据是什么，哪些解释仍需核查，以及下一步应该查什么。支持公司研究、催化因素分析与持仓假设复核。",
     repository: "我的项目仓库 ↗",
     upstream: "上游项目 ↗",
-    demoLabel: "24 秒项目演示",
+    demoLabel: "25 秒项目演示",
     caption:
-      "当前 Reader 展示一条 2026 年 10 月 6 日保存的 002130.SZ 样例，由此前的 V5 流程生成。英文旁白与字幕对应原始中文界面；样例保留 partial / LOW_CONFIDENCE 的限制。",
+      "2026 年 12 月 13 日在 Web 工作台真实运行的 002130.SZ V9 研究：三个独立专项、决策核验、独立质疑与一轮回应后形成综合判断。英文旁白与字幕对应原始中文界面。",
     architectureKicker: "上游与个人扩展",
     architectureTitle: "把投研团队的分工写进 Agent 架构",
     upstreamTitle: "架构起点：LangGraph 与多 Agent 协作",
@@ -116,13 +116,13 @@ const copy = {
     runnerNote:
       "当前 Web 的上述研究流程由专用 Python 运行器直接编排；经典 LangGraph 流程仍保留在项目中。",
     architectureSource: "查看本项目研究架构 ↗",
-    exampleTitle: "从“概念关联”追问到业务依据",
+    exampleTitle: "从增长叙事追问到兑现证据",
     exampleIntro:
-      "视频中的历史样例研究了沃尔核材（002130.SZ）与 AI 产业链的业务关联，研究截点为 2026 年 10 月 6 日。保存的记录把一个宽泛的行业叙事拆成了三个可以继续核查的问题。",
+      "视频中的样例研究沃尔核材（002130.SZ），资料截至 2026 年 12 月 13 日。17 条观点全部经过决策核验与独立质疑，综合判断为中性。",
     findings: [
-      { title: "已有材料能说明什么？", body: "合并财务数据、公告标题、行情与估值背景，可以支持总量和市场层面的观察。" },
-      { title: "还不能确认什么？", body: "这些材料不足以确认 AI 相关业务的收入、客户或订单占比；材料不足也不能直接证明关联不存在。" },
-      { title: "下一步查什么？", body: "查看产品与客户拆分、相关公告正文和项目资金用途，区分直接供货、间接受益与一般扩产。" },
+      { title: "已有材料能说明什么？", body: "现有代际高速线已稳定量产，高速通信线业务仍在增长；经营现金流同比改善，费用效率改善部分抵消了毛利率压力。" },
+      { title: "还不能确认什么？", body: "新一代产品的试产验证不能视为确定的业绩增量；收入增长尚未等比例转化为利润，存货增长快于收入。" },
+      { title: "下一步查什么？", body: "核验新一代高速线是否取得产品级批量订单与客户确认，跟踪存货能否转化为销售和现金，以及新增产能的利用率与回报。" },
     ],
     readerBody:
       "在阅读界面中，可以从研究判断查看关联事实与保存来源，也可以回看各 Agent 的专项产物和挑战意见。研究记录将判断、依据和待查问题放在一起，为后续尽调提供入口。",
@@ -223,7 +223,7 @@ export function TradingAgentsPageView({ locale = defaultLocale }: TradingAgentsP
             <figcaption id="tradingagents-demo-caption">
               {text.caption} {locale === "zh" ? "音乐：" : "Music: "}
               <a href="https://ende.app/" target="_blank" rel="noopener noreferrer">Sascha Ende / Ende.app</a>
-              {" · Happy Beats Business Moves Vol. 12."}
+              {" · Happy Beats Business Moves Vol. 11."}
             </figcaption>
           </figure>
           <div className="detail-content ta-detail">
