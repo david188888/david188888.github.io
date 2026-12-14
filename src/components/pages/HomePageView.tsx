@@ -19,9 +19,9 @@ interface HomePageViewProps {
 const homeCopy = {
   zh: {
     investment: "投资研究",
-    investing: "研究 AI垂直应用与Agent Infra方向，参与公司尽调",
+    investing: "开展早期 AI 项目尽调，独立撰写投资报告",
     engineering: "模型研发",
-    speech: "研发语音意图识别模型与语音大模型评测",
+    speech: "开发端侧语音意图识别模型，参与语音大模型评测",
     focus: "当前关注",
     interests: "企业战略、战略投资与 AI 商业化",
     study: "数据科学硕士在读 · 2028 届",
@@ -49,9 +49,9 @@ const homeCopy = {
   },
   en: {
     investment: "Investing",
-    investing: "I research AI compute and agents and support due diligence.",
+    investing: "Conduct due diligence on early-stage AI companies and author investment reports.",
     engineering: "Speech AI",
-    speech: "I built a model that can infer intent from speech on a device.",
+    speech: "Developed an on-device speech intent model and helped evaluate speech LLMs.",
     focus: "Focus",
     interests: "Corporate strategy, investing and AI commercialization",
     study: "MSc Data Science, 2028",
