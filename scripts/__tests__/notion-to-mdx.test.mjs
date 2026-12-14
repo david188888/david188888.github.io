@@ -436,7 +436,7 @@ describe("renderer compatibility", () => {
   it("renders the converted body, note and marks included", () => {
     const html = renderMarkdownToHtml(convertNotionFetch(FETCH).body);
 
-    expect(html).toContain('<h2>一个小节</h2>');
+    expect(html).toContain('<h2 id="section-1">一个小节</h2>');
     expect(html).toMatch(/<span class="mk mk-red" data-mark="mk-[a-z0-9]+-\d+">/);
     expect(html).toContain('<ol><li>有序项一</li><li>有序项二</li></ol>');
     expect(html).toMatch(

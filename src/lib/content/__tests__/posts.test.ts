@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { basename } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { LocalizedPost } from "../posts";
-import { getLocalizedPost, getOpeningParagraphHtml, getPostSlugs, renderMarkdownToHtml, selectPublishedPosts } from "../posts";
+import { getLocalizedPost, getOpeningParagraphHtml, getPostHeadings, getPostSlugs, renderMarkdownToHtml, selectPublishedPosts } from "../posts";
 
 describe("getOpeningParagraphHtml", () => {
   it("uses the complete opening prose, preserving emphasis rather than a later highlight", () => {
@@ -44,7 +44,7 @@ describe("renderMarkdownToHtml", () => {
       "## Section\n\n- one\n- two\n\n[Source](https://example.com)\n\nInline <script>alert(1)</script> text"
     );
 
-    expect(html).toContain("<h2>Section</h2>");
+    expect(html).toContain('<h2 id="section-1">Section</h2>');
     expect(html).toContain("<ul><li>one</li><li>two</li></ul>");
     expect(html).toContain('<a href="https://example.com" rel="noreferrer" target="_blank">Source</a>');
     expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
@@ -84,7 +84,7 @@ describe("renderMarkdownToHtml", () => {
     const html = renderMarkdownToHtml("第一段。\n\n---\n\n## 下一节\n\n第二段。");
 
     expect(html).toContain("<hr />");
-    expect(html).toContain("<h2>下一节</h2>");
+    expect(html).toContain('<h2 id="section-1">下一节</h2>');
     // The literal dashes must never reach the page as text.
     expect(html).not.toContain("<p>---</p>");
   });
@@ -180,7 +180,7 @@ describe("renderMarkdownToHtml inline syntax", () => {
   it("applies inline syntax inside headings and list items", () => {
     const html = renderMarkdownToHtml("## 标题带 ==red|标记==\n\n- 列表 **加粗**\n- 列表二");
 
-    expect(html).toMatch(/<h2>标题带 <span class="mk mk-red"[^>]*>标记<\/span><\/h2>/);
+    expect(html).toMatch(/<h2 id="section-1">标题带 <span class="mk mk-red"[^>]*>标记<\/span><\/h2>/);
     expect(html).toContain("<ul><li>列表 <strong>加粗</strong></li><li>列表二</li></ul>");
   });
 
@@ -389,5 +389,20 @@ describe("renderMarkdownToHtml citations", () => {
         expect(html, `${slug} (${locale})`).toContain('<ol class="cite-sources">');
       }
     }
+  });
+});
+
+describe("getPostHeadings", () => {
+  it("lists h2 headings with the same ids the renderer gives them", () => {
+    const body =
+      "开头。\n\n## 第一节 ==red|带标记==\n\n正文。\n\n<figure>\n\n## 图里的字不算\n\n</figure>\n\n### 小节\n\n## 第二节 [链接](https://example.com)";
+    const headings = getPostHeadings(body);
+    const html = renderMarkdownToHtml(body);
+
+    expect(headings).toEqual([
+      { id: "section-1", text: "第一节 带标记" },
+      { id: "section-2", text: "第二节 链接" },
+    ]);
+    for (const { id } of headings) expect(html).toContain(`<h2 id="${id}">`);
   });
 });

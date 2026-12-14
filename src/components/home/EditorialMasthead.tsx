@@ -23,6 +23,8 @@ export type EditorialMastheadVariant = "home" | "page" | "project";
 interface EditorialMastheadProps {
   locale?: Locale;
   variant?: EditorialMastheadVariant;
+  /** Section the current page belongs to; its link is marked `aria-current`. */
+  current?: "insights";
 }
 
 function sectionHref(href: string, variant: EditorialMastheadVariant, locale: Locale) {
@@ -30,7 +32,11 @@ function sectionHref(href: string, variant: EditorialMastheadVariant, locale: Lo
   return localizedHref(`/${href}`, locale);
 }
 
-export function EditorialMasthead({ locale = defaultLocale, variant = "home" }: EditorialMastheadProps) {
+export function EditorialMasthead({
+  locale = defaultLocale,
+  variant = "home",
+  current,
+}: EditorialMastheadProps) {
   const navLabel = locale === "zh" ? "页面导航" : "Page navigation";
 
   return (
@@ -49,12 +55,18 @@ export function EditorialMasthead({ locale = defaultLocale, variant = "home" }: 
         <nav className="masthead-nav" aria-label={navLabel}>
           {sectionLinks.map((item) => {
             const href = sectionHref(item.href, variant, locale);
+            // Insights is the one section that is its own page, so it keeps the
+            // accent colour everywhere and is underlined while you are inside it.
+            const linkProps = {
+              className: item.id === "insights" ? "masthead-nav-feature" : undefined,
+              "aria-current": item.id === current ? ("page" as const) : undefined,
+            };
             return href.startsWith("#") ? (
-              <a key={item.id} href={href}>
+              <a key={item.id} href={href} {...linkProps}>
                 {item.label[locale]}
               </a>
             ) : (
-              <Link key={item.id} href={href}>
+              <Link key={item.id} href={href} {...linkProps}>
                 {item.label[locale]}
               </Link>
             );

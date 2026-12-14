@@ -13,6 +13,8 @@ interface AlignedPageShellProps {
   className?: string;
   /** Keeps the masthead visible and adds the article reading indicator. */
   readingProgress?: boolean;
+  /** Masthead section to mark as the current page. */
+  mastheadCurrent?: "insights";
 }
 
 const footerNote: Record<Locale, string> = {
@@ -25,6 +27,7 @@ export function AlignedPageShell({
   sections,
   className,
   readingProgress = false,
+  mastheadCurrent,
 }: AlignedPageShellProps) {
   return (
     <div className="ed-root">
@@ -32,11 +35,11 @@ export function AlignedPageShell({
       <div className="ed-site">
         {readingProgress ? (
           <div className="ed-reading-masthead">
-            <EditorialMasthead locale={locale} variant="page" />
+            <EditorialMasthead locale={locale} variant="page" current={mastheadCurrent} />
             <ReadingProgress />
           </div>
         ) : (
-          <EditorialMasthead locale={locale} variant="page" />
+          <EditorialMasthead locale={locale} variant="page" current={mastheadCurrent} />
         )}
         <main
           className={`home-motion-shell aligned-page-shell ${

@@ -21,7 +21,14 @@ describe("EditorialMasthead", () => {
   ] as const)("links the %s home navigation to the insights page", (locale, href, label) => {
     const html = renderToStaticMarkup(<EditorialMasthead locale={locale} />);
 
-    expect(html).toContain(`<a href="${href}">${label}</a>`);
+    expect(html).toContain(`<a href="${href}" class="masthead-nav-feature">${label}</a>`);
+  });
+
+  it("marks the insights link as the current page only when asked", () => {
+    expect(renderToStaticMarkup(<EditorialMasthead locale="zh" />)).not.toContain("aria-current");
+    expect(renderToStaticMarkup(<EditorialMasthead locale="zh" variant="page" current="insights" />)).toContain(
+      '<a href="/insights/" class="masthead-nav-feature" aria-current="page">深度研究</a>'
+    );
   });
 
   it("keeps branding, navigation, and utilities in dedicated logical groups", () => {

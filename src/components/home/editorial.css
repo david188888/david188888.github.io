@@ -839,7 +839,14 @@ html:has(.ed-root) { scroll-behavior: smooth; scroll-padding-top: 30px; }
 }
 .ed-root .aligned-page-shell--article {
   --insight-reading-width: 880px;
-  --insight-note-gutter: 200px;
+  /* Free space on each side of the centred 880px column. .aligned-page-shell
+     clips horizontal overflow at its own width, which is the 1240px site width
+     minus .ed-root's clamp(20px, 5.5vw, 88px) padding on narrower screens, so a
+     fixed-width gutter or TOC was cut off (by 20px at 1440, 46px at 1280). */
+  --insight-side-space: calc((min(1240px, 100vw - 2 * clamp(20px, 5.5vw, 88px)) - var(--insight-reading-width)) / 2);
+  /* 8px of slack covers a classic scrollbar, which 100vw counts but the layout
+     does not. */
+  --insight-note-gutter: min(176px, var(--insight-side-space) - 8px);
 }
 
 .ed-root .aligned-page-shell--insights-list .aligned-page-container {
@@ -1010,7 +1017,7 @@ html:has(.ed-root) { scroll-behavior: smooth; scroll-padding-top: 30px; }
   column-gap: 24px;
 }
 .ed-root .aligned-page-shell--article .aligned-article-prose .insight-body:has(.side-note) {
-  width: calc(100% + var(--insight-note-gutter, 200px));
+  width: calc(100% + var(--insight-note-gutter, 176px));
   grid-template-columns: minmax(0, var(--insight-reading-width)) minmax(0, 1fr);
 }
 .ed-root .aligned-page-shell--article .aligned-article-prose .insight-body > .note-pair > .side-note,
@@ -1034,9 +1041,9 @@ html:has(.ed-root) { scroll-behavior: smooth; scroll-padding-top: 30px; }
 .ed-root .aligned-page-shell--article .aligned-article-prose .insight-body > :first-child,
 .ed-root .aligned-page-shell--article .aligned-article-prose .insight-body > .note-pair:first-child > p:first-child { margin-top: 0; }
 
-/* 有批注时正文加批注槽共 1080px，放不进编辑版页边距时批注回落到正文下方。
-   纯正文（无批注）没有这条限制，最大可用宽度是 880px。 */
-@media (max-width: 1260px) {
+/* 有批注时批注槽宽度取正文右侧的实际余量（最多 176px）。1350px 以下余量不足
+   150px，批注回落到正文下方。纯正文（无批注）没有这条限制，最大可用宽度是 880px。 */
+@media (max-width: 1349px) {
   .ed-root .aligned-page-shell--article .aligned-article-prose .insight-body:has(.side-note) {
     width: 100%;
     grid-template-columns: minmax(0, 1fr);
@@ -1229,4 +1236,177 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
 }
 @media (prefers-reduced-motion: reduce) {
   .ed-root #reading article:not([hidden]) { animation: none; }
+}
+
+/* ── Insights navigation ──────────────────────────────────────────────────
+   Insights is the only masthead section that is a page of its own, so its
+   link keeps the accent colour on every page and is underlined while the
+   reader is inside it (aria-current="page" comes from AlignedPageShell). */
+.ed-root .masthead-nav a.masthead-nav-feature { color: var(--ed-accent-text); }
+.ed-root .masthead-nav a[aria-current="page"] {
+  color: var(--ed-accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 9px;
+}
+
+/* Article table of contents. Wide screens: a sticky column in the empty space
+   left of the 880px reading column. Narrow screens: a collapsible block above
+   the body. The column is sized from --insight-side-space, the space the
+   clipping shell really leaves left of the prose; below 1350px that space is
+   under 160px and the compact block takes over. */
+.ed-root .aligned-page-shell--article .insight-reading-section .aligned-section-content { position: relative; }
+.ed-root .aligned-page-shell--article .aligned-article-prose .insight-body > h2 { scroll-margin-top: 110px; }
+.ed-root .insight-toc { display: none; }
+.ed-root .insight-toc-label {
+  margin: 0 0 14px;
+  color: var(--ed-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.ed-root .insight-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--ed-line);
+}
+.ed-root .insight-toc-list li { margin: 0; padding: 0; }
+.ed-root .insight-toc-list a {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 4px;
+  margin-left: -1px;
+  padding: 6px 0 6px 13px;
+  border-left: 2px solid transparent;
+  color: var(--ed-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.ed-root .insight-toc-list a:hover { color: var(--ed-ink); }
+.ed-root .insight-toc-list a[data-active="true"] {
+  border-left-color: var(--ed-accent-text);
+  color: var(--ed-accent-text);
+  font-weight: 600;
+}
+.ed-root .insight-toc-index { font: 11px/1.95 ui-monospace, "SFMono-Regular", monospace; opacity: 0.75; }
+.ed-root .insight-toc-compact {
+  margin: 0 0 30px;
+  border: 1px solid var(--ed-line);
+  border-radius: 4px;
+  background: var(--ed-wash);
+}
+.ed-root .insight-toc-compact summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: var(--ed-ink);
+  font-size: 13px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.ed-root .insight-toc-compact summary::-webkit-details-marker { display: none; }
+.ed-root .insight-toc-compact summary::after { content: "+"; margin-left: auto; color: var(--ed-muted); font-weight: 400; }
+.ed-root .insight-toc-compact[open] summary::after { content: "−"; }
+.ed-root .insight-toc-count { color: var(--ed-muted); font: 11px ui-monospace, "SFMono-Regular", monospace; }
+.ed-root .insight-toc-compact .insight-toc-list { margin: 0 16px 14px; }
+@media (min-width: 1350px) {
+  .ed-root .insight-toc {
+    display: block;
+    position: absolute;
+    top: 26px;
+    bottom: 0;
+    right: calc(100% + 28px);
+    width: clamp(120px, var(--insight-side-space) - 36px, 150px);
+  }
+  .ed-root .insight-toc-sticky {
+    position: sticky;
+    top: 104px;
+    max-height: calc(100vh - 128px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .ed-root .insight-toc-compact { display: none; }
+}
+
+/* Tables inside article bodies are authored as block HTML
+   (<figure class="insight-table">), because the post renderer has no Markdown
+   table syntax. They span the note gutter like diagrams and scroll sideways on
+   phones instead of squeezing their columns. */
+.ed-root .aligned-article-prose .insight-body > .insight-table { margin: 1.8em 0 0; overflow-x: auto; }
+.ed-root .insight-table table {
+  width: 100%;
+  min-width: 620px;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.ed-root .insight-table th {
+  padding: 0 16px 10px 0;
+  border-bottom: 1px solid var(--ed-ink);
+  color: var(--ed-ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+}
+.ed-root .insight-table td {
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--ed-line);
+  color: var(--ed-body-ink);
+  vertical-align: top;
+}
+.ed-root .insight-table td:first-child { min-width: 6.5em; color: var(--ed-ink); font-weight: 600; }
+
+/* Insights index: tags, reading time and a read cue under each entry, plus an
+   accent bar that slides in on hover so the row reads as one link. */
+.ed-root .aligned-page-shell--insights-list .home-latest-insight { position: relative; }
+.ed-root .aligned-page-shell--insights-list .home-latest-insight::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  bottom: 30px;
+  left: -18px;
+  width: 2px;
+  background: var(--ed-accent-text);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 220ms ease;
+}
+.ed-root .aligned-page-shell--insights-list .home-latest-insight:hover::before,
+.ed-root .aligned-page-shell--insights-list .home-latest-insight:focus-visible::before { transform: scaleY(1); }
+.ed-root .insight-index-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 14px 0 0;
+  color: var(--ed-muted);
+  font-size: 12px;
+}
+.ed-root .insight-index-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.ed-root .insight-index-tags span {
+  padding: 1px 9px;
+  border: 1px solid var(--ed-line);
+  border-radius: 999px;
+  font-size: 11.5px;
+}
+.ed-root .insight-index-time { font-variant-numeric: tabular-nums; }
+.ed-root .insight-index-more {
+  margin-left: auto;
+  color: var(--ed-accent-text);
+  font-weight: 600;
+  opacity: 0.7;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.ed-root .home-latest-insight:hover .insight-index-more,
+.ed-root .home-latest-insight:focus-visible .insight-index-more { opacity: 1; transform: translateX(3px); }
+@media (max-width: 650px) {
+  .ed-root .aligned-page-shell--insights-list .home-latest-insight::before { left: -10px; top: 23px; bottom: 26px; }
+  .ed-root .insight-index-more { margin-left: 0; }
 }

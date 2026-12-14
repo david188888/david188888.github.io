@@ -11,7 +11,7 @@ describe("InsightBody", () => {
       />
     );
 
-    expect(html).toContain("<h2>Before</h2>");
+    expect(html).toContain('<h2 id="section-1">Before</h2>');
     expect(html).toContain('<figure class="diagram">');
     expect(html).toContain("<p>Flow</p>");
     expect(html).toContain("After &lt;script&gt;alert('x')&lt;/script&gt;");

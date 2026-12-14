@@ -20,6 +20,46 @@ let annotationIds = createAnnotationIdFactory();
 
 function resetAnnotationIds(): void {
   annotationIds = createAnnotationIdFactory();
+  sectionCount = 0;
+}
+
+/**
+ * Running count of `## ` headings in the document being rendered. Each h2 gets
+ * `id="section-N"`, so the article table of contents can link to it. Numbering
+ * by position (not by heading text) keeps the anchors identical across the
+ * Chinese source and its translation.
+ */
+let sectionCount = 0;
+
+export interface PostHeading {
+  id: string;
+  text: string;
+}
+
+/** Plain text of a heading's inline Markdown, for the table of contents. */
+function headingPlainText(value: string): string {
+  return value
+    .replace(/==(?:[a-z]+\|)?/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*~`]/g, "")
+    .trim();
+}
+
+/**
+ * Lists the post's `## ` headings with the same ids `renderMarkdownToHtml`
+ * gives them. Both walk the same segments and blocks in the same order.
+ */
+export function getPostHeadings(body: string): PostHeading[] {
+  const headings: PostHeading[] = [];
+  for (const segment of splitMarkdownSegments(body)) {
+    if (segment.type === "html") continue;
+    for (const block of segment.content.trim().split(/\n{2,}/)) {
+      const trimmed = block.trim();
+      if (!trimmed.startsWith("## ")) continue;
+      headings.push({ id: `section-${headings.length + 1}`, text: headingPlainText(trimmed.slice(3)) });
+    }
+  }
+  return headings;
 }
 
 /**
@@ -527,7 +567,10 @@ function renderMarkdownBlock(trimmed: string): string {
   if (isThematicBreak(trimmed)) return "<hr />";
   if (trimmed === sourcesListBlock) return renderSourcesList(trimmed.split(/\r?\n/));
   if (trimmed.startsWith("### ")) return `<h3>${renderInlineMarkdown(trimmed.slice(4))}</h3>`;
-  if (trimmed.startsWith("## ")) return `<h2>${renderInlineMarkdown(trimmed.slice(3))}</h2>`;
+  if (trimmed.startsWith("## ")) {
+    sectionCount += 1;
+    return `<h2 id="section-${sectionCount}">${renderInlineMarkdown(trimmed.slice(3))}</h2>`;
+  }
   if (trimmed.startsWith("# ")) return `<h1>${renderInlineMarkdown(trimmed.slice(2))}</h1>`;
 
   const lines = trimmed.split(/\r?\n/);
