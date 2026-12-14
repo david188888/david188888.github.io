@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+
 /**
  * How a post source file is read, shared by the build-time translator
  * (`scripts/translate-content.mjs`) and the site loader
@@ -128,4 +131,26 @@ export function getTargetLanguage(sourceLanguage) {
   if (sourceLanguage === "zh") return "en";
   if (sourceLanguage === "en") return "zh";
   throw new Error(`Unsupported source language: ${sourceLanguage}`);
+}
+
+/**
+ * Both the site and translator must prefer a supplied edition, even on --force.
+ * Only root MDX files create routes. A declared but missing edition is an error.
+ * @param {string} sourcePath
+ * @param {Record<string, unknown>} frontmatter
+ * @param {"zh" | "en"} targetLanguage
+ */
+export function readAlternatePost(sourcePath, frontmatter, targetLanguage) {
+  if (frontmatter.alternate === undefined) return null;
+  if (frontmatter.alternate !== targetLanguage) {
+    throw new Error(`${sourcePath}: expected alternate: ${targetLanguage}.`);
+  }
+  const file = join(dirname(sourcePath), targetLanguage, basename(sourcePath));
+  const alternate = parseFrontmatter(readFileSync(file, "utf8"));
+  const { language, title, date } = alternate.frontmatter;
+  if (language !== targetLanguage || date !== frontmatter.date ||
+      typeof title !== "string" || !title.trim() || !alternate.body.trim()) {
+    throw new Error(`${file}: check alternate language, date, title and body.`);
+  }
+  return alternate;
 }

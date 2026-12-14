@@ -1,0 +1,266 @@
+---
+title: "机器人部署学：谁在为每产出小时的真实成本买单"
+date: "2026-12-14"
+language: zh
+alternate: en
+excerpt: "2026 年，决定机器人能否留在产线上的，已经不是能力上限，而是每个有效工作小时的成本。以这一成本衡量，目前具备经济性的是窄任务机器人，通用人形机器人尚未达到。"
+tags:
+  - Robotics
+  - AI
+  - Investment
+---
+
+*[0xjacobzhao](https://linktr.ee/0xjacobzhao) 与 David Liu 合著 · 本文已发表于[微信公众号](https://mp.weixin.qq.com/s/fmobKdw8QfDJo51dOKa6wA)。*
+
+## 核心观点
+
+1. 客户买的是每产出小时成本。 能力达标而经济性不达标的系统会被停用，Amazon Blue Jay 是目前最有代表性的反例。
+2. 整机降价一半救不了这笔账。 维护或人工监督任何一项向悲观方向偏离，造成的损失都大于整机价格腰斩带来的节省。
+3. 人工干预率是全行业最关键的隐藏变量。 它对应的三年成本区间跨度达 60 倍，比整机本身还宽；中国 2026 年 6 月实施的行业标准第一次给了它统一量尺。
+4. 跨过门槛的是“窄任务 + 结构化环境 + 昂贵人工基线”的组合，而不是某种形态。 全球通用人形案例的上限停在 DE3，没有一个进入“客户经济性可见”。
+5. 护城河不在整机，而在“让一台机器人在客户现场少人干预地跑满一年”的全部能力。 部署周期以天计还是以月计，比技术路线更能区分平台与集成商。
+
+## 一、客户买的不是机器人，而是每产出小时成本
+
+工业和物流客户的采购决策，不发生在“这台机器人多先进”这一层，而发生在“这个工位每产出一个有效工作小时，要付多少钱”这一层。本报告用一个把稼动率和干预率强制计入分母的公式来描述它：
+
+每产出小时成本（CPH）= 年化机器人总成本 ÷（排班小时 × 稼动率 × 自主率 × 任务成功率）
+
+只有当 CPH 除以相对吞吐比之后低于全负担人工时薪，采购才成立。
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/zh-1.png" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/zh-1.png" width="1672" height="941" loading="lazy" decoding="async" alt="图 1　决定每产出小时成本的五个变量，整机成本不是主变量"></a>
+  <figcaption>图 1　决定每产出小时成本的五个变量，整机成本不是主变量<small>来源：本报告框架</small></figcaption>
+</figure>
+
+行业里流行的“6 个月回收期”测算，错误几乎都出在分母上：它们默认机器人排了多少班就干了多少活，把“在场但没干活”“干活但要人盯着”“干了但干错了”的时间全部藏了起来。
+
+把这个公式套到一台仓储搬运人形上（三年、每天 16 小时、每年 350 天，共 16,800 排班小时，对标全负担人工 30.5 美元/小时），结果如图 2。只有乐观情景在任何稼动率下都低于人工；基准情景即使稼动率 100%，每小时成本也已高于人工。
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/zh-2.png" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/zh-2.png" width="1558" height="766" loading="lazy" decoding="async" alt="图 2　基准情景下，机器人每产出小时成本已高于它要替代的人工"></a>
+  <figcaption>图 2　基准情景下，机器人每产出小时成本已高于它要替代的人工<small>来源：本报告情景测算；人工对标值来自 Agility 投资者材料（30.5 美元/小时为全负担人工成本，而非 Digit 的价格）</small></figcaption>
+</figure>
+
+这个框架有一条有力的反面证据。Amazon 在 2025 年 10 月发布 Blue Jay 多臂拣选工作站，官方口径可处理站点约 75% 的品类；2026 年 2 月 25 日，Amazon 在同一篇官方文章中更新说明，已不再在运营中使用该系统，相关技术将用于其他项目。Amazon 拥有全球最大的已部署机队（自 2012 年起累计超过 100 万台）、最强的部署工程能力和最低的资本成本。在这样的条件下，一个覆盖 75% 品类的系统仍被停用，更可能的原因是经济性不达标，而非能力不足。
+
+支付方同样需要区分。部署经济学的第一道筛子是“谁在为这次部署买单”。终端客户为自身 ROI 付款，复购由客户自己的账本融资，这才是可外推的需求信号。财政预算建设的数据采集中心、股东或关联方的战略采购、供应商补贴的试点、文娱展演租赁，都不能作为行业单位经济的基准。以优必选为例，其 2025 年可识别的人形订单中，约 54% 流向政府出资的数据采集与测试中心。
+
+表 1　支付方检验：部署经济学的第一道筛子
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">支付方类型</th><th scope="col">复购可持续性</th><th scope="col">典型案例</th></tr></thead>
+    <tbody>
+      <tr><td>终端客户自身 ROI</td><td>高：由客户自己的账本自我融资</td><td>极智嘉的世界 500 强复购；云深处的电网与消防采购；Moxi 的医院机队扩张</td></tr>
+      <tr><td>财政 / 政策预算</td><td>低：取决于财政周期与招标节奏</td><td>优必选 2025 年可识别人形订单中约 54% 流向政府出资的数采与测试中心</td></tr>
+      <tr><td>股东 / 关联方</td><td>中低：不构成独立需求信号</td><td>Tesla 自用；Apptronik–Mercedes；Wandercraft–Renault；1X–EQT 组合企业</td></tr>
+      <tr><td>供应商补贴的试点</td><td>不适用：本身即营销支出</td><td>多数首站点人形试点，条款普遍未披露</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+凡不能通过第一行的部署，其单位经济数据都不应外推为行业基准。这也直接否定了把“某国年度人形订单额”当作需求强度指标的做法。
+
+## 二、整机降价一半，救不了当前这笔账
+
+以仓储搬运人形的基准三年 TCO 56 万美元为起点（图 3），整机摊销只占不到一半。剩下的部分里，维护与备件、人工监督两项合计 21 万美元，而这两项在全行业都没有公开数据。
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/zh-3.png" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/zh-3.png" width="1558" height="766" loading="lazy" decoding="async" alt="图 3　基准情景三年 TCO 56 万美元，整机只占不到一半"></a>
+  <figcaption>图 3　基准情景三年 TCO 56 万美元，整机只占不到一半<small>来源：本报告情景测算（非市场事实）；整机按 9–10 万美元或 8,500 美元/月 RaaS 折算</small></figcaption>
+</figure>
+
+在这个结构上做敏感性测试，结果显示：整机降价 50%，三年 TCO 只减少 13.5 万美元；而维护或人工监督任何一项从基准恶化到悲观，就各自增加 18 万美元（图 4）。单独一个运营变量的不利实现，就足以抵消硬件腰斩的全部收益。
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/zh-4.png" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/zh-4.png" width="1558" height="612" loading="lazy" decoding="async" alt="图 4　维护和人工监督的影响都超过整机降价 50%"></a>
+  <figcaption>图 4　维护和人工监督的影响都超过整机降价 50%</figcaption>
+</figure>
+
+硬件减半之后再看分母：只要稼动率低于约 83%，或维护、监督任一项落在悲观区间，这台机器人的每产出小时成本仍然高于它要替代的人。反解可得，硬件减半后，要在 30.5 美元/小时的人工对标下守住优势，三年内必须交付至少约 13,900 个有效产出小时，即年均约 4,600 小时。
+
+这个数字是最有操作价值的单一结论。它把“人形什么时候有经济性”这个模糊的问题，转成了一个可以直接向厂商索取的尽调指标：请提供该站点过去 12 个月的有效运行小时。
+
+表 2　硬件降价 50% 之后的每产出小时成本
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">情景（硬件已减半）</th><th scope="col">三年 TCO</th><th scope="col">有效产出小时</th><th scope="col">CPH</th><th scope="col">对比人工 30.5 美元</th></tr></thead>
+    <tbody>
+      <tr><td>100% 稼动，基准维护与监督</td><td>42.5 万</td><td>16,800</td><td>25.3 美元</td><td>低 17%</td></tr>
+      <tr><td>85% 稼动</td><td>42.5 万</td><td>14,280</td><td>29.8 美元</td><td>基本持平</td></tr>
+      <tr><td>70% 稼动</td><td>42.5 万</td><td>11,760</td><td>36.1 美元</td><td>高 18%</td></tr>
+      <tr><td>100% 稼动，悲观监督</td><td>60.5 万</td><td>16,800</td><td>36.0 美元</td><td>高 18%</td></tr>
+      <tr><td>70% 稼动，悲观监督</td><td>60.5 万</td><td>11,760</td><td>51.4 美元</td><td>高 69%</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+## 三、人工干预率：最关键、也最隐蔽的变量
+
+“是否遥操作”这个问法本身就是错的。人工介入至少有五类，成本载体和收敛前景各不相同：远程遥操作、现场人工复位（扶起、清障、重新对位，最常被隐去）、异常处理、任务监督，以及维护介入。本报告建议用一个统一度量：每机器人运行小时所需的人工分钟数，并按五类分列。
+
+表 3　人工介入的五种形态
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">类别</th><th scope="col">定义</th><th scope="col">成本载体</th><th scope="col">是否进入软件日志</th><th scope="col">收敛前景</th></tr></thead>
+    <tbody>
+      <tr><td>远程遥操作</td><td>人直接控制机器人完成任务</td><td>专职操作员工时 + 低延迟网络</td><td>是</td><td>窄任务可收敛；家庭长尾难收敛</td></tr>
+      <tr><td>现场人工复位</td><td>机器人失败后由人物理介入：扶起、复位、清障、重新对位</td><td>现场人力，常由客户方员工承担</td><td>通常否，最常被隐去的一类</td><td>取决于失败模式能否枚举</td></tr>
+      <tr><td>异常处理</td><td>远程或现场判断非标准情况并给出决策</td><td>轮班运营人员</td><td>部分</td><td>可随规则库与模型迭代下降</td></tr>
+      <tr><td>任务监督</td><td>人在环但未接管，负责合规与安全</td><td>常与既有岗位合并，容易漏计</td><td>否</td><td>可能因安全法规而长期存在</td></tr>
+      <tr><td>维护介入</td><td>预防性保养与故障修复</td><td>服务工程师 + 备件 + 停机</td><td>部分</td><td>取决于硬件工程，不取决于 AI</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+干预率之所以致命，不是因为它高，而是因为它未知，且其合理区间对应的成本跨度极宽。按全负担人工 30.5 美元/小时、三年 16,800 运行小时换算，每运行小时需要 1 分钟人工，三年监督成本约 0.85 万美元；需要 60 分钟，就是 51.2 万美元，相当于雇了一个人，还要另付机器人的钱（图 5）。
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/zh-5.png" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/zh-5.png" width="1558" height="744" loading="lazy" decoding="async" alt="图 5　干预强度对应的三年成本跨度达 60 倍，比整机本身还宽"></a>
+  <figcaption>图 5　干预强度对应的三年成本跨度达 60 倍，比整机本身还宽<small>来源：本报告计算；全负担人工 30.5 美元/小时，三年 16,800 运行小时</small></figcaption>
+</figure>
+
+在这个变量披露之前，人形机器人的 ROI 测算只能建立在假设之上。尽调时不必要求厂商披露“干预率”这个敏感词，只需要问一个运营问题：这个站点由几名员工负责几台机器人，他们每天在机器人身上花多少时间？人机比就是干预率的可观测代理。
+
+2026 年这个变量第一次有了统一量尺。工业和信息化部 2026 年 3 月 26 日批准、6 月 1 日实施的《YD/T 6770—2026 人工智能 关键基础技术 具身智能基准测试方法》，由中国信通院牵头、四十余家单位起草，规定了五项核心指标：任务执行效率、任务成功率、人工干预率、场景扰动衰减率、平均任务能耗，配套任务库覆盖三百余种场景、万余条任务。其中后三项可以直接接入 CPH 的分母，“场景扰动衰减率”测量的正是“环境一变、性能掉多少”，这是跨站点复制成本的技术根源。
+
+需要看清它的边界：这是测试方法标准，不是强制披露制度；截至基准日，没有检索到任何 OEM 依据该标准公布第三方测试结果；欧美也没有对应标准。干预率因此从“不可测”变成了“可测但未披露”。任何一家 OEM 首次依据 YD/T 6770 公布真实环境干预率，都将是 2027 年最值得追踪的单一信号。
+
+## 四、可靠性：差距是数量级，而且集中在末端
+
+“累计运行 65,000 小时”与“高可靠性”是两个不同的量。前者是暴露量，后者是失效率。MTBF、可用率、MTTR、SLA 这些决定可靠性的指标，人形领域至今全部零披露。
+
+可比的公开数字放在一起，差距的量级立刻可见（图 6）。工业机械臂大修间隔在 5 万小时以上；头部低自由度灵巧手 30 万–50 万次即损坏，按仓储每天 8,000–10,000 次抓取推算只能用 30–62 天；高自由度触觉灵巧手在工业连续作业下的实际寿命只有数周到两三个月。
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/zh-6.png" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/zh-6.png" width="1594" height="634" loading="lazy" decoding="async" alt="图 6　灵巧手的寿命以周计，工业机械臂以年计"></a>
+  <figcaption>图 6　灵巧手的寿命以周计，工业机械臂以年计<small>来源：工业机械臂为二级分析口径；灵巧手寿命为下游客户具名陈述与渠道口径；天数为本报告按每天 16 小时或日均抓取次数折算</small></figcaption>
+</figure>
+
+最容易被误读的是一组相近的数字：半导体晶圆搬运机械手每 10 万–50 万次动作做一次预防性保养，之后继续服役；灵巧手在 30 万–50 万次时报废。数值同一量级，一个是保养周期，一个是产品寿命，这就是“成熟部署经济学”与“尚未跨过门槛”之间的实际距离。行业还普遍把电缸、腱绳等模块级寿命（常报百万次）当作整手寿命引用，而一只手串联 6–20 个模块，系统可靠性是各环节的乘积。
+
+Figure 对 F02 在 BMW 的复盘，是全行业唯一一条厂商主动披露的具体失效模式：首要失效点是前臂，原因是紧凑封装、灵巧度需求与热约束叠加。这一案例表明，人形机器人的可靠性瓶颈集中在手腕、手和传动这些集成密度最高、散热最差、载荷循环最频繁的部位。
+
+## 五、跨过门槛的是窄任务，不是某种形态
+
+本报告用一条七级阶梯来定位部署证据的强度：从 DE0（演示）、DE1（真实客户试点）、DE2（重复生产任务）、DE3（披露运营数据），到 DE4（客户经济性可见）、DE5（同一客户复购扩张）、DE6（多站点可复制经济学）。只有 DE4 及以上，才意味着经济性被客户而不是厂商证明。
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/zh-7.png" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/zh-7.png" width="1558" height="921" loading="lazy" decoding="async" alt="图 7　全球通用人形的上限是 DE3，站在 DE5–DE6 的几乎全是窄任务机器人"></a>
+  <figcaption>图 7　全球通用人形的上限是 DE3，站在 DE5–DE6 的几乎全是窄任务机器人<small>来源：本报告依据公开证据定位；Amazon 与 Tesla 为自用机队，付款方与使用方是同一主体</small></figcaption>
+</figure>
+
+这一结论只依据已经公开的证据，不依赖任何未披露数据，因此在本报告的各项判断中最为稳固。处于 DE5–DE6 的案例具有相同的特征：任务边界清晰，环境可控，失败模式可以枚举，被替代的人工有明确的时薪或安全成本。
+
+表 4　五个最强的生产性部署案例
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">案例</th><th scope="col">为什么最强</th><th scope="col">仍缺什么</th></tr></thead>
+    <tbody>
+      <tr><td>极智嘉 仓储 AMR</td><td>2025 年营收 31.7 亿元、经营现金流转正；约 950 家终端客户、40 多个国家累计交付超 72,000 台；大客户复购率约 78%</td><td>客户侧单位经济（每箱成本、回收期）未公开</td></tr>
+      <tr><td>云深处 四足巡检</td><td>1,150 余台明确落在生产性岗位、500 多家行业客户；新加坡 SP Group 单条隧道年省 480 巡检工时，已进入第二阶段交付</td><td>MTBF、年运行小时、干预率未披露</td></tr>
+      <tr><td>Diligent Moxi 院内物流</td><td>25 家以上美国医院、130 万次以上配送；洛杉矶儿童医院高管具名披露节省 1.6 万小时以上，机队从 2 台扩至 3 台</td><td>收益以产能释放为主，未货币化</td></tr>
+      <tr><td>Symbotic × Walmart</td><td>合同把采购 400 套系统与绩效标准挂钩，可新增逾 50 亿美元积压订单</td><td>400 套为条件性承诺，首套仍在安装</td></tr>
+      <tr><td>Amazon 自有机队</td><td>Shreveport 自动化站点比未自动化情形少用约 25% 人力</td><td>自用机队，核心数字来自内部文件报道</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+来源：港股披露、招股书、SEC 文件、客户高管具名陈述、公司官方口径
+
+同一家公司内部还有一组准自然对照。云深处 2025 年四足业务收入 2.47 亿元，公司整体毛利率 52.83%、归母净利润首次转正；同一套运控团队、同一条供应链下的 DR 系列人形，2025 年收入 82.3 万元、销量 1 台。两条产品线的成熟年份、客群和价格带都不同，这不是严格的自然实验，但足以说明：在同一组织能力下，窄任务形态已经形成需求闭环，通用形态尚未。
+
+人形侧最强的两个案例停在 DE3，因为它们只披露了运行数据，没有披露经济数据。
+
+- Agility × GXO：九个客户设施汇总运行 65,000 小时以上，2025 年为 GXO 搬运超过 10 万个料箱，采用多年期 RaaS。按其投资者材料中每台每月约 8,500 美元的建模价格，Digit 每年需要约 3,300 个有效人工等效小时才能在纯人工替代口径下打平；稼动率、干预率、MTBF 全部未披露。Agility 已与 Churchill Capital Corp XI 达成 SPAC 合并，投前股权估值约 25 亿美元，S-4 文件将强制披露收入结构，这会是全球第一份关于人形部署经济学的审计级数据。
+- Figure × BMW：F02 在 Spartanburg 部署 11 个月，BMW 官方确认支持了逾 3 万辆 X3 的生产。但 F02 最终被撤回总部退役，F03 换到了一个全新的零件排序工位。换代续用是很强的满意度信号，但它是横向移动，不是复购。从 F02 启动到交付工厂约 6 个月、到产线全面上线约 10 个月，这个周期直接否定了“即插即用的柔性劳动力”这一说法。
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/zh-8.png" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/zh-8.png" width="1672" height="941" loading="lazy" decoding="async" alt="图 8　跨过门槛的组合：任务越窄、人工基线越贵，越早跑通"></a>
+  <figcaption>图 8　跨过门槛的组合：任务越窄、人工基线越贵，越早跑通</figcaption>
+</figure>
+
+## 六、五个垂直的部署成熟度
+
+“最成熟的垂直”和“新型机器人机会最大的垂直”不是同一个，必须分开看。
+
+表 5　五个垂直的部署成熟度
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">垂直</th><th scope="col">当前阶段</th><th scope="col">最强证据</th><th scope="col">关键约束</th></tr></thead>
+    <tbody>
+      <tr><td>仓储物流</td><td>成熟形态 DE6 / 人形 DE3</td><td>极智嘉约 78% 大客户复购；Symbotic 绩效挂钩合同</td><td>人形争夺的只是专用设备不划算的边缘工位</td></tr>
+      <tr><td>医疗院内物流</td><td>DE5–DE6</td><td>Moxi 客户具名量化产出与机队扩张</td><td>收益以护理时间返还为主，难以直接货币化</td></tr>
+      <tr><td>汽车制造</td><td>DE3</td><td>BMW、Renault 官方确认部署</td><td>单站点、单任务，零经济披露</td></tr>
+      <tr><td>电子 / 3C</td><td>DE2–DE3</td><td>智元 × 龙旗 8 台机器人 6 天产出 1.7 万件以上、成功率 99.99%</td><td>节拍与成本双紧，人工基线约 10 万元/人/年</td></tr>
+      <tr><td>半导体</td><td>成熟形态 DE6 / 人形 DE1</td><td>意法半导体计划在欧洲旧厂部署 100 台以上人形</td><td>新建洁净室近乎无人，机会只在棕地</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+3C 场景的经济性有一条清晰的客户侧基准线。富士康工业互联网方面的公开口径是“一条产线三年内回本”。按 50 万元采购上限、年运维为采购价的 15% 估算，三年总成本约 72.5 万元，年化需要创造约 24.2 万元收益，相当于替代约 2.4 个年薪 10 万元的工人，即必须覆盖两个以上班次、接近全天候运行。这解释了为什么中国厂商反复强调自主换电：三年回本在数学上要求接近连续运行，而电池是最容易消除的停机源。
+
+半导体提供了最好的参照系。这个垂直三十年前就跨过了部署经济学：按动作次数排程的预防性保养、以洁净室分级作为准入门槛、维护纳入服务合同。人形领域目前这三项都不具备。
+
+## 七、投资含义
+
+如果人形硬件明天降价 50%，仍会挡住客户 ROI 的，按重要性依次是：人工干预率、可靠性与维护间隔、系统集成与工作流改造、稼动率与吞吐对标、安全合规与劳工、采购科目与预算通道。最后一项常被忽视：“人形机器人进工厂”至今没有对应的采购科目，而电力、消防、医院都有成熟的设备招标流程。全球部署证据最强的公司，一类拥有电网、消防或医院的准入资质，另一类拥有 60 余个服务站和 12 个全球备件中心。
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/zh-9.png" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/zh-9.png" width="1558" height="568" loading="lazy" decoding="async" alt="图 9　部署周期以天计还是以月计，区分了平台与集成商"></a>
+  <figcaption>图 9　部署周期以天计还是以月计，区分了平台与集成商<small>来源：智元 × 龙旗为双方项目负责人具名口径；Moxi 为公司口径；Figure 为公司复盘口径</small></figcaption>
+</figure>
+
+由此得出三条判断。
+
+第一，现阶段部署强度和可靠性对现金流的解释力，高于模型能力。 一台能力普通的上下料机器人完全可以做到高稼动、高可靠，一台能力领先的原型机可能一直停在零。市场为模型能力支付的溢价，与部署和可靠性的实际读数之间存在系统性错配。
+
+第二，部署周期是比技术路线更有效的估值判据。 以天计的公司（Moxi 30 天、智元 24–48 小时）具备平台化潜质；以月计的公司（人形 6–10 个月）当前是服务型交付，其收入应按系统集成商而不是软件公司定价。
+
+第三，部署软件创造价值清晰，捕获价值尚未验证。 机队管理与遥操作平台订阅价约为每台每月 50–600 美元，相当于 Digit RaaS 建模价的 0.6%–7%。最可能的赢家不是“卖软件的公司”，而是拥有最大生产性机队、并把干预数据转成模型改进的公司。
+
+表 6　六个机会层的分层评估
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">机会层</th><th scope="col">价值创造</th><th scope="col">价值捕获</th><th scope="col">证据水平</th></tr></thead>
+    <tbody>
+      <tr><td>垂直机器人 / RaaS</td><td>已验证</td><td>已验证，毛利 35%–55%</td><td>DE5–DE6，有审计财务</td></tr>
+      <tr><td>系统集成</td><td>高，当前的真实瓶颈</td><td>已验证但线性增长</td><td>交付事实充分，毛利随客户数摊薄</td></tr>
+      <tr><td>评测与可观测性</td><td>高，决定“敢不敢上产线”</td><td>未验证，开源框架压制定价</td><td>标准刚出现，商业产品空白</td></tr>
+      <tr><td>部署基础设施（机队、调度）</td><td>高</td><td>未验证，约占租金 0.6%–7%</td><td>产品成熟，客户侧降本零披露</td></tr>
+      <tr><td>遥操作 / 人在环</td><td>高，当前不可或缺</td><td>中</td><td>结构性存在，全行业不披露</td></tr>
+      <tr><td>通用人形 OEM</td><td>高（若泛化兑现）</td><td>未验证</td><td>上限 DE3，估值与证据错配最严重</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+最值得跟踪的不是新的融资与估值，而是五个至今无人披露的变量。它们都有可执行的获取路径。
+
+表 7　五个最大的未知，以及如何取得它们
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">未知</th><th scope="col">为什么致命</th><th scope="col">获取路径</th></tr></thead>
+    <tbody>
+      <tr><td>人工干预率（按类别分列）</td><td>成本区间比整机成本本身还宽，决定人机比与客户的运营组织形态</td><td>YD/T 6770 测试报告；或直接向客户索取人机比</td></tr>
+      <tr><td>可靠性：MTBF、维护间隔、末端寿命</td><td>维护项的不利实现即可抵消整机降价 50%；缺乏按工况定义的统一寿命测试标准</td><td>带 SLA 的服务合同；第三方寿命测试</td></tr>
+      <tr><td>稼动率与年有效运行小时</td><td>它是 CPH 的分母，所有公开回收期测算都默认它接近 100%</td><td>索取“过去 12 个月该工位完成的合格任务数”</td></tr>
+      <tr><td>系统集成成本及其下降曲线</td><td>TCO 中离散度最大的一项，也是区分平台与系统集成商的硬指标</td><td>第 1 个与第 N 个站点的部署人天对比</td></tr>
+      <tr><td>生产性台数 / 出货台数</td><td>17 家中国核心公司 × 3 个指标共 51 格，仅 6 格可填</td><td>IPO 强制披露；招股书按场景拆分销量</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+其中两个信号最可能率先出现：复购会先出现在医疗与仓储这类已经跑通的窄任务领域，而且已部分发生；干预率的首次披露最可能来自中国，因为中国是全球唯一已建立对应测试方法标准的市场。两者同时出现时，“部署经济学”阶段才真正开始。
+
+免责声明：本文在创作过程中借助了 Claude Opus 5.5、ChatGPT-6、Gemini 3 等 AI 工具辅助完成，作者已尽力校对并确保信息真实与准确，但仍难免存在疏漏，敬请谅解。本文内容仅用于信息整合与学术/研究交流，不构成任何投资建议，亦不应视为任何买卖推荐。
+
+### 公众号原文
+
+1. [机器人部署学：谁在为每产出小时的真实成本买单](https://mp.weixin.qq.com/s/fmobKdw8QfDJo51dOKa6wA) · 微信公众号

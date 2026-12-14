@@ -1,4 +1,5 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { parseFrontmatter, readAlternatePost } from "../post-source.mjs";
 import { basename } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { LocalizedPost } from "../posts";
@@ -275,6 +276,33 @@ describe("renderMarkdownToHtml margin notes", () => {
 
   it("fails on a malformed mark inside a note", () => {
     expect(() => renderMarkdownToHtml("正文。\n\n^[带 ==未闭合的批注]")).toThrow(/没有闭合/);
+  });
+});
+
+describe("supplied bilingual editions", () => {
+  const slug = "2026-12-14-robot-deployment-economics";
+  const path = `content/posts/${slug}.mdx`;
+
+  it.each(["zh", "en"] as const)("serves the supplied %s text and local charts", (locale) => {
+    const file = locale === "zh" ? path : `content/posts/en/${slug}.mdx`;
+    const source = parseFrontmatter(readFileSync(file, "utf8"));
+    const post = getLocalizedPost(slug, locale);
+    expect(post.body).toBe(source.body);
+    expect(post.title).toBe(source.frontmatter.title);
+    expect(post.bodyHtml).toContain("https://mp.weixin.qq.com/s/fmobKdw8QfDJo51dOKa6wA");
+    expect(post.bodyHtml).not.toMatch(/notion-file-block|claude\.ai/);
+    expect(post.bodyHtml.match(/<table>/g)).toHaveLength(7);
+    const charts = [...post.bodyHtml.matchAll(/<img src="([^"]+)"/g)];
+    expect(charts).toHaveLength(9);
+    for (const [, url] of charts) {
+      expect(url).toContain(`/${locale}-`);
+      expect(existsSync(`public${url}`)).toBe(true);
+    }
+  });
+
+  it("rejects mismatched editions instead of falling back to generated text", () => {
+    expect(() => readAlternatePost(path, { alternate: "zh" }, "en")).toThrow(/alternate: en/);
+    expect(() => readAlternatePost(path, { alternate: "en", date: "2025-01-01" }, "en")).toThrow(/date/);
   });
 });
 

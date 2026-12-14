@@ -8,7 +8,7 @@ import { createAnnotationIdFactory } from "./annotation-ids.mjs";
 import { createSourceHash, findCacheInconsistencies, isTranslationCacheFresh } from "./cache";
 import { extractInlineMarks, restoreInlineMarks } from "./inline-marks.mjs";
 import { isThematicBreak, splitMarkdownSegments } from "./markdown-segments.mjs";
-import { getSourceLanguage, getTargetLanguage, parseFrontmatter } from "./post-source.mjs";
+import { getSourceLanguage, getTargetLanguage, parseFrontmatter, readAlternatePost } from "./post-source.mjs";
 import { fitEmbeddedSvgText } from "./svg-text-fit.mjs";
 
 /**
@@ -314,19 +314,23 @@ export function getLocalizedPost(slug: string, locale: Locale = defaultLocale): 
     throw new Error(`${postPath}: ambiguous language. Add language: en or language: zh.`);
   }
 
-  if (locale === sourceLanguage) {
+  const targetLanguage = getTargetLanguage(sourceLanguage);
+  const alternate = locale === targetLanguage
+    ? readAlternatePost(postPath, frontmatter, targetLanguage)
+    : null;
+  if (locale === sourceLanguage || alternate) {
+    const fields = alternate?.frontmatter ?? frontmatter;
     return createPost({
       slug,
       locale,
-      frontmatter,
-      title: stringValue(frontmatter.title, slug),
-      excerpt: stringValue(frontmatter.excerpt),
-      tags: arrayValue(frontmatter.tags),
-      body,
+      frontmatter: fields,
+      title: stringValue(fields.title, slug),
+      excerpt: stringValue(fields.excerpt),
+      tags: arrayValue(fields.tags),
+      body: alternate?.body ?? body,
     });
   }
 
-  const targetLanguage = getTargetLanguage(sourceLanguage);
   if (locale !== targetLanguage) {
     throw new Error(`${postPath}: unsupported target locale ${locale}.`);
   }

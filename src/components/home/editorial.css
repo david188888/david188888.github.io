@@ -1128,7 +1128,7 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
 .ed-root .work-index a span { font-size: 12.5px; color: var(--ed-muted); }
 .ed-root .work-index a i { font: 400 14px var(--ed-sans); color: var(--ed-accent-text); transition: transform .24s; }
 .ed-root .work-index a:hover i { transform: translateY(2px); }
-.ed-root :is(.focus-areas a:hover,.work-index a:hover,.work-index a:hover span,.target span,#reading h2 a:hover) { color: var(--ed-accent-text); }
+.ed-root :is(.focus-areas a:hover,.work-index a:hover,.work-index a:hover span,.target span,.ed-home #reading h2 a:hover) { color: var(--ed-accent-text); }
 .ed-root .profile-footer { display: flex; flex-direction: column; flex: 1; margin: 0; }
 .ed-root .target { padding: 15px 0 20px; }
 .ed-root .profile .contact { margin-top: auto; gap: 10px 20px; font-size: 13px; }
@@ -1156,10 +1156,10 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
   transform-origin: left;
   animation: ed-slide-progress 12s linear both;
 }
-.ed-root #reading { display: grid; }
-.ed-root #reading article { grid-area: 1 / 1; min-width: 0; }
+.ed-root.ed-home #reading { display: grid; }
+.ed-root.ed-home #reading article { grid-area: 1 / 1; min-width: 0; }
 /* Reserve space for the tallest closed card so autoplay never shifts the chapters. */
-.ed-root #reading article[hidden] { display: block; visibility: hidden; }
+.ed-root.ed-home #reading article[hidden] { display: block; visibility: hidden; }
 .ed-root .section-label { font-size:13px; letter-spacing:.13em; font-weight:600; gap:10px; }
 .ed-root .section-label span { color:var(--ed-line); font-size:13px; }
 .ed-root .section-label small { font-weight:400; font-size:12px; color:var(--ed-muted); }
@@ -1169,12 +1169,12 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
 .ed-root .modes button[aria-pressed=true]::after { transform:scaleX(1); }
 .ed-root .modes button[aria-pressed=true],.ed-root .modes button:hover { color:var(--ed-accent-text); font-weight:600; }
 .ed-root .modes svg { width:clamp(98px,11vw,156px); height:34px; margin:-5px 0 0 auto; display:block; color:var(--ed-accent-text); }
-.ed-root #reading h2 { font:500 clamp(33px,2.9vw,42px)/1.35 Georgia,var(--ed-serif); letter-spacing:-.02em; margin:28px 0 24px; }
+.ed-root.ed-home #reading h2 { font:500 clamp(33px,2.9vw,42px)/1.35 Georgia,var(--ed-serif); letter-spacing:-.02em; margin:28px 0 24px; }
 .ed-root .insight-thesis { font-size:15px; padding:18px 22px; line-height:1.86; }
 .ed-root .insight-thesis-label { margin-bottom:5px; letter-spacing:.12em; }
 .ed-root .method { display:grid; grid-template-columns:auto 1fr; gap:15px; font-size:14px; color:var(--ed-body-ink); margin:20px 0 0; line-height:1.8; }
 .ed-root .method b { font-size:12px; font-weight:500; color:var(--ed-muted); line-height:2.1; }
-.ed-root #reading article:not([hidden]) { animation:ed-reveal .3s ease-out; }
+.ed-root.ed-home #reading article:not([hidden]) { animation:ed-reveal .3s ease-out; }
 .ed-root .carousel-foot { padding-top:24px; }
 .ed-root .carousel-foot time { display:inline-block; margin-left:20px; color:var(--ed-muted); font-size:12px; font-variant-numeric:tabular-nums; }
 .ed-root .read-all,.ed-root .read-primary { font-size:13px; }
@@ -1264,7 +1264,7 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
   .ed-root .modes button { padding: 7px 0 9px; font-size: 13px; }
   .ed-root.ed-home:lang(en) .modes button { font-size: clamp(11px,3vw,13px); }
   .ed-root.ed-home:lang(en) .contact { column-gap: 5px; }
-  .ed-root #reading h2 { font-size: clamp(23px,6.55vw,30px); margin: 12px 0; }
+  .ed-root.ed-home #reading h2 { font-size: clamp(23px,6.55vw,30px); margin: 12px 0; }
   .ed-root .insight-thesis-label { display: none; }
   .ed-root .insight-thesis { padding: 10px 12px; font-size: 14px; line-height: 1.72; }
   .ed-root .method { margin-top: 15px; font-size: 13px; gap: 11px; }
@@ -1291,7 +1291,7 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
 }
 @media (prefers-reduced-motion: reduce) {
   .ed-root .carousel-track span { animation: none; transform: scaleX(0); }
-  .ed-root #reading article:not([hidden]) { animation: none; }
+  .ed-root.ed-home #reading article:not([hidden]) { animation: none; }
 }
 
 /* ── Insights navigation ──────────────────────────────────────────────────
@@ -1388,6 +1388,12 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
   }
   .ed-root .insight-toc-compact { display: none; }
 }
+
+.ed-root .insight-body > .insight-chart { margin: 1.8em 0 0; }
+.ed-root .insight-chart a { display: block; cursor: zoom-in; }
+.ed-root .insight-chart img { display: block; width: 100%; height: auto; margin: 0; }
+.ed-root .insight-chart figcaption { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--ed-ink); }
+.ed-root .insight-chart small { display: block; margin-top: 4px; font-size: 13px; color: var(--ed-muted); }
 
 /* Tables inside article bodies are authored as block HTML
    (<figure class="insight-table">), because the post renderer has no Markdown

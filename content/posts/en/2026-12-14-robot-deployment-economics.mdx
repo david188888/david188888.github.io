@@ -1,0 +1,265 @@
+---
+title: "Robot Deployment Economics: Who Pays the Real Cost per Productive Hour"
+date: "2026-12-14"
+language: en
+excerpt: "In 2026, what decides whether a robot stays on the production line is no longer its capability ceiling but the cost of each productive working hour. Measured by this cost, narrow-task robots are already economically viable, while general-purpose humanoids are not yet."
+tags:
+  - Robotics
+  - AI
+  - Investment
+---
+
+*By [0xjacobzhao](https://linktr.ee/0xjacobzhao) and David Liu · [Published in Chinese on WeChat](https://mp.weixin.qq.com/s/fmobKdw8QfDJo51dOKa6wA).*
+
+## Key takeaways
+
+1. Customers pay for cost per productive hour. Systems that meet the capability bar but miss the economic bar get switched off, and Amazon Blue Jay is the most representative counterexample so far.
+2. Halving the hardware price does not fix the math. If either maintenance or human supervision moves toward the pessimistic case, the loss exceeds the savings from cutting the robot's price in half.
+3. The human intervention rate is the industry's most important hidden variable. Its three-year cost range spans 60x, wider than the cost of the robot itself; an industry standard China implemented in June 2026 gives it a common yardstick for the first time.
+4. What crosses the threshold is the combination of "narrow task + structured environment + expensive labor baseline," not any particular form factor. Globally, general-purpose humanoid deployments top out at DE3, and none has reached "customer economics visible."
+5. The moat is not the robot itself but the full capability to "keep a robot running at a customer site for a full year with minimal human intervention." Whether deployment takes days or months separates platforms from integrators better than the technical approach does.
+
+## 1. Customers buy cost per productive hour, not robots
+
+Industrial and logistics customers do not make purchasing decisions at the level of "how advanced is this robot," but at the level of "how much does this workstation cost for each productive working hour." This report describes it with a formula that forces utilization and intervention into the denominator:
+
+Cost per productive hour (CPH) = Annualized total robot cost ÷ (Scheduled hours × Utilization × Autonomy rate × Task success rate)
+
+A purchase makes sense only when CPH, divided by the relative throughput ratio, falls below the fully burdened hourly labor wage.
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/en-1.svg" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/en-1.svg" width="628" height="358" loading="lazy" decoding="async" alt="Figure 1　Five variables determine cost per productive hour, and hardware cost is not the main one"></a>
+  <figcaption>Figure 1　Five variables determine cost per productive hour, and hardware cost is not the main one<small>Source: This report's framework</small></figcaption>
+</figure>
+
+The industry's popular "6-month payback" estimates almost always go wrong in the denominator. They assume a robot does as much work as the hours it is scheduled, hiding all the time spent "on site but idle," "working but needing someone to watch," and "working but getting it wrong."
+
+Applying the formula to a warehouse tote-moving humanoid (three years, 16 hours a day, 350 days a year, 16,800 scheduled hours in total, benchmarked against fully burdened labor at $30.5/hour) gives the results in Figure 2. Only the optimistic scenario stays below labor cost at every utilization level; in the base case, even at 100% utilization, the hourly cost is already above labor.
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/en-2.svg" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/en-2.svg" width="677" height="344" loading="lazy" decoding="async" alt="Figure 2　In the base case, the robot's cost per productive hour already exceeds the labor it is meant to replace"></a>
+  <figcaption>Figure 2　In the base case, the robot's cost per productive hour already exceeds the labor it is meant to replace<small>Source: This report's scenario estimates; labor benchmark from Agility investor materials ($30.5/hour is the fully burdened labor cost, not Digit's price)</small></figcaption>
+</figure>
+
+This framework has one strong piece of counter-evidence. In October 2025, Amazon launched Blue Jay, a multi-arm picking workstation that, according to Amazon, could handle about 75% of the item types at a site. On February 25, 2026, Amazon updated the same official article to say it was no longer using the system in operations and that the related technology would be used in other projects. Amazon has the world's largest deployed fleet (more than 1 million units cumulatively since 2012), the strongest deployment engineering capability and the lowest cost of capital. Under these conditions, a system covering 75% of item types was still discontinued, and the more likely reason is that it fell short economically rather than in capability.
+
+Payers also need to be distinguished. The first filter of deployment economics is "who is paying for this deployment." When end customers pay for their own ROI, repeat purchases are funded from the customer's own books, and only that is a demand signal one can extrapolate from. Data collection centers built with fiscal budgets, strategic purchases by shareholders or related parties, vendor-subsidized pilots and entertainment or exhibition rentals cannot serve as benchmarks for industry unit economics. Take UBTech as an example: of its identifiable humanoid orders in 2025, about 54% went to government-funded data collection and testing centers.
+
+Table 1　Payer test: the first filter of deployment economics
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Payer type</th><th scope="col">Repeat-purchase sustainability</th><th scope="col">Typical cases</th></tr></thead>
+    <tbody>
+      <tr><td>End customer's own ROI</td><td>High: self-funded from the customer's own books</td><td>Geek+'s repeat purchases from Fortune Global 500 customers; Deep Robotics' purchases by power-grid and firefighting customers; Moxi's hospital fleet expansion</td></tr>
+      <tr><td>Fiscal / policy budget</td><td>Low: depends on fiscal cycles and tender timing</td><td>About 54% of UBTech's identifiable 2025 humanoid orders went to government-funded data collection and testing centers</td></tr>
+      <tr><td>Shareholders / related parties</td><td>Medium-low: not an independent demand signal</td><td>Tesla's internal use; Apptronik–Mercedes; Wandercraft–Renault; 1X–EQT portfolio companies</td></tr>
+      <tr><td>Vendor-subsidized pilots</td><td>Not applicable: essentially marketing spend</td><td>Most first-site humanoid pilots, with terms generally undisclosed</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+Deployments that fail the first row should not have their unit economics extrapolated as industry benchmarks. This also directly rules out using "a country's annual humanoid order value" as a measure of demand strength.
+
+## 2. Halving the hardware price does not fix today's math
+
+Starting from a base-case three-year TCO of $560K for a warehouse tote-moving humanoid (Figure 3), hardware amortization accounts for less than half. Of the remainder, maintenance and spare parts plus human supervision total $210K, and the industry has no public data on either.
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/en-3.svg" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/en-3.svg" width="680" height="349" loading="lazy" decoding="async" alt="Figure 3　Base-case three-year TCO is $560K, with hardware accounting for less than half"></a>
+  <figcaption>Figure 3　Base-case three-year TCO is $560K, with hardware accounting for less than half<small>Source: This report's scenario estimates (not market facts); hardware converted at $90K–100K or $8,500/month RaaS</small></figcaption>
+</figure>
+
+A sensitivity test on this structure shows that a 50% cut in hardware price reduces three-year TCO by only $135K, while either maintenance or human supervision deteriorating from base to pessimistic adds $180K each (Figure 4). An adverse outcome on a single operating variable is enough to wipe out the entire benefit of halving the hardware price.
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/en-4.svg" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/en-4.svg" width="800" height="290" loading="lazy" decoding="async" alt="Figure 4　The impact of maintenance and of human supervision each exceeds a 50% cut in hardware price"></a>
+  <figcaption>Figure 4　The impact of maintenance and of human supervision each exceeds a 50% cut in hardware price</figcaption>
+</figure>
+
+Now look at the denominator after the hardware price is halved: if utilization falls below about 83%, or either maintenance or supervision lands in the pessimistic range, the robot's cost per productive hour is still higher than that of the person it replaces. Solving backward, after halving the hardware price, the robot must deliver at least about 13,900 productive hours over three years, or about 4,600 hours a year, to keep its edge against a $30.5/hour labor benchmark.
+
+This number is the single most actionable conclusion. It turns the vague question of "when do humanoids become economical" into a diligence metric that can be requested directly from vendors: please provide the site's productive operating hours over the past 12 months.
+
+Table 2　Cost per productive hour after a 50% hardware price cut
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Scenario (hardware halved)</th><th scope="col">Three-year TCO</th><th scope="col">Productive hours</th><th scope="col">CPH</th><th scope="col">vs. labor at $30.5</th></tr></thead>
+    <tbody>
+      <tr><td>100% utilization, base maintenance and supervision</td><td>$425K</td><td>16,800</td><td>$25.3</td><td>17% lower</td></tr>
+      <tr><td>85% utilization</td><td>$425K</td><td>14,280</td><td>$29.8</td><td>Roughly at parity</td></tr>
+      <tr><td>70% utilization</td><td>$425K</td><td>11,760</td><td>$36.1</td><td>18% higher</td></tr>
+      <tr><td>100% utilization, pessimistic supervision</td><td>$605K</td><td>16,800</td><td>$36.0</td><td>18% higher</td></tr>
+      <tr><td>70% utilization, pessimistic supervision</td><td>$605K</td><td>11,760</td><td>$51.4</td><td>69% higher</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+## 3. Human intervention rate: the most important and least visible variable
+
+"Is it teleoperated or not" is the wrong question to begin with. Human intervention comes in at least five types, each with a different cost carrier and convergence outlook: remote teleoperation, on-site manual reset (lifting the robot, clearing obstructions, realigning; the most often hidden type), exception handling, task supervision and maintenance intervention. This report proposes a single metric: human minutes required per robot operating hour, broken down by the five types.
+
+Table 3　Five forms of human intervention
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Type</th><th scope="col">Definition</th><th scope="col">Cost carrier</th><th scope="col">Recorded in software logs?</th><th scope="col">Convergence outlook</th></tr></thead>
+    <tbody>
+      <tr><td>Remote teleoperation</td><td>A person directly controls the robot to complete the task</td><td>Dedicated operator hours + low-latency network</td><td>Yes</td><td>Can converge for narrow tasks; hard to converge for the long tail of household tasks</td></tr>
+      <tr><td>On-site manual reset</td><td>A person physically intervenes after a robot failure: lifting it, resetting, clearing obstructions, realigning</td><td>On-site labor, often borne by the customer's staff</td><td>Usually not; the most often hidden type</td><td>Depends on whether failure modes can be enumerated</td></tr>
+      <tr><td>Exception handling</td><td>Remote or on-site judgment and decisions on non-standard situations</td><td>Shift operations staff</td><td>Partially</td><td>Can decline as rule libraries and models iterate</td></tr>
+      <tr><td>Task supervision</td><td>A person in the loop without taking over, responsible for compliance and safety</td><td>Often merged with existing roles and easily left out of the count</td><td>No</td><td>May persist long term due to safety regulations</td></tr>
+      <tr><td>Maintenance intervention</td><td>Preventive maintenance and fault repair</td><td>Service engineers + spare parts + downtime</td><td>Partially</td><td>Depends on hardware engineering, not AI</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+The intervention rate is critical not because it is high but because it is unknown, and its plausible range maps to a very wide cost span. At fully burdened labor of $30.5/hour and 16,800 operating hours over three years, 1 minute of human time per operating hour means about $8.5K in supervision cost over three years; 60 minutes means $512K, equivalent to hiring a person and paying for the robot on top (Figure 5).
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/en-5.svg" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/en-5.svg" width="680" height="363" loading="lazy" decoding="async" alt="Figure 5　The three-year cost range across intervention intensities spans 60x, wider than the robot itself"></a>
+  <figcaption>Figure 5　The three-year cost range across intervention intensities spans 60x, wider than the robot itself<small>Source: This report's calculations; fully burdened labor at $30.5/hour, 16,800 operating hours over three years</small></figcaption>
+</figure>
+
+Until this variable is disclosed, humanoid ROI estimates can only rest on assumptions. In diligence, there is no need to ask vendors to disclose the sensitive term "intervention rate." One operational question is enough: how many staff are responsible for how many robots at this site, and how much time do they spend on the robots each day? The human-to-robot ratio is an observable proxy for the intervention rate.
+
+In 2026, this variable got a common yardstick for the first time. YD/T 6770—2026 *Artificial Intelligence – Key Basic Technologies – Benchmark Test Methods for Embodied Intelligence*, approved by the Ministry of Industry and Information Technology on March 26, 2026 and implemented on June 1, was drafted by more than 40 organizations led by the China Academy of Information and Communications Technology (CAICT). It specifies five core metrics: task execution efficiency, task success rate, human intervention rate, scenario disturbance degradation rate and average task energy consumption, with a supporting task library covering more than 300 scenarios and over 10,000 tasks. The last three metrics can plug directly into the CPH denominator. The "scenario disturbance degradation rate" measures exactly "how much performance drops when the environment changes," which is the technical root of cross-site replication costs.
+
+Its limits need to be clear. This is a test-method standard, not a mandatory disclosure regime; as of the cutoff date, no OEM was found to have published third-party test results under this standard; and Europe and the US have no equivalent standard. The intervention rate has therefore moved from "unmeasurable" to "measurable but undisclosed." The first OEM to publish a real-world intervention rate under YD/T 6770 will be the single most important signal to track in 2027.
+
+## 4. Reliability: the gap is an order of magnitude, and it sits at the end effector
+
+"65,000 cumulative operating hours" and "high reliability" are two different quantities. The former measures exposure; the latter measures failure rate. MTBF, availability, MTTR and SLAs, the metrics that determine reliability, have all had zero disclosure in the humanoid field so far.
+
+Put the comparable public numbers side by side and the scale of the gap is immediately visible (Figure 6). Industrial robot arms go more than 50,000 hours between overhauls. Leading low-DoF dexterous hands break after 300,000–500,000 cycles, which at 8,000–10,000 grasps a day in a warehouse means only 30–62 days of use. High-DoF tactile dexterous hands last only weeks to two or three months under continuous industrial operation.
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/en-6.svg" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/en-6.svg" width="831" height="300" loading="lazy" decoding="async" alt="Figure 6　Dexterous hand lifespan is measured in weeks; industrial robot arm lifespan, in years"></a>
+  <figcaption>Figure 6　Dexterous hand lifespan is measured in weeks; industrial robot arm lifespan, in years<small>Source: Industrial robot arm figures are secondary analysis; dexterous hand lifespan comes from named downstream customer statements and channel checks; days are converted by this report at 16 hours a day or average daily grasps</small></figcaption>
+</figure>
+
+The pair of numbers most easily misread is a similar one. Semiconductor wafer-handling robots get preventive maintenance every 100,000–500,000 motions and then keep serving; dexterous hands are scrapped at 300,000–500,000 cycles. The numbers are of the same order of magnitude, but one is a maintenance interval and the other is a product lifespan, and that is the actual distance between "mature deployment economics" and "not yet across the threshold." The industry also commonly cites module-level lifespans, such as those of electric cylinders or tendons (often reported at a million cycles), as whole-hand lifespan, while a single hand chains 6–20 modules in series, so system reliability is the product of every link.
+
+Figure's review of F02 at BMW is the only specific failure mode any vendor in the industry has voluntarily disclosed: the top failure point was the forearm, due to the combination of tight packaging, dexterity requirements and thermal constraints. This case shows that humanoid reliability bottlenecks are concentrated in the wrist, hand and transmission, the parts with the highest integration density, the worst heat dissipation and the most frequent load cycles.
+
+## 5. Narrow tasks, not a form factor, cross the threshold
+
+This report uses a seven-level ladder to grade the strength of deployment evidence: from DE0 (demo), DE1 (real customer pilot), DE2 (repeated production task) and DE3 (operating data disclosed) to DE4 (customer economics visible), DE5 (repeat purchase and expansion by the same customer) and DE6 (replicable multi-site economics). Only DE4 and above mean the economics have been proven by the customer rather than the vendor.
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/en-7.svg" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/en-7.svg" width="850" height="443" loading="lazy" decoding="async" alt="Figure 7　General-purpose humanoids top out at DE3 globally; nearly everything at DE5–DE6 is a narrow-task robot"></a>
+  <figcaption>Figure 7　General-purpose humanoids top out at DE3 globally; nearly everything at DE5–DE6 is a narrow-task robot<small>Source: This report's positioning based on public evidence; Amazon and Tesla are internal fleets where payer and user are the same entity</small></figcaption>
+</figure>
+
+This conclusion rests only on evidence that is already public and does not depend on any undisclosed data, which makes it the most robust of this report's judgments. Cases at DE5–DE6 share the same traits: clear task boundaries, controlled environments, enumerable failure modes, and replaced labor with a clear hourly wage or safety cost.
+
+Table 4　The five strongest productive deployments
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Case</th><th scope="col">Why it is the strongest</th><th scope="col">What is still missing</th></tr></thead>
+    <tbody>
+      <tr><td>Geek+ warehouse AMRs</td><td>2025 revenue of RMB 3.17B and positive operating cash flow; about 950 end customers and over 72,000 units delivered cumulatively across more than 40 countries; repeat-purchase rate of about 78% among major customers</td><td>Customer-side unit economics (cost per case, payback period) not disclosed</td></tr>
+      <tr><td>Deep Robotics quadruped inspection</td><td>Over 1,150 units clearly deployed in productive roles and more than 500 industry customers; SP Group in Singapore saves 480 inspection hours a year on a single tunnel and has entered phase-two delivery</td><td>MTBF, annual operating hours and intervention rate not disclosed</td></tr>
+      <tr><td>Diligent Moxi hospital logistics</td><td>More than 25 US hospitals and over 1.3 million deliveries; a named executive at Children's Hospital Los Angeles disclosed savings of over 16,000 hours, with the fleet expanded from 2 to 3 robots</td><td>Benefits are mainly freed-up capacity and not monetized</td></tr>
+      <tr><td>Symbotic × Walmart</td><td>The contract ties the purchase of 400 systems to performance criteria and could add over $5B in backlog</td><td>The 400 systems are a conditional commitment; the first is still being installed</td></tr>
+      <tr><td>Amazon's own fleet</td><td>The automated Shreveport site uses about 25% less labor than it would without automation</td><td>Internal fleet; core figures come from reports on internal documents</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+Source: HKEX filings, prospectuses, SEC filings, named customer executive statements, official company statements
+
+Within a single company there is also a quasi-natural experiment. Deep Robotics' quadruped business generated RMB 247M in revenue in 2025, with company-wide gross margin of 52.83% and net profit attributable to shareholders turning positive for the first time. Its DR-series humanoids, built by the same motion-control team on the same supply chain, generated RMB 823K in revenue and sold 1 unit in 2025. The two product lines differ in maturity, customer base and price band, so this is not a strict natural experiment, but it is enough to show that, with the same organizational capability, the narrow-task form has closed the demand loop and the general-purpose form has not.
+
+The two strongest humanoid cases stop at DE3 because they have disclosed only operating data, not economic data.
+
+- Agility × GXO: more than 65,000 operating hours across nine customer facilities and over 100,000 totes moved for GXO in 2025, under a multi-year RaaS contract. At the modeled price of about $8,500 per robot per month in its investor materials, Digit would need about 3,300 productive labor-equivalent hours a year to break even on a pure labor-replacement basis; utilization, intervention rate and MTBF are all undisclosed. Agility has agreed to a SPAC merger with Churchill Capital Corp XI at a pre-money equity valuation of about $2.5B, and the S-4 filing will be required to disclose its revenue structure, which would be the world's first audit-grade data on humanoid deployment economics.
+- Figure × BMW: F02 was deployed at Spartanburg for 11 months, and BMW officially confirmed it supported the production of over 30,000 X3s. But F02 was eventually pulled back to headquarters and retired, and F03 moved to an entirely new part-sequencing station. Continued use with a new generation is a strong satisfaction signal, but it is a lateral move, not a repeat purchase. It took about 6 months from F02 bring-up to delivery at the plant and about 10 months to full deployment on the line, a timeline that directly refutes the claim of "plug-and-play flexible labor."
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/en-8.svg" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/en-8.svg" width="684" height="414" loading="lazy" decoding="async" alt="Figure 8　The combination that crosses the threshold: the narrower the task and the more expensive the labor baseline, the sooner it works"></a>
+  <figcaption>Figure 8　The combination that crosses the threshold: the narrower the task and the more expensive the labor baseline, the sooner it works</figcaption>
+</figure>
+
+## 6. Deployment maturity across five verticals
+
+"The most mature vertical" and "the vertical with the biggest opportunity for new robots" are not the same, and they must be looked at separately.
+
+Table 5　Deployment maturity across five verticals
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Vertical</th><th scope="col">Current stage</th><th scope="col">Strongest evidence</th><th scope="col">Key constraint</th></tr></thead>
+    <tbody>
+      <tr><td>Warehousing and logistics</td><td>Mature forms DE6 / humanoids DE3</td><td>Geek+'s ~78% repeat-purchase rate among major customers; Symbotic's performance-linked contract</td><td>Humanoids compete only for edge stations where dedicated equipment does not pay off</td></tr>
+      <tr><td>Hospital logistics</td><td>DE5–DE6</td><td>Moxi customers' named, quantified output and fleet expansion</td><td>Benefits are mainly nursing time returned, which is hard to monetize directly</td></tr>
+      <tr><td>Automotive manufacturing</td><td>DE3</td><td>BMW and Renault officially confirmed deployments</td><td>Single site, single task, zero economic disclosure</td></tr>
+      <tr><td>Electronics / 3C</td><td>DE2–DE3</td><td>AgiBot × Longcheer: 8 robots produced over 17,000 pieces in 6 days with a 99.99% success rate</td><td>Tight on both takt time and cost; labor baseline of about RMB 100K per worker per year</td></tr>
+      <tr><td>Semiconductors</td><td>Mature forms DE6 / humanoids DE1</td><td>STMicroelectronics plans to deploy more than 100 humanoids in older European fabs</td><td>New cleanrooms are nearly unmanned; the opportunity is only in brownfield sites</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+3C has a clear customer-side benchmark for economics. Foxconn Industrial Internet's public position is "payback within three years for a production line." Assuming a purchase cap of RMB 500K and annual O&M at 15% of the purchase price, the three-year total cost is about RMB 725K, which requires about RMB 242K in benefits a year, equivalent to replacing about 2.4 workers earning RMB 100K a year. In other words, the robot must cover more than two shifts and run nearly around the clock. This explains why Chinese vendors keep emphasizing autonomous battery swapping: a three-year payback mathematically requires near-continuous operation, and the battery is the easiest source of downtime to eliminate.
+
+Semiconductors offer the best reference point. This vertical crossed into deployment economics three decades ago: preventive maintenance scheduled by motion count, cleanroom classification as the entry threshold, and maintenance built into service contracts. The humanoid field currently has none of the three.
+
+## 7. Investment implications
+
+If humanoid hardware prices fell 50% tomorrow, the factors that would still block customer ROI, in order of importance, are: human intervention rate, reliability and maintenance intervals, system integration and workflow redesign, utilization and throughput benchmarking, safety compliance and labor, and procurement categories and budget channels. The last one is often overlooked. "Humanoids entering factories" still has no corresponding procurement category, while power, firefighting and hospitals all have mature equipment tender processes. The companies with the strongest deployment evidence globally either hold access qualifications for power grids, firefighting or hospitals, or operate more than 60 service stations and 12 global spare-parts centers.
+
+<figure class="insight-chart">
+  <a href="/images/insights/robot-deployment-economics/en-9.svg" target="_blank" rel="noopener noreferrer"><img src="/images/insights/robot-deployment-economics/en-9.svg" width="892" height="300" loading="lazy" decoding="async" alt="Figure 9　Whether deployment takes days or months separates platforms from integrators"></a>
+  <figcaption>Figure 9　Whether deployment takes days or months separates platforms from integrators<small>Source: AgiBot × Longcheer from named project leads on both sides; Moxi from the company; Figure from the company's review</small></figcaption>
+</figure>
+
+This leads to three judgments.
+
+First, at this stage, deployment intensity and reliability explain cash flow better than model capability does. A loading and unloading robot with ordinary capability can achieve high utilization and high reliability, while a prototype with leading capability may stay at zero. There is a systematic mismatch between the premium the market pays for model capability and the actual readings on deployment and reliability.
+
+Second, deployment cycle is a more effective valuation criterion than technical approach. Companies that deploy in days (Moxi in 30 days, AgiBot in 24–48 hours) have platform potential. Those that take months (humanoids at 6–10 months) are currently delivering services, and their revenue should be valued like a system integrator's, not a software company's.
+
+Third, deployment software clearly creates value, but its value capture is unproven. Fleet management and teleoperation platform subscriptions run about $50–600 per robot per month, or 0.6%–7% of Digit's modeled RaaS price. The most likely winners are not "companies selling software" but companies that own the largest productive fleets and turn intervention data into model improvements.
+
+Table 6　Assessment of six opportunity layers
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Opportunity layer</th><th scope="col">Value creation</th><th scope="col">Value capture</th><th scope="col">Evidence level</th></tr></thead>
+    <tbody>
+      <tr><td>Vertical robots / RaaS</td><td>Proven</td><td>Proven, gross margin 35%–55%</td><td>DE5–DE6, audited financials</td></tr>
+      <tr><td>System integration</td><td>High; the real bottleneck today</td><td>Proven but grows linearly</td><td>Ample delivery facts; margins diluted as customer count grows</td></tr>
+      <tr><td>Evaluation and observability</td><td>High; decides whether customers &quot;dare to put it on the line&quot;</td><td>Unproven; open-source frameworks suppress pricing</td><td>Standards just emerging; commercial products absent</td></tr>
+      <tr><td>Deployment infrastructure (fleet, scheduling)</td><td>High</td><td>Unproven; about 0.6%–7% of rent</td><td>Products mature; zero customer-side cost-saving disclosure</td></tr>
+      <tr><td>Teleoperation / human-in-the-loop</td><td>High; currently indispensable</td><td>Medium</td><td>Structurally present; undisclosed industry-wide</td></tr>
+      <tr><td>General-purpose humanoid OEMs</td><td>High (if generalization pays off)</td><td>Unproven</td><td>Tops out at DE3; the most severe mismatch between valuation and evidence</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+The things most worth tracking are not new funding rounds and valuations but five variables no one has disclosed yet. Each has an actionable way to obtain it.
+
+Table 7　The five biggest unknowns and how to obtain them
+
+<figure class="insight-table" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Unknown</th><th scope="col">Why it is critical</th><th scope="col">How to obtain it</th></tr></thead>
+    <tbody>
+      <tr><td>Human intervention rate (by type)</td><td>Its cost range is wider than the robot's cost itself; it determines the human-to-robot ratio and how customers organize operations</td><td>YD/T 6770 test reports, or ask customers directly for the human-to-robot ratio</td></tr>
+      <tr><td>Reliability: MTBF, maintenance intervals, end-effector lifespan</td><td>An adverse maintenance outcome alone can offset a 50% hardware price cut; there is no unified lifespan test standard defined by operating conditions</td><td>Service contracts with SLAs; third-party lifespan testing</td></tr>
+      <tr><td>Utilization and annual productive operating hours</td><td>It is the CPH denominator, and all public payback estimates assume it is close to 100%</td><td>Request &quot;the number of qualified tasks completed at this station over the past 12 months&quot;</td></tr>
+      <tr><td>System integration cost and its decline curve</td><td>The most dispersed item in TCO, and a hard metric separating platforms from system integrators</td><td>Compare deployment person-days at the 1st and Nth sites</td></tr>
+      <tr><td>Productive units / units shipped</td><td>Of 51 cells (17 core Chinese companies × 3 metrics), only 6 can be filled</td><td>Mandatory IPO disclosure; prospectuses breaking down unit sales by scenario</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+Two of these signals are most likely to appear first. Repeat purchases will show up first in narrow-task areas that already work, such as hospitals and warehousing, and this has already partly happened. The first disclosure of intervention rates is most likely to come from China, because China is the only market in the world that has established a corresponding test-method standard. Only when both appear does the "deployment economics" phase truly begin.
+
+Disclaimer: This article was written with the assistance of AI tools including Claude Opus 5.5, ChatGPT-6 and Gemini 3. The author has made every effort to proofread it and ensure the information is accurate, but errors or omissions may remain. This article is for information synthesis and academic or research exchange only. It does not constitute investment advice and should not be taken as a recommendation to buy or sell.
+
+### Chinese edition
+
+1. [Robot Deployment Economics: Who Pays the Real Cost per Productive Hour](https://mp.weixin.qq.com/s/fmobKdw8QfDJo51dOKa6wA) · WeChat (in Chinese)

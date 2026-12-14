@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { isThematicBreak, splitMarkdownSegments } from "../src/lib/content/markdown-segments.mjs";
-import { getSourceLanguage, getTargetLanguage, parseFrontmatter } from "../src/lib/content/post-source.mjs";
+import { getSourceLanguage, getTargetLanguage, parseFrontmatter, readAlternatePost } from "../src/lib/content/post-source.mjs";
 import {
   buildTerminologyBlock,
   createTermsHash,
@@ -1109,6 +1109,10 @@ async function translatePost({ sourcePath, baseUrl, model, modelDigest, force, d
   }
 
   const targetLanguage = getTargetLanguage(sourceLanguage);
+  if (readAlternatePost(sourcePath, parsed.frontmatter, targetLanguage)) {
+    console.log(`Skipping ${sourcePath}: supplied ${targetLanguage} edition.`);
+    return { status: "skipped", reused: 0, translated: 0, pending: 0 };
+  }
   const sourceHash = createSourceHash(source);
   const cachePath = toCachePath(sourcePath);
   const previousCache = await readTranslationCache(cachePath);

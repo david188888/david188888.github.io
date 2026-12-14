@@ -27,6 +27,10 @@ language: zh   # 可省略,会自动检测;检测失败时必须显式声明
 3. 翻译走增量缓存：先 `npm run translate:content -- --check` 看要重译几个单元，再 `npm run translate:content`。只改动一段时只有那一段会重译，其余按内容寻址复用（校验不通过会拒绝写入，按报错重跑；旧缓存保持不变，不会发出半成品译文）
 4. 构建验证后提交
 
+## 已有双语原稿
+
+两种语言共用一个 URL 标识。中文主稿放在 `content/posts/<slug>.mdx`，在 frontmatter 中写 `language: zh` 和 `alternate: en`。英文原稿放在 `content/posts/en/<slug>.mdx`，写 `language: en`，日期与主稿一致。反向同理。两份原稿一起维护和提交，翻译脚本会检查配对并跳过这篇文章，即使传入 `--force` 也不会生成翻译缓存。
+
 ## 已发布文章的 Notion 回同步
 
 已发布文章在 Notion 里修改后，用确定性转换脚本同步回 `content/posts/`（脚本不联网）：
