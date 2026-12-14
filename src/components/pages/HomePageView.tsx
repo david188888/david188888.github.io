@@ -342,7 +342,10 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
             </header>
             <div className="record-list">
               {papers.map((paper) => {
-                const [venueMain, ...venueQualParts] = [paper.venue, paper.credit].join(" · ").split(" · ");
+                const [venueMain, ...venueQualParts] = [paper.venue, paper.credit]
+                  .filter(Boolean)
+                  .join(" · ")
+                  .split(" · ");
                 const venueQual = venueQualParts.join(" · ");
                 return (
                   <article className="research-row" key={paper.id} id={paper.id}>

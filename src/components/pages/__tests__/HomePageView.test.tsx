@@ -66,7 +66,7 @@ describe("HomePageView", () => {
 
   it("keeps education concise on the homepage", () => {
     const html = renderToStaticMarkup(<HomePageView locale="en" />);
-    expect(html).toContain("June 2028 (expected)");
+    expect(html).toContain("July 2028 (expected)");
     expect(html).toContain("Software Engineering");
     expect(html).not.toContain("education-courses");
     expect(html).not.toContain("course-score");
@@ -191,7 +191,7 @@ describe("HomePageView", () => {
     );
   });
 
-  it.each(["en", "zh"] as const)("keeps %s credits in paper details", (locale) => {
+  it.each(["en", "zh"] as const)("omits second-author and acceptance labels in %s paper details", (locale) => {
     const html = renderToStaticMarkup(<HomePageView locale={locale} />);
     const research = html.split('id="research"')[1].split("</section>")[0];
     expect(research).toContain("ECAI 2025");
@@ -199,7 +199,7 @@ describe("HomePageView", () => {
     expect(research).toContain("ICLR 2026");
     expect(research).toContain("IEEE/ACM TASLP");
     expect(research).toContain("ADMA 2025");
-    expect(research).toContain(locale === "zh" ? "已录用 · 第二作者" : "Accepted · Second author");
+    expect(research).not.toMatch(/第二作者|Second author|已录用|Accepted/);
     expect(research).toContain(locale === "zh" ? "第一作者" : "First author");
     expect(research).not.toMatch(/Poster|海报/);
   });

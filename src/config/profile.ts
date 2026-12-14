@@ -54,7 +54,7 @@ export interface PublicationRecord {
   demo?: { url: string; label: LocalizedText };
   category: PublicationCategory;
   venue: LocalizedText;
-  homeCredit: LocalizedText;
+  homeCredit?: LocalizedText;
   homeTitle?: Partial<LocalizedText>;
   homeDescription?: LocalizedText;
   shortVenue?: string;
@@ -71,7 +71,7 @@ export const publicationCategoryOrder: readonly PublicationCategory[] = [
 export const educationRecords: readonly EducationRecord[] = [
   {
     id: "cuhksz-msc-data-science",
-    period: { en: "September 2026 — June 2028 (expected)", zh: "2026 年 9 月 — 2028 年 6 月（预计）" },
+    period: { en: "September 2026 — July 2028 (expected)", zh: "2026 年 9 月 — 2028 年 7 月（预计）" },
     institution: {
       en: "The Chinese University of Hong Kong, Shenzhen",
       zh: "香港中文大学（深圳）",
@@ -179,7 +179,6 @@ export const publicationRecords: readonly PublicationRecord[] = [
       label: { en: "Project & demos", zh: "项目与演示" },
     },
     category: "conferences",
-    homeCredit: { en: "Second author", zh: "第二作者" },
     venue: { en: "ICLR 2026", zh: "ICLR 2026" },
     homeTitle: { zh: "VoxPrivacy · 多人对话中的隐私评测" },
     title: {
@@ -205,7 +204,6 @@ export const publicationRecords: readonly PublicationRecord[] = [
       label: { en: "Demo page", zh: "演示页面" },
     },
     category: "conferences",
-    homeCredit: { en: "Accepted · Second author", zh: "已录用 · 第二作者" },
     venue: {
       en: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
       zh: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
@@ -341,7 +339,7 @@ export function getHomePublications(locale: Locale) {
   return publicationRecords.map((record) => ({
     id: record.id,
     venue: record.shortVenue ?? localized(record.venue, locale),
-    credit: localized(record.homeCredit, locale),
+    ...(record.homeCredit ? { credit: localized(record.homeCredit, locale) } : {}),
     title: record.homeTitle?.[locale] ?? localized(record.title, locale),
     description: localized(record.homeDescription ?? record.description, locale),
     paperUrl: record.paperUrl,

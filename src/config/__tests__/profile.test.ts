@@ -23,7 +23,7 @@ const selectorFixtures = {
     getHomeEducation: [
       {
         id: "cuhksz-msc-data-science",
-        time: "September 2026 — June 2028 (expected)",
+        time: "September 2026 — July 2028 (expected)",
         title: "The Chinese University of Hong Kong, Shenzhen",
         meta: "Master of Science in Data Science",
         description: null,
@@ -75,7 +75,7 @@ const selectorFixtures = {
       {
         id: "cuhksz-msc-data-science",
         school: "The Chinese University of Hong Kong, Shenzhen",
-        detail: "M.Sc. in Data Science · September 2026 — June 2028 (expected)",
+        detail: "M.Sc. in Data Science · September 2026 — July 2028 (expected)",
       },
       {
         id: "scnu-beng",
@@ -170,7 +170,6 @@ const selectorFixtures = {
       {
         id: "voxprivacy",
         venue: "ICLR 2026",
-        credit: "Second author",
         title: "VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models",
         description:
           "VoxPrivacy is a three-tier privacy benchmark for shared voice assistants. The open-source models tested performed near chance when disclosure depended on conversational context. Fine-tuning on 4,000 hours of mixed speech data improved accuracy on privacy decisions.",
@@ -183,7 +182,6 @@ const selectorFixtures = {
       {
         id: "voxsafebench",
         venue: "IEEE/ACM TASLP",
-        credit: "Accepted · Second author",
         title: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
         description:
           "VoxSafeBench is a two-tier benchmark for safety, fairness and privacy with 22 bilingual tasks and over 26,000 examples. Paired text and speech evaluations showed that some models could detect speaker identity and tone yet failed to use these cues in safety decisions.",
@@ -296,7 +294,7 @@ const selectorFixtures = {
     getHomeEducation: [
       {
         id: "cuhksz-msc-data-science",
-        time: "2026 年 9 月 — 2028 年 6 月（预计）",
+        time: "2026 年 9 月 — 2028 年 7 月（预计）",
         title: "香港中文大学（深圳）",
         meta: "数据科学理学硕士",
         description: null,
@@ -348,7 +346,7 @@ const selectorFixtures = {
       {
         id: "cuhksz-msc-data-science",
         school: "香港中文大学（深圳）",
-        detail: "数据科学理学硕士 · 2026 年 9 月 — 2028 年 6 月（预计）",
+        detail: "数据科学理学硕士 · 2026 年 9 月 — 2028 年 7 月（预计）",
       },
       {
         id: "scnu-beng",
@@ -439,7 +437,6 @@ const selectorFixtures = {
       {
         id: "voxprivacy",
         venue: "ICLR 2026",
-        credit: "第二作者",
         title: "VoxPrivacy · 多人对话中的隐私评测",
         description:
           "面向多人共用的语音助手，构建三层隐私评测基准。研究发现，在需要根据对话情境判断能否披露信息的任务中，受测开源模型的表现接近随机猜测。使用 4,000 小时混合语音数据微调后，模型的隐私判断准确率有所提升。",
@@ -452,7 +449,6 @@ const selectorFixtures = {
       {
         id: "voxsafebench",
         venue: "IEEE/ACM TASLP",
-        credit: "已录用 · 第二作者",
         title: "VoxSafeBench · 说话人、语气和环境如何影响模型回答",
         description:
           "构建覆盖安全、公平与隐私的双层评测基准，包含 22 项中英双语任务和超过 2.6 万个样本。通过对比文本与语音条件下的模型表现，发现部分模型虽能识别说话人、语气等声学线索，却未能据此调整安全决策。",
@@ -627,7 +623,7 @@ describe("profile content", () => {
 
   it("keeps the homepage master's degree expanded while the English CV stays compact", () => {
     expect(getHomeEducation("en")[0].meta).toBe("Master of Science in Data Science");
-    expect(getCvEducation("en")[0].detail).toBe("M.Sc. in Data Science · September 2026 — June 2028 (expected)");
+    expect(getCvEducation("en")[0].detail).toBe("M.Sc. in Data Science · September 2026 — July 2028 (expected)");
   });
 
   it("throws when no incoming summary is configured", () => {
