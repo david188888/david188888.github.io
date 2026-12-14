@@ -20,6 +20,12 @@ npm run translate:content -- --check   # 只报告要重译多少单元，不调
 npm run translate:content              # 增量翻译，只重译改动过的单元
 ```
 
+翻译单元在单元内就要通过术语、标点和行内标记（`==`、`^[批注]`、粗斜体、链接）校验，
+不通过会重采样三次。整篇失败时，已通过校验的单元存进 `local/translation-drafts/<slug>.json`，
+重跑直接复用。三次仍不过的单元写进 `local/translation-review/<slug>.json`：
+在每条的 `translation` 填修正译文（可交给 Sonnet subagent），`origin` 写明修正者，再重跑。
+修正稿要过同一套校验才会进缓存，缓存里带 `origin` 字段以区分模型输出。成功写入后两个文件自动删除。
+
 ## 技术栈
 
 Next.js 15 App Router、React 19、TypeScript(strict)、Tailwind 3、Vitest。

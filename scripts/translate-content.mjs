@@ -14,6 +14,7 @@ import {
   TRANSLATION_GLOSSARY_VERSION,
 } from "../src/lib/content/translation-glossary.mjs";
 import {
+  canonicalGeneration,
   createSourceHash,
   createUnitKey,
   findCacheInconsistencies,
@@ -32,6 +33,14 @@ const DEFAULT_MODEL = "hy-mt2-7b";
 const POSTS_DIR = "content/posts";
 const TRANSLATION_DIR = "content/generated/translations/posts";
 const DIAGNOSTICS_PATH = "local/translation-diagnostics/last-invalid-response.txt";
+// Units that passed every per-unit check in a run that later failed. The next
+// run reuses them instead of paying for them again. Local only, never committed.
+const DRAFTS_DIR = "local/translation-drafts";
+// Units that still failed after every re-sample, written out for a reviewer to
+// correct by hand (or by a stronger model). Filled-in entries are imported on
+// the next run, after the same checks a model sample has to pass.
+const REVIEW_DIR = "local/translation-review";
+const REVIEW_DEFAULT_ORIGIN = "review";
 
 // How many independent unit translations may be in flight at once. Ollama
 // serialises them unless OLLAMA_NUM_PARALLEL is raised, but keeping the queue
@@ -726,6 +735,44 @@ export function splitOversizedBlock(content, maxChars = MAX_CHUNK_CHARS) {
   return pieces;
 }
 
+const NOTE_SHELL_PATTERN = /^\^\[([\s\S]*)\]$/;
+
+/**
+ * The text inside a unit that is exactly one margin note (`^[...]`), or null.
+ *
+ * Hy-MT2 handles the bare note text well but routinely mangles the shell: it
+ * drops the `^[` or echoes the `==color|text==` example from the marks clause
+ * into the output. A note-only unit therefore sends just its text and gets the
+ * shell back from `wrapNoteShell`, deterministically.
+ */
+export function splitNoteShell(source) {
+  const match = typeof source === "string" ? source.match(NOTE_SHELL_PATTERN) : null;
+  if (!match || match[1].includes("^[")) return null;
+  return match[1];
+}
+
+/** Puts a translated note back into its shell, tolerating a model that kept it. */
+export function wrapNoteShell(translation) {
+  let text = String(translation ?? "").trim();
+  const kept = text.match(NOTE_SHELL_PATTERN);
+  if (kept) text = kept[1].trim();
+  return `^[${text}]`;
+}
+
+/**
+ * Per-unit form of the whole-body mark and formatting checks.
+ *
+ * Running them only on the assembled body meant one bad sample threw away every
+ * other unit of the post; checking each unit lets the retry loop re-sample just
+ * the unit that broke. Tags are a joined list and diagram labels carry no marks,
+ * so both are skipped.
+ */
+export function validateUnitMarkup(unit, translation) {
+  if (unit.kind === "tags" || unit.kind === "htmltext") return;
+  validateInlineMarksPreserved(unit.source, translation);
+  validateInlineStructurePreserved(unit.source, translation);
+}
+
 /**
  * Orders a body into translation units.
  *
@@ -1116,15 +1163,54 @@ async function translatePost({ sourcePath, baseUrl, model, modelDigest, force, d
   const keyOf = (kind, unitSource, context = "", terms = termsOf(unitSource)) =>
     createUnitKey({ kind, source: unitSource, context, model, termsHash: createTermsHash(terms) });
 
-  const cachedByKey = (key) => {
-    if (force || generationMoved) return null;
-    const cached = previousUnits[key];
-    return cached && typeof cached.translation === "string" && cached.translation.trim() !== ""
-      ? cached.translation
+  // Units saved by an earlier run of this post that failed partway, and
+  // corrections filled into its review file. Drafts only count when they were
+  // produced by the same pipeline and generation as this run.
+  const slug = path.posix.basename(sourcePath, ".mdx");
+  const draftPath = path.join(DRAFTS_DIR, `${slug}.json`);
+  const reviewPath = path.join(REVIEW_DIR, `${slug}.json`);
+  const draft = await readJsonIfExists(draftPath);
+  const draftUnits =
+    draft &&
+    draft.pipeline === TRANSLATION_PIPELINE_VERSION &&
+    draft.targetLanguage === targetLanguage &&
+    canonicalGeneration(draft.generation) === canonicalGeneration(generation) &&
+    draft.units &&
+    typeof draft.units === "object"
+      ? draft.units
+      : {};
+  const review = await readJsonIfExists(reviewPath);
+  const overrides = {};
+  for (const entry of Array.isArray(review?.units) ? review.units : []) {
+    if (entry && typeof entry.key === "string" && typeof entry.translation === "string" && entry.translation.trim() !== "") {
+      overrides[entry.key] = {
+        translation: entry.translation.trim(),
+        origin: typeof entry.origin === "string" && entry.origin.trim() !== "" ? entry.origin.trim() : REVIEW_DEFAULT_ORIGIN,
+      };
+    }
+  }
+  if (Object.keys(draftUnits).length > 0) {
+    console.log(`${sourcePath}: ${Object.keys(draftUnits).length} units available from ${draftPath}.`);
+  }
+  if (Object.keys(overrides).length > 0) {
+    console.log(`${sourcePath}: importing ${Object.keys(overrides).length} reviewed units from ${reviewPath}.`);
+  }
+
+  const usableUnit = (cached) =>
+    cached && typeof cached.translation === "string" && cached.translation.trim() !== ""
+      ? { translation: cached.translation, origin: typeof cached.origin === "string" ? cached.origin : undefined }
       : null;
+
+  const cachedByKey = (key) => {
+    if (overrides[key]) return overrides[key];
+    if (!force && !generationMoved) {
+      const previous = usableUnit(previousUnits[key]);
+      if (previous) return previous;
+    }
+    return force ? null : usableUnit(draftUnits[key]);
   };
 
-  const commit = (unit, translation) => {
+  const commit = (unit, translation, origin) => {
     // Reused translations are validated too. The cache otherwise freezes a
     // one-off mistake: a unit's key only moves when its source or its terms
     // change, so a wrong translation of unchanged text would never be revisited.
@@ -1133,6 +1219,7 @@ async function translatePost({ sourcePath, baseUrl, model, modelDigest, force, d
       terms: unit.terms ?? [],
       label: unit.label ?? unit.kind,
     });
+    validateUnitMarkup(unit, translation);
 
     nextUnits[unit.key] = {
       kind: unit.kind,
@@ -1140,6 +1227,9 @@ async function translatePost({ sourcePath, baseUrl, model, modelDigest, force, d
       context: unit.context,
       translation,
       ...describeUnitTerms(unit.terms),
+      // Only text that did not come from the model says where it came from, so
+      // a reader of the cache diff can tell a reviewed unit from a sample.
+      ...(origin ? { origin } : {}),
     };
   };
 
@@ -1154,9 +1244,12 @@ async function translatePost({ sourcePath, baseUrl, model, modelDigest, force, d
    */
   const translateWithGlossaryRetry = async (unit) => {
     let lastError;
+    let lastRejected = "";
 
     for (let attempt = 1; attempt <= GLOSSARY_MAX_ATTEMPTS; attempt += 1) {
-      const translation = await translateField(request, unit.prompt, unit.label);
+      const sample = await translateField(request, unit.prompt, unit.label);
+      const translation = unit.noteShell ? wrapNoteShell(sample) : sample;
+      lastRejected = translation;
 
       try {
         validateGlossaryTerms({ translation, terms: unit.terms ?? [], label: unit.label });
@@ -1169,6 +1262,7 @@ async function translatePost({ sourcePath, baseUrl, model, modelDigest, force, d
           targetLanguage,
           label: unit.label,
         });
+        validateUnitMarkup(unit, translation);
         return translation;
       } catch (error) {
         lastError = error;
@@ -1178,6 +1272,9 @@ async function translatePost({ sourcePath, baseUrl, model, modelDigest, force, d
       }
     }
 
+    // Tagged so the body loop can tell "every sample was rejected" (send it to
+    // review, keep going) from a transport failure (stop the run).
+    lastError.rejected = lastRejected;
     throw lastError;
   };
 
@@ -1260,6 +1357,8 @@ async function translatePost({ sourcePath, baseUrl, model, modelDigest, force, d
       if (unit.kind === "verbatim") return null;
 
       const terms = termsOf(unit.source);
+      const noteText = unit.kind === "prose" ? splitNoteShell(unit.source) : null;
+      const promptSource = noteText ?? unit.source;
 
       return {
         index,
@@ -1268,20 +1367,21 @@ async function translatePost({ sourcePath, baseUrl, model, modelDigest, force, d
         source: unit.source,
         context: unit.context,
         terms,
+        noteShell: noteText !== null,
         label: `body unit ${index + 1}/${bodyPlan.units.length}`,
         prompt:
           unit.kind === "fenced"
             ? buildFencedPrompt({ sourceText: unit.source, sourceLanguage, targetLanguage, terms })
             : buildTranslatePrompt({
-                sourceText: unit.source,
+                sourceText: promptSource,
                 sourceLanguage,
                 targetLanguage,
                 // The clause names the literal mark syntax, and Hy-MT2 otherwise
                 // echoes those examples into the output as if they were body
                 // text. Only units that actually carry marks get it, and the
                 // formatting clause rides along only where there is formatting.
-                preserveMarks: hasInlineMarks(unit.source),
-                preserveStructure: hasInlineStructure(unit.source),
+                preserveMarks: hasInlineMarks(promptSource),
+                preserveStructure: hasInlineStructure(promptSource),
                 context: unit.context,
                 terms,
               }),
@@ -1298,7 +1398,12 @@ async function translatePost({ sourcePath, baseUrl, model, modelDigest, force, d
   const resolve = (unit, pendingMap) => {
     const cached = cachedByKey(unit.key);
     if (cached !== null) {
-      commit(unit, cached);
+      try {
+        commit(unit, cached.translation, cached.origin);
+      } catch (error) {
+        if (!overrides[unit.key]) throw error;
+        throw new Error(`${reviewPath} 里 ${unit.label ?? unit.kind} 的修正稿没有通过校验：${error.message}`);
+      }
       reusedKeys.add(unit.key);
       return;
     }
@@ -1339,158 +1444,240 @@ async function translatePost({ sourcePath, baseUrl, model, modelDigest, force, d
       `(${totalCalls} calls, concurrency ${concurrency}).`
   );
 
-  // ---- translate what is missing ------------------------------------------
-  // Header fields are cheap to check and expensive to get wrong: a bad title
-  // must fail in seconds, not after the whole body has been retranslated.
-  await mapWithConcurrency(pendingHeader, concurrency, async (unit) => {
-    commit(unit, await translateWithGlossaryRetry(unit));
-    noteCall(unit.label, unit.source.length);
-  });
-
-  const headerTranslation = (unit) => String(nextUnits[unit.key]?.translation ?? "");
-  const titleUnit = headerUnits[0];
-  const excerptUnit = excerpt ? headerUnits[1] : null;
-  const tagsUnit = tags.length > 0 ? headerUnits[headerUnits.length - 1] : null;
-  const translatedTitle = headerTranslation(titleUnit).trim();
-  const translatedExcerpt = excerptUnit ? headerTranslation(excerptUnit).trim() : "";
-  const translatedTags =
-    tagsUnit !== null ? splitTranslatedTags(headerTranslation(tagsUnit), tags.length) : [];
-
-  validateTranslatedField({ text: translatedTitle, sourceText: title, targetLanguage, label: "标题" });
-  if (translatedExcerpt) {
-    validateTranslatedField({
-      text: translatedExcerpt,
-      sourceText: excerpt,
+  // Whatever passed its per-unit checks survives a failed run: the next run
+  // reuses it from the draft instead of translating it again.
+  const saveDraft = async () => {
+    if (Object.keys(nextUnits).length === 0) return;
+    await fs.mkdir(DRAFTS_DIR, { recursive: true });
+    const draftDocument = {
+      pipeline: TRANSLATION_PIPELINE_VERSION,
+      sourcePath,
       targetLanguage,
-      label: "摘要",
-    });
-  }
-  for (const [index, tag] of translatedTags.entries()) {
-    validateTranslatedField({
-      text: tag,
-      sourceText: tags[index] ?? "",
-      targetLanguage,
-      label: `标签 ${index + 1}`,
-      requireTranslated: false,
-    });
-  }
-
-  // Diagram labels travel as one JSON batch, but only the missing nodes are
-  // sent: changing one label costs one small call, not a whole-diagram one.
-  let translatedHtmlText;
-  if (htmlUnits.length > 0) {
-    if (pendingHtml.size > 0) {
-      const missPayload = {};
-      for (const unit of pendingHtml.values()) {
-        missPayload[unit.slot] = unit.source;
-      }
-
-      const htmlPrompt = buildHtmlTextPrompt({
-        htmlText: missPayload,
-        sourceLanguage,
-        targetLanguage,
-        terms: diagramTerms,
-      });
-
-      // The whole batch is re-sampled when the glossary check rejects any of its
-      // labels, because the labels share one call. A failed attempt may have
-      // written some units into `nextUnits`; that is harmless, since a final
-      // failure throws before the cache is written.
-      let htmlError;
-      for (let attempt = 1; attempt <= GLOSSARY_MAX_ATTEMPTS; attempt += 1) {
-        const rawHtmlText = await translateField(request, htmlPrompt, "htmlText");
-        const parsedHtmlText = parseJsonObject(rawHtmlText);
-        if (!parsedHtmlText) {
-          throw new Error("Hy-MT2 returned non-JSON htmlText. Diagnostics saved for inspection.");
-        }
-        validateHtmlText(parsedHtmlText, missPayload, targetLanguage);
-
-        try {
-          for (const unit of pendingHtml.values()) {
-            commit(unit, decodeHtmlEntities(String(parsedHtmlText[unit.slot]).trim()));
-          }
-          htmlError = null;
-          break;
-        } catch (error) {
-          htmlError = error;
-          console.warn(`  ! htmlText: ${error.message} Retrying (${attempt}/${GLOSSARY_MAX_ATTEMPTS}).`);
-        }
-      }
-
-      if (htmlError) throw htmlError;
-
-      noteCall(`diagram (${pendingHtml.size} labels)`, Object.values(missPayload).join("").length);
-    }
-
-    translatedHtmlText = {};
-    for (const unit of htmlUnits) {
-      translatedHtmlText[unit.slot] = nextUnits[unit.key].translation;
-    }
-  }
-
-  // ---- body ---------------------------------------------------------------
-  await mapWithConcurrency([...pendingBody.values()], concurrency, async (unit) => {
-    commit(unit, await translateWithGlossaryRetry(unit));
-    noteCall(unit.label, unit.source.length);
-  });
-
-  for (const unit of bodyUnits) {
-    const translation = nextUnits[unit.key]?.translation;
-    if (typeof translation !== "string") {
-      throw new Error(`Missing translation for body unit ${unit.index + 1}.`);
-    }
-    bodyPlan.units[unit.index].translation = translation;
-  }
-
-  const assembledBody = assembleBody(bodyPlan.units, bodyPlan.trailing);
-  const finalBody = restoreHtmlBlocks(assembledBody, blocks, translatedHtmlText);
-  validateNoLeftoverPlaceholders(finalBody);
-  validateFencesPreserved(body, finalBody);
-  validateInlineMarksPreserved(body, finalBody);
-  validateInlineStructurePreserved(body, finalBody);
-  validateTextHygiene({ text: finalBody, sourceText: body, targetLanguage, label: "译文正文" });
-  validateActuallyTranslated(finalBody, targetLanguage);
-
-  // Emit the unit map in document order, not commit order. Under concurrency
-  // the commit order depends on which request lands first, and a cache that is
-  // committed to git must not churn its key order when nothing else changed.
-  const orderedUnits = orderUnitsByPlan(
-    nextUnits,
-    [...headerUnits, ...htmlUnits, ...bodyUnits].map((unit) => unit.key)
-  );
-
-  const cache = {
-    version: TRANSLATION_CACHE_VERSION,
-    pipeline: TRANSLATION_PIPELINE_VERSION,
-    glossary: TRANSLATION_GLOSSARY_VERSION,
-    sourcePath,
-    sourceHash,
-    sourceLanguage,
-    targetLanguage,
-    model,
-    generation,
-    mode: "hy-mt2",
-    title: translatedTitle,
-    excerpt: translatedExcerpt,
-    tags: translatedTags,
-    body: finalBody,
-    units: orderedUnits,
+      model,
+      generation,
+      units: nextUnits,
+    };
+    await fs.writeFile(draftPath, `${JSON.stringify(draftDocument, null, 2)}\n`);
+    console.warn(`${sourcePath}: saved ${Object.keys(nextUnits).length} checked units to ${draftPath}.`);
   };
 
-  // The cache is the one place where the published fields and the units they
-  // were assembled from sit side by side; if they disagree, no reader can tell
-  // which half is right.
-  const inconsistencies = findCacheInconsistencies(cache);
-  if (inconsistencies.length > 0) {
-    throw new Error(
-      `${sourcePath}: refusing to write a cache that contradicts itself:\n  - ${inconsistencies.join("\n  - ")}`
-    );
+  try {
+    return await translateMissing();
+  } catch (error) {
+    await saveDraft();
+    throw error;
   }
 
-  await fs.mkdir(path.dirname(cachePath), { recursive: true });
-  await fs.writeFile(cachePath, `${JSON.stringify(cache, null, 2)}\n`);
-  console.log(`Wrote ${cachePath} (${Object.keys(orderedUnits).length} units cached).`);
-  return { status: "translated", reused: reusedKeys.size, translated: pendingTotal, pending: 0 };
+  async function translateMissing() {
+    // ---- translate what is missing ------------------------------------------
+    // Header fields are cheap to check and expensive to get wrong: a bad title
+    // must fail in seconds, not after the whole body has been retranslated.
+    await mapWithConcurrency(pendingHeader, concurrency, async (unit) => {
+      commit(unit, await translateWithGlossaryRetry(unit));
+      noteCall(unit.label, unit.source.length);
+    });
+
+    const headerTranslation = (unit) => String(nextUnits[unit.key]?.translation ?? "");
+    const titleUnit = headerUnits[0];
+    const excerptUnit = excerpt ? headerUnits[1] : null;
+    const tagsUnit = tags.length > 0 ? headerUnits[headerUnits.length - 1] : null;
+    const translatedTitle = headerTranslation(titleUnit).trim();
+    const translatedExcerpt = excerptUnit ? headerTranslation(excerptUnit).trim() : "";
+    const translatedTags =
+      tagsUnit !== null ? splitTranslatedTags(headerTranslation(tagsUnit), tags.length) : [];
+
+    validateTranslatedField({ text: translatedTitle, sourceText: title, targetLanguage, label: "标题" });
+    if (translatedExcerpt) {
+      validateTranslatedField({
+        text: translatedExcerpt,
+        sourceText: excerpt,
+        targetLanguage,
+        label: "摘要",
+      });
+    }
+    for (const [index, tag] of translatedTags.entries()) {
+      validateTranslatedField({
+        text: tag,
+        sourceText: tags[index] ?? "",
+        targetLanguage,
+        label: `标签 ${index + 1}`,
+        requireTranslated: false,
+      });
+    }
+
+    // Diagram labels travel as one JSON batch, but only the missing nodes are
+    // sent: changing one label costs one small call, not a whole-diagram one.
+    let translatedHtmlText;
+    if (htmlUnits.length > 0) {
+      if (pendingHtml.size > 0) {
+        const missPayload = {};
+        for (const unit of pendingHtml.values()) {
+          missPayload[unit.slot] = unit.source;
+        }
+
+        const htmlPrompt = buildHtmlTextPrompt({
+          htmlText: missPayload,
+          sourceLanguage,
+          targetLanguage,
+          terms: diagramTerms,
+        });
+
+        // The whole batch is re-sampled when the glossary check rejects any of its
+        // labels, because the labels share one call. A failed attempt may have
+        // written some units into `nextUnits`; that is harmless, since a final
+        // failure throws before the cache is written.
+        let htmlError;
+        for (let attempt = 1; attempt <= GLOSSARY_MAX_ATTEMPTS; attempt += 1) {
+          const rawHtmlText = await translateField(request, htmlPrompt, "htmlText");
+          const parsedHtmlText = parseJsonObject(rawHtmlText);
+          if (!parsedHtmlText) {
+            throw new Error("Hy-MT2 returned non-JSON htmlText. Diagnostics saved for inspection.");
+          }
+          validateHtmlText(parsedHtmlText, missPayload, targetLanguage);
+
+          try {
+            for (const unit of pendingHtml.values()) {
+              commit(unit, decodeHtmlEntities(String(parsedHtmlText[unit.slot]).trim()));
+            }
+            htmlError = null;
+            break;
+          } catch (error) {
+            htmlError = error;
+            console.warn(`  ! htmlText: ${error.message} Retrying (${attempt}/${GLOSSARY_MAX_ATTEMPTS}).`);
+          }
+        }
+
+        if (htmlError) throw htmlError;
+
+        noteCall(`diagram (${pendingHtml.size} labels)`, Object.values(missPayload).join("").length);
+      }
+
+      translatedHtmlText = {};
+      for (const unit of htmlUnits) {
+        translatedHtmlText[unit.slot] = nextUnits[unit.key].translation;
+      }
+    }
+
+    // ---- body ---------------------------------------------------------------
+    // A unit whose every sample was rejected no longer stops the queue: the rest
+    // of the post still gets translated, and the stubborn units go to review.
+    const rejectedUnits = [];
+    await mapWithConcurrency([...pendingBody.values()], concurrency, async (unit) => {
+      try {
+        commit(unit, await translateWithGlossaryRetry(unit));
+      } catch (error) {
+        if (error?.rejected === undefined) throw error;
+        rejectedUnits.push({ unit, error });
+      }
+      noteCall(unit.label, unit.source.length);
+    });
+
+    if (rejectedUnits.length > 0) {
+      await writeReviewFile(rejectedUnits);
+      throw new Error(
+        `${rejectedUnits.length} 个正文单元重采样 ${GLOSSARY_MAX_ATTEMPTS} 次仍未通过校验，已写入 ${reviewPath}。` +
+          "在每条的 translation 字段填入修正后的译文再重跑，其余单元会从草稿复用。"
+      );
+    }
+
+    for (const unit of bodyUnits) {
+      const translation = nextUnits[unit.key]?.translation;
+      if (typeof translation !== "string") {
+        throw new Error(`Missing translation for body unit ${unit.index + 1}.`);
+      }
+      bodyPlan.units[unit.index].translation = translation;
+    }
+
+    const assembledBody = assembleBody(bodyPlan.units, bodyPlan.trailing);
+    const finalBody = restoreHtmlBlocks(assembledBody, blocks, translatedHtmlText);
+    validateNoLeftoverPlaceholders(finalBody);
+    validateFencesPreserved(body, finalBody);
+    validateInlineMarksPreserved(body, finalBody);
+    validateInlineStructurePreserved(body, finalBody);
+    validateTextHygiene({ text: finalBody, sourceText: body, targetLanguage, label: "译文正文" });
+    validateActuallyTranslated(finalBody, targetLanguage);
+
+    // Emit the unit map in document order, not commit order. Under concurrency
+    // the commit order depends on which request lands first, and a cache that is
+    // committed to git must not churn its key order when nothing else changed.
+    const orderedUnits = orderUnitsByPlan(
+      nextUnits,
+      [...headerUnits, ...htmlUnits, ...bodyUnits].map((unit) => unit.key)
+    );
+
+    const cache = {
+      version: TRANSLATION_CACHE_VERSION,
+      pipeline: TRANSLATION_PIPELINE_VERSION,
+      glossary: TRANSLATION_GLOSSARY_VERSION,
+      sourcePath,
+      sourceHash,
+      sourceLanguage,
+      targetLanguage,
+      model,
+      generation,
+      mode: "hy-mt2",
+      title: translatedTitle,
+      excerpt: translatedExcerpt,
+      tags: translatedTags,
+      body: finalBody,
+      units: orderedUnits,
+    };
+
+    // The cache is the one place where the published fields and the units they
+    // were assembled from sit side by side; if they disagree, no reader can tell
+    // which half is right.
+    const inconsistencies = findCacheInconsistencies(cache);
+    if (inconsistencies.length > 0) {
+      throw new Error(
+        `${sourcePath}: refusing to write a cache that contradicts itself:\n  - ${inconsistencies.join("\n  - ")}`
+      );
+    }
+
+    await fs.mkdir(path.dirname(cachePath), { recursive: true });
+    await fs.writeFile(cachePath, `${JSON.stringify(cache, null, 2)}\n`);
+    console.log(`Wrote ${cachePath} (${Object.keys(orderedUnits).length} units cached).`);
+    // The cache now holds every unit, reviewed ones included, so the scratch
+    // files have nothing left to offer.
+    await fs.rm(draftPath, { force: true });
+    await fs.rm(reviewPath, { force: true });
+    return { status: "translated", reused: reusedKeys.size, translated: pendingTotal, pending: 0 };
+  }
+
+  async function writeReviewFile(rejected) {
+    const reviewDocument = {
+      sourcePath,
+      sourceLanguage,
+      targetLanguage,
+      pipeline: TRANSLATION_PIPELINE_VERSION,
+      instructions:
+        `Fill each "translation" with a ${LANGUAGE_NAMES[targetLanguage].en} translation of "source". ` +
+        "Keep every ==color|text== mark, ^[note] shell, **bold**, *italic*, `code` and link target exactly " +
+        "as in the source, honour the listed terms, and set \"origin\" to who corrected it. " +
+        "Leave \"key\" untouched; entries without a translation are ignored.",
+      units: rejected.map(({ unit, error }) => ({
+        key: unit.key,
+        label: unit.label,
+        context: unit.context,
+        terms: (unit.terms ?? []).map(({ source, target }) => ({ source, target })),
+        source: unit.source,
+        rejected: error.rejected,
+        error: error.message,
+        origin: "",
+        translation: "",
+      })),
+    };
+    await fs.mkdir(REVIEW_DIR, { recursive: true });
+    await fs.writeFile(reviewPath, `${JSON.stringify(reviewDocument, null, 2)}\n`);
+  }
+}
+
+async function readJsonIfExists(filePath) {
+  try {
+    return JSON.parse(await fs.readFile(filePath, "utf8"));
+  } catch (error) {
+    if (error?.code === "ENOENT") return null;
+    throw new Error(`无法读取 ${filePath}：${error.message}`);
+  }
 }
 
 function normalizeString(value) {

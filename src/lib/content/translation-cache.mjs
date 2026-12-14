@@ -52,7 +52,7 @@ import { TRANSLATION_GLOSSARY_VERSION } from "./translation-glossary.mjs";
  * calls; until it is re-run the target-language page fails the build, which is
  * the intended signal rather than a silent gap.
  */
-export const TRANSLATION_CACHE_VERSION = 3;
+export const TRANSLATION_CACHE_VERSION = 4;
 
 /**
  * Pipeline version. Bump it whenever the prompts, the unit segmentation, or the
@@ -63,7 +63,7 @@ export const TRANSLATION_CACHE_VERSION = 3;
  * by an older pipeline. Glossary edits do not need a manual bump: the glossary
  * has its own version, derived from its contents.
  */
-export const TRANSLATION_PIPELINE_VERSION = "hy-mt2-v3";
+export const TRANSLATION_PIPELINE_VERSION = "hy-mt2-v4";
 
 /**
  * SHA-256 of a raw source document.
