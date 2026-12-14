@@ -77,7 +77,6 @@ export const educationRecords: readonly EducationRecord[] = [
       zh: "香港中文大学（深圳）",
     },
     degree: { en: "Master of Science in Data Science", zh: "数据科学理学硕士" },
-    cvSupplement: { en: "September 2026 — June 2028", zh: "2026 年 9 月 — 2028 年 6 月" },
     cvDegree: { en: "M.Sc. in Data Science", zh: "数据科学理学硕士" },
     courses: [
       { name: { en: "Optimization", zh: "最优化" } },
@@ -98,16 +97,16 @@ export const educationRecords: readonly EducationRecord[] = [
     id: "scnu-beng",
     period: { en: "September 2022 — June 2026", zh: "2022 年 9 月 — 2026 年 6 月" },
     institution: { en: "South China Normal University", zh: "华南师范大学" },
-    degree: { en: "B.Eng. in Software Engineering", zh: "软件工程本科" },
-    description: { en: "Overall GPA: 4.06.", zh: "综合 GPA：4.06" },
+    degree: { en: "B.Eng. in Software Engineering", zh: "软件工程学士" },
+    description: { en: "GPA 4.06 (top 10%)", zh: "GPA 4.06（前 10%）" },
     courses: [
       { name: { en: "Python Data Analysis and Applications", zh: "Python程序设计基础" }, score: 99 },
       { name: { en: "Software Process and Management", zh: "软件过程与管理" }, score: 95 },
       { name: { en: "Probability Theory and Mathematical Statistics", zh: "自然语言处理" }, score: 99 },
       { name: { en: "Data Structures and Algorithms", zh: "数据挖掘与可视化" }, score: 99 },
     ],
-    cvDegree: { en: "B.Eng. in Software Engineering", zh: "软件工程工学学士（双学位）" },
-    cvSupplement: { en: "GPA: 4.06", zh: "GPA：4.06" },
+    cvDegree: { en: "B.Eng. in Software Engineering", zh: "软件工程学士" },
+    cvSupplement: { en: "GPA 4.06 (top 10%)", zh: "GPA 4.06（前 10%）" },
   },
 ];
 
@@ -119,19 +118,19 @@ export const internshipRecords: readonly InternshipRecord[] = [
     role: { en: "AI Investment Intern", zh: "AI 投资实习生" },
     location: { en: "Shenzhen, China", zh: "中国深圳" },
     description: {
-      en: "I research investment opportunities in compute, agent infrastructure and applications. I contribute to due diligence, founder interviews and investment memos.",
-      zh: "研究算力、Agent 基础设施与应用领域的投资机会，参与公司尽调、创始人访谈和投资备忘录撰写。",
+      en: "Conduct due diligence on early-stage companies in AI infrastructure, vertical applications and smart hardware. Independently write sector research and investment reports. Assess competitive advantages through product comparisons and founder interviews. Analyze revenue quality and growth assumptions, and estimate the maximum entry valuation for a target return after dilution.",
+      zh: "聚焦 AI 基础设施、垂直应用与智能硬件，开展行业研究与早期项目尽调，独立撰写行业研究及投资报告。结合产品横评与创始人访谈，评估产品差异化与竞争壁垒。围绕收入质量、增长假设与股权稀释开展投资分析，测算目标回报下的入股估值上限。",
     },
   },
   {
     id: "z-potentials-research",
     period: { en: "Oct 2026 - Present", zh: "2026 年 10 月 - 至今" },
     company: { en: "Z Potentials", zh: "Z Potentials" },
-    role: { en: "Intern", zh: "实习生" },
+    role: { en: "Z Explorer Intern, AI Industry Research", zh: "Z Explorer 实习生 · AI 行业研究" },
     location: { en: "Remote", zh: "远程办公" },
     description: {
-      en: "I track early-stage technology companies and products, take part in interviews and help edit long-form articles.",
-      zh: "跟踪早期科技公司及产品，参与访谈和深度文章整理。",
+      en: "Pitch and write long-form WeChat features on emerging AI technologies and products, drawing on public interviews and international reporting.",
+      zh: "跟踪前沿 AI 技术与产品动态，基于海外公开访谈和行业报道策划选题，撰写公众号深度文章。",
     },
     works: [
       {
@@ -149,13 +148,12 @@ export const internshipRecords: readonly InternshipRecord[] = [
   {
     id: "insta360-speech-algorithm",
     period: { en: "Feb 2026 - Jun 2026", zh: "2026 年 2 月 - 2026 年 6 月" },
-    company: { en: "Insta360", zh: "影石Insta360" },
-    homeCompany: { zh: "影石 Insta360" },
-    role: { en: "Speech Algorithm Intern", zh: "语音算法实习生" },
+    company: { en: "Insta360", zh: "影石 Insta360" },
+    role: { en: "Speech Algorithm Intern, Research Institute", zh: "研究院 · 语音算法实习生" },
     location: { en: "Shenzhen, China", zh: "中国深圳" },
     description: {
-      en: "I developed an end-to-end model that can run on a device and infer user intent directly from speech. I also helped evaluate large speech models.",
-      zh: "开发端到端语音意图识别模型，可部署在设备端，直接从语音判断用户想执行的操作。另协助开展语音大模型评测。",
+      en: "Developed an end-to-end model that interprets voice commands directly on drones. Trained and compared models under compute and latency constraints. Contributed to the evaluation framework for large speech models and helped build an internal benchmark for visual question answering.",
+      zh: "面向无人机端侧部署场景，开发端到端语音意图识别模型，在算力与时延约束下完成模型训练与多方案评测。参与语音大模型评测体系设计，协助搭建图文问答场景的内部评测基准。",
     },
   },
   {
@@ -165,8 +163,8 @@ export const internshipRecords: readonly InternshipRecord[] = [
     role: { en: "R&D Intern", zh: "研发实习生" },
     location: { en: "Shenzhen, China", zh: "中国深圳" },
     description: {
-      en: "I developed a text-to-speech model for voice cloning and helped integrate it into a video translation service.",
-      zh: "为语音克隆应用开发语音合成（TTS）模型，协助将模型接入视频翻译服务。",
+      en: "Helped train and evaluate text-to-speech models for personalized voice cloning. Developed a multi-speaker transcription service for a video translation product.",
+      zh: "参与语音克隆与语音合成模型的训练及评测，实现个性化音色定制。为视频翻译产品开发多说话人语音识别服务。",
     },
   },
 ];
@@ -189,8 +187,8 @@ export const publicationRecords: readonly PublicationRecord[] = [
       zh: "VoxPrivacy：评估语音语言模型交互隐私的基准",
     },
     homeDescription: {
-      en: "When a new speaker joins, will a model respect the previous speaker’s request for confidentiality? We tested for disclosure of personal information in conversations with multiple users.",
-      zh: "当说话人发生变化时，模型能否遵守上一位用户的保密要求？我们用多用户语音对话评测模型泄露个人信息的风险。",
+      en: "VoxPrivacy is a three-tier privacy benchmark for shared voice assistants. The open-source models tested performed near chance when disclosure depended on conversational context. Fine-tuning on 4,000 hours of mixed speech data improved accuracy on privacy decisions.",
+      zh: "面向多人共用的语音助手，构建三层隐私评测基准。研究发现，在需要根据对话情境判断能否披露信息的任务中，受测开源模型的表现接近随机猜测。使用 4,000 小时混合语音数据微调后，模型的隐私判断准确率有所提升。",
     },
     description: {
       en: "Introduced a multi-user benchmark for measuring interactional privacy risks in speech-language models.",
@@ -218,8 +216,8 @@ export const publicationRecords: readonly PublicationRecord[] = [
       zh: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
     },
     homeDescription: {
-      en: "The same words can call for a different response depending on the speaker, tone and setting. We tested whether models use relevant speech cues while ignoring irrelevant differences.",
-      zh: "即使文字内容相同，说话人、语气和环境也可能改变合适的回应。我们评测模型能否在必要时利用这些线索，同时避免无关的声音差异影响判断。",
+      en: "VoxSafeBench is a two-tier benchmark for safety, fairness and privacy with 22 bilingual tasks and over 26,000 examples. Paired text and speech evaluations showed that some models could detect speaker identity and tone yet failed to use these cues in safety decisions.",
+      zh: "构建覆盖安全、公平与隐私的双层评测基准，包含 22 项中英双语任务和超过 2.6 万个样本。通过对比文本与语音条件下的模型表现，发现部分模型虽能识别说话人、语气等声学线索，却未能据此调整安全决策。",
     },
     description: {
       en: "Introduced a benchmark for evaluating social alignment in speech language models across safety, fairness, and privacy dimensions.",
@@ -239,8 +237,8 @@ export const publicationRecords: readonly PublicationRecord[] = [
       zh: "DialogGraph-LLM：面向端到端音频对话意图识别的图增强大语言模型",
     },
     description: {
-      en: "Proposed a graph-informed framework for end-to-end intent recognition in spoken dialogue.",
-      zh: "提出图增强框架，用于端到端语音对话意图识别。",
+      en: "DialogGraph-LLM models speaker changes and conversational context as a graph and uses semi-supervised learning to identify intent across dialogue turns.",
+      zh: "以图结构建模多轮对话中的说话人切换与上下文关系，结合半监督学习识别用户意图。",
     },
   },
   {
@@ -256,8 +254,8 @@ export const publicationRecords: readonly PublicationRecord[] = [
       zh: "MSMT-FN：面向营销音频分类的多片段多任务融合网络",
     },
     description: {
-      en: "Proposed MSMT-FN for marketing-call attitude classification, achieving stronger results than prior baselines.",
-      zh: "提出 MSMT-FN 用于营销通话态度分类，相比既有基线取得更优结果。",
+      en: "MSMT-FN combines speech and text features across segments of a sales call and uses multi-task learning to identify purchase intent.",
+      zh: "对营销通话进行分段建模，融合语音与文本特征，通过多任务学习识别客户购买意向。",
     },
   },
 ];

@@ -17,7 +17,7 @@ export function AuthorProfile({ locale = defaultLocale }: AuthorProfileProps) {
     <div className="author-profile flex items-center gap-3 p-3">
       <Image
         src={authorConfig.avatar}
-        alt={authorConfig.name}
+        alt={authorConfig.nameLocalized[locale]}
         width={80}
         height={80}
         className="rounded-full object-cover max-w-[175px]"
@@ -25,7 +25,7 @@ export function AuthorProfile({ locale = defaultLocale }: AuthorProfileProps) {
       />
       <div>
         <h3 className="text-base font-bold m-0 text-[var(--global-text-color)]">
-          {authorConfig.name}
+          {authorConfig.nameLocalized[locale]}
         </h3>
         <p className="text-xs text-[var(--global-text-color-light)] mt-1 mb-2">
           {author.bio}

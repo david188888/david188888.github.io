@@ -23,13 +23,13 @@ const copy = {
     findings: [
       { title: "已经量产的是哪一代？", body: "研报引用的资料显示，当时稳定量产的是现有一代高速线。" },
       { title: "为什么还不能判断利润会增长？", body: "新一代高速线还在试产，客户会下多少订单尚不清楚。同期存货增长快于收入，回款情况也值得关注。" },
-      { title: "下一步查什么？", body: "先找客户确认和批量订单，再看公司能否把存货卖出去、把货款收回来。" },
+      { title: "哪些证据有助于判断盈利前景？", body: "客户确认和批量订单有助于验证需求，库存周转和回款情况则反映销售转化为现金的进度。" },
     ],
-    extensionTitle: "我做了哪些扩展？",
-    extensionIntro: "TauricResearch/TradingAgents 提供了让多个 AI 分工研究的思路。我把它用在 A 股公司研究上，让读者能追问一条结论是怎么来的。",
+    extensionTitle: "A 股投研与证据核查",
+    extensionIntro: "基于 TauricResearch/TradingAgents 的多智能体框架，扩展 A 股公司研究流程，引入独立的投资假设核查机制，并将研报中的关键判断与原始资料关联。",
     steps: [
-      { title: "分别分析", body: "三个 AI 分别看公司经营、重要公告和市场表现。它们先独立写下判断，互相看不到草稿。" },
-      { title: "寻找反例", body: "对需要复查的观点，另一个 AI 会寻找反证或其他解释。原作者可以回应、修改或撤回观点。" },
+      { title: "分别分析", body: "三个智能体分别分析公司经营、重要公告和市场表现，在互不查看初稿的情况下独立形成判断。" },
+      { title: "寻找反例", body: "由独立的智能体查找反证，提出其他可能的解释。原有判断经复核后可保留、修订或撤回。" },
       { title: "回查原文", body: "展开「查看保存依据」可以读到保存的资料片段和来源。报告也会列出研究限制和后续核查事项。证据不足时，系统可以暂不评级。" },
     ],
     architectureSource: "查看研究流程和代码说明 ↗",
@@ -51,10 +51,10 @@ const copy = {
     findings: [
       { title: "Which cables were already in production?", body: "The company was producing the existing generation at scale, and its high-speed communications cable business was growing." },
       { title: "Why was the profit outlook still unclear?", body: "The next generation was still in pilot testing, with future order volumes unclear. Inventory was also growing faster than revenue." },
-      { title: "What would I check next?", body: "Look for customer confirmations and volume orders, then check whether the company sells its inventory and collects payment." },
+      { title: "What evidence would clarify the outlook?", body: "Look for customer confirmations and volume orders, then check whether the company sells its inventory and collects payment." },
     ],
-    extensionTitle: "What I added",
-    extensionIntro: "TauricResearch/TradingAgents divides research among AI analysts. I adapted it for Chinese A-shares so readers can see how each conclusion took shape.",
+    extensionTitle: "A-share research and evidence verification",
+    extensionIntro: "I extended the TauricResearch/TradingAgents framework for Chinese A-shares, adding an independent review of investment assumptions and linking key findings to their sources.",
     steps: [
       { title: "Independent analysis", body: "Three AI analysts review business performance, company announcements and market activity separately. Each writes a first assessment without seeing the other drafts." },
       { title: "A second opinion", body: "For claims that need review, another AI looks for counterevidence and alternative explanations. The original analyst can respond, revise or withdraw the claim." },

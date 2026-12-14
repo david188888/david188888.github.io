@@ -162,7 +162,7 @@ export const messages: Record<Locale, Messages> = {
       poweredBy: "Powered by",
     },
     author: {
-      bio: "Speech Language Model · SLM Trustworthiness · Agentic RL",
+      bio: "AI investment research · Speech AI · Open source",
     },
     common: {
       paper: "Paper",
@@ -338,7 +338,7 @@ export const messages: Record<Locale, Messages> = {
       poweredBy: "基于",
     },
     author: {
-      bio: "语音语言模型 · SLM 可信性 · 智能体强化学习",
+      bio: "AI 投资研究 · 语音模型 · 开源项目",
     },
     common: {
       paper: "论文",

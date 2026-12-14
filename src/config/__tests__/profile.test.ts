@@ -50,7 +50,7 @@ const selectorFixtures = {
         time: "September 2022 — June 2026",
         title: "South China Normal University",
         meta: "B.Eng. in Software Engineering",
-        description: "Overall GPA: 4.06.",
+        description: "GPA 4.06 (top 10%)",
         courses: [
           {
             name: "Python Data Analysis and Applications",
@@ -75,12 +75,12 @@ const selectorFixtures = {
       {
         id: "cuhksz-msc-data-science",
         school: "The Chinese University of Hong Kong, Shenzhen",
-        detail: "M.Sc. in Data Science · September 2026 — June 2028",
+        detail: "M.Sc. in Data Science · September 2026 — June 2028 (expected)",
       },
       {
         id: "scnu-beng",
         school: "South China Normal University",
-        detail: "B.Eng. in Software Engineering · GPA: 4.06",
+        detail: "B.Eng. in Software Engineering · GPA 4.06 (top 10%)",
       },
     ],
     getIncomingEducation: {
@@ -95,17 +95,17 @@ const selectorFixtures = {
         role: "AI Investment Intern",
         meta: "Shenzhen, China",
         description:
-          "I research investment opportunities in compute, agent infrastructure and applications. I contribute to due diligence, founder interviews and investment memos.",
+          "Conduct due diligence on early-stage companies in AI infrastructure, vertical applications and smart hardware. Independently write sector research and investment reports. Assess competitive advantages through product comparisons and founder interviews. Analyze revenue quality and growth assumptions, and estimate the maximum entry valuation for a target return after dilution.",
         works: [],
       },
       {
         id: "z-potentials-research",
         time: "Oct 2026 - Present",
         company: "Z Potentials",
-        role: "Intern",
+        role: "Z Explorer Intern, AI Industry Research",
         meta: "Remote",
         description:
-          "I track early-stage technology companies and products, take part in interviews and help edit long-form articles.",
+          "Pitch and write long-form WeChat features on emerging AI technologies and products, drawing on public interviews and international reporting.",
         works: [
           {
             id: "zp-a16z-openai-computer-use",
@@ -127,10 +127,10 @@ const selectorFixtures = {
         id: "insta360-speech-algorithm",
         time: "Feb 2026 - Jun 2026",
         company: "Insta360",
-        role: "Speech Algorithm Intern",
+        role: "Speech Algorithm Intern, Research Institute",
         meta: "Shenzhen, China",
         description:
-          "I developed an end-to-end model that can run on a device and infer user intent directly from speech. I also helped evaluate large speech models.",
+          "Developed an end-to-end model that interprets voice commands directly on drones. Trained and compared models under compute and latency constraints. Contributed to the evaluation framework for large speech models and helped build an internal benchmark for visual question answering.",
         works: [],
       },
       {
@@ -140,7 +140,7 @@ const selectorFixtures = {
         role: "R&D Intern",
         meta: "Shenzhen, China",
         description:
-          "I developed a text-to-speech model for voice cloning and helped integrate it into a video translation service.",
+          "Helped train and evaluate text-to-speech models for personalized voice cloning. Developed a multi-speaker transcription service for a video translation product.",
         works: [],
       },
     ],
@@ -152,12 +152,12 @@ const selectorFixtures = {
       },
       {
         id: "z-potentials-research",
-        role: "Z Potentials · Intern",
+        role: "Z Potentials · Z Explorer Intern, AI Industry Research",
         detail: "Remote · Oct 2026 - Present",
       },
       {
         id: "insta360-speech-algorithm",
-        role: "Insta360 · Speech Algorithm Intern",
+        role: "Insta360 · Speech Algorithm Intern, Research Institute",
         detail: "Shenzhen, China · Feb 2026 - Jun 2026",
       },
       {
@@ -173,7 +173,7 @@ const selectorFixtures = {
         credit: "Second author",
         title: "VoxPrivacy: A Benchmark for Evaluating Interactional Privacy of Speech Language Models",
         description:
-          "When a new speaker joins, will a model respect the previous speaker’s request for confidentiality? We tested for disclosure of personal information in conversations with multiple users.",
+          "VoxPrivacy is a three-tier privacy benchmark for shared voice assistants. The open-source models tested performed near chance when disclosure depended on conversational context. Fine-tuning on 4,000 hours of mixed speech data improved accuracy on privacy decisions.",
         paperUrl: "https://arxiv.org/abs/2601.19956",
         demo: {
           url: "https://jensenyx.github.io/VoxPrivacy.github.io/",
@@ -186,7 +186,7 @@ const selectorFixtures = {
         credit: "Accepted · Second author",
         title: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
         description:
-          "The same words can call for a different response depending on the speaker, tone and setting. We tested whether models use relevant speech cues while ignoring irrelevant differences.",
+          "VoxSafeBench is a two-tier benchmark for safety, fairness and privacy with 22 bilingual tasks and over 26,000 examples. Paired text and speech evaluations showed that some models could detect speaker identity and tone yet failed to use these cues in safety decisions.",
         paperUrl: "https://arxiv.org/abs/2604.14548",
         demo: {
           url: "https://amphionteam.github.io/VoxSafeBench_demopage/",
@@ -199,7 +199,7 @@ const selectorFixtures = {
         credit: "First author",
         title: "DialogGraph-LLM: Graph-Informed LLMs for End-to-End Audio Dialogue Intent Recognition",
         description:
-          "Proposed a graph-informed framework for end-to-end intent recognition in spoken dialogue.",
+          "DialogGraph-LLM models speaker changes and conversational context as a graph and uses semi-supervised learning to identify intent across dialogue turns.",
         paperUrl: "https://arxiv.org/abs/2511.11000",
       },
       {
@@ -208,7 +208,7 @@ const selectorFixtures = {
         credit: "First author",
         title: "Multi-segment Multitask Fusion Network for Marketing Audio Classification",
         description:
-          "Proposed MSMT-FN for marketing-call attitude classification, achieving stronger results than prior baselines.",
+          "MSMT-FN combines speech and text features across segments of a sales call and uses multi-task learning to identify purchase intent.",
         paperUrl: "https://arxiv.org/abs/2511.11006",
       },
     ],
@@ -275,7 +275,7 @@ const selectorFixtures = {
         permalink: "https://arxiv.org/abs/2511.11000",
         venue: "ECAI 2025 · Oral",
         date: "2025-06-01",
-        excerpt: "Proposed a graph-informed framework for end-to-end intent recognition in spoken dialogue.",
+        excerpt: "DialogGraph-LLM models speaker changes and conversational context as a graph and uses semi-supervised learning to identify intent across dialogue turns.",
         paperUrl: "https://arxiv.org/abs/2511.11000",
         category: "conferences",
       },
@@ -286,7 +286,7 @@ const selectorFixtures = {
         venue: "ADMA 2025",
         date: "2025-01-01",
         excerpt:
-          "Proposed MSMT-FN for marketing-call attitude classification, achieving stronger results than prior baselines.",
+          "MSMT-FN combines speech and text features across segments of a sales call and uses multi-task learning to identify purchase intent.",
         paperUrl: "https://arxiv.org/abs/2511.11006",
         category: "conferences",
       },
@@ -322,8 +322,8 @@ const selectorFixtures = {
         id: "scnu-beng",
         time: "2022 年 9 月 — 2026 年 6 月",
         title: "华南师范大学",
-        meta: "软件工程本科",
-        description: "综合 GPA：4.06",
+        meta: "软件工程学士",
+        description: "GPA 4.06（前 10%）",
         courses: [
           {
             name: "Python程序设计基础",
@@ -348,12 +348,12 @@ const selectorFixtures = {
       {
         id: "cuhksz-msc-data-science",
         school: "香港中文大学（深圳）",
-        detail: "数据科学理学硕士 · 2026 年 9 月 — 2028 年 6 月",
+        detail: "数据科学理学硕士 · 2026 年 9 月 — 2028 年 6 月（预计）",
       },
       {
         id: "scnu-beng",
         school: "华南师范大学",
-        detail: "软件工程工学学士（双学位） · GPA：4.06",
+        detail: "软件工程学士 · GPA 4.06（前 10%）",
       },
     ],
     getIncomingEducation: {
@@ -368,16 +368,16 @@ const selectorFixtures = {
         role: "AI 投资实习生",
         meta: "中国深圳",
         description:
-          "研究算力、Agent 基础设施与应用领域的投资机会，参与公司尽调、创始人访谈和投资备忘录撰写。",
+          "聚焦 AI 基础设施、垂直应用与智能硬件，开展行业研究与早期项目尽调，独立撰写行业研究及投资报告。结合产品横评与创始人访谈，评估产品差异化与竞争壁垒。围绕收入质量、增长假设与股权稀释开展投资分析，测算目标回报下的入股估值上限。",
         works: [],
       },
       {
         id: "z-potentials-research",
         time: "2026 年 10 月 - 至今",
         company: "Z Potentials",
-        role: "实习生",
+        role: "Z Explorer 实习生 · AI 行业研究",
         meta: "远程办公",
-        description: "跟踪早期科技公司及产品，参与访谈和深度文章整理。",
+        description: "跟踪前沿 AI 技术与产品动态，基于海外公开访谈和行业报道策划选题，撰写公众号深度文章。",
         works: [
           {
             id: "zp-a16z-openai-computer-use",
@@ -397,10 +397,10 @@ const selectorFixtures = {
         id: "insta360-speech-algorithm",
         time: "2026 年 2 月 - 2026 年 6 月",
         company: "影石 Insta360",
-        role: "语音算法实习生",
+        role: "研究院 · 语音算法实习生",
         meta: "中国深圳",
         description:
-          "开发端到端语音意图识别模型，可部署在设备端，直接从语音判断用户想执行的操作。另协助开展语音大模型评测。",
+          "面向无人机端侧部署场景，开发端到端语音意图识别模型，在算力与时延约束下完成模型训练与多方案评测。参与语音大模型评测体系设计，协助搭建图文问答场景的内部评测基准。",
         works: [],
       },
       {
@@ -409,7 +409,7 @@ const selectorFixtures = {
         company: "安菲翁科技有限公司",
         role: "研发实习生",
         meta: "中国深圳",
-        description: "为语音克隆应用开发语音合成（TTS）模型，协助将模型接入视频翻译服务。",
+        description: "参与语音克隆与语音合成模型的训练及评测，实现个性化音色定制。为视频翻译产品开发多说话人语音识别服务。",
         works: [],
       },
     ],
@@ -421,12 +421,12 @@ const selectorFixtures = {
       },
       {
         id: "z-potentials-research",
-        role: "Z Potentials · 实习生",
+        role: "Z Potentials · Z Explorer 实习生 · AI 行业研究",
         detail: "远程办公 · 2026 年 10 月 - 至今",
       },
       {
         id: "insta360-speech-algorithm",
-        role: "影石Insta360 · 语音算法实习生",
+        role: "影石 Insta360 · 研究院 · 语音算法实习生",
         detail: "中国深圳 · 2026 年 2 月 - 2026 年 6 月",
       },
       {
@@ -442,7 +442,7 @@ const selectorFixtures = {
         credit: "第二作者",
         title: "VoxPrivacy · 多人对话中的隐私评测",
         description:
-          "当说话人发生变化时，模型能否遵守上一位用户的保密要求？我们用多用户语音对话评测模型泄露个人信息的风险。",
+          "面向多人共用的语音助手，构建三层隐私评测基准。研究发现，在需要根据对话情境判断能否披露信息的任务中，受测开源模型的表现接近随机猜测。使用 4,000 小时混合语音数据微调后，模型的隐私判断准确率有所提升。",
         paperUrl: "https://arxiv.org/abs/2601.19956",
         demo: {
           url: "https://jensenyx.github.io/VoxPrivacy.github.io/",
@@ -455,7 +455,7 @@ const selectorFixtures = {
         credit: "已录用 · 第二作者",
         title: "VoxSafeBench · 说话人、语气和环境如何影响模型回答",
         description:
-          "即使文字内容相同，说话人、语气和环境也可能改变合适的回应。我们评测模型能否在必要时利用这些线索，同时避免无关的声音差异影响判断。",
+          "构建覆盖安全、公平与隐私的双层评测基准，包含 22 项中英双语任务和超过 2.6 万个样本。通过对比文本与语音条件下的模型表现，发现部分模型虽能识别说话人、语气等声学线索，却未能据此调整安全决策。",
         paperUrl: "https://arxiv.org/abs/2604.14548",
         demo: {
           url: "https://amphionteam.github.io/VoxSafeBench_demopage/",
@@ -467,7 +467,7 @@ const selectorFixtures = {
         venue: "ECAI 2025 · Oral",
         credit: "第一作者",
         title: "DialogGraph-LLM · 面向端到端音频对话意图识别的图增强大语言模型",
-        description: "提出图增强框架，用于端到端语音对话意图识别。",
+        description: "以图结构建模多轮对话中的说话人切换与上下文关系，结合半监督学习识别用户意图。",
         paperUrl: "https://arxiv.org/abs/2511.11000",
       },
       {
@@ -475,7 +475,7 @@ const selectorFixtures = {
         venue: "ADMA 2025",
         credit: "第一作者",
         title: "MSMT-FN · 面向营销音频分类的多片段多任务融合网络",
-        description: "提出 MSMT-FN 用于营销通话态度分类，相比既有基线取得更优结果。",
+        description: "对营销通话进行分段建模，融合语音与文本特征，通过多任务学习识别客户购买意向。",
         paperUrl: "https://arxiv.org/abs/2511.11006",
       },
     ],
@@ -540,7 +540,7 @@ const selectorFixtures = {
         permalink: "https://arxiv.org/abs/2511.11000",
         venue: "ECAI 2025 · Oral",
         date: "2025-06-01",
-        excerpt: "提出图增强框架，用于端到端语音对话意图识别。",
+        excerpt: "以图结构建模多轮对话中的说话人切换与上下文关系，结合半监督学习识别用户意图。",
         paperUrl: "https://arxiv.org/abs/2511.11000",
         category: "conferences",
       },
@@ -550,7 +550,7 @@ const selectorFixtures = {
         permalink: "https://arxiv.org/abs/2511.11006",
         venue: "ADMA 2025",
         date: "2025-01-01",
-        excerpt: "提出 MSMT-FN 用于营销通话态度分类，相比既有基线取得更优结果。",
+        excerpt: "对营销通话进行分段建模，融合语音与文本特征，通过多任务学习识别客户购买意向。",
         paperUrl: "https://arxiv.org/abs/2511.11006",
         category: "conferences",
       },
@@ -627,7 +627,7 @@ describe("profile content", () => {
 
   it("keeps the homepage master's degree expanded while the English CV stays compact", () => {
     expect(getHomeEducation("en")[0].meta).toBe("Master of Science in Data Science");
-    expect(getCvEducation("en")[0].detail).toBe("M.Sc. in Data Science · September 2026 — June 2028");
+    expect(getCvEducation("en")[0].detail).toBe("M.Sc. in Data Science · September 2026 — June 2028 (expected)");
   });
 
   it("throws when no incoming summary is configured", () => {

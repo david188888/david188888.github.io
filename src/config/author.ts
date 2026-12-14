@@ -7,5 +7,5 @@ export const authorConfig = {
   github: "david188888",
   googlescholar: "https://scholar.google.com/citations?user=ZZHLYBwAAAAJ&hl=zh-CN",
   orcid: "https://orcid.org/your-id",
-  bio: "Speech Language Model · SLM Trustworthiness · Agentic RL",
+  bio: "AI investment research · Speech AI · Open source",
 } as const;

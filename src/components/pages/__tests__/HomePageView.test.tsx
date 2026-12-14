@@ -152,6 +152,8 @@ describe("HomePageView", () => {
     for (const key of ["IOSF Ventures", "Insta360", "ICLR 2026", "IEEE/ACM TASLP", "TradingAgents"]) {
       expect(profile).toContain(key);
     }
+    expect(profile).toContain('href="/files/Resume_' + locale + '.pdf"');
+    expect(existsSync(`public/files/Resume_${locale}.pdf`)).toBe(true);
     expect(profile).not.toMatch(
       /Z Potentials|安菲翁|Amphion|港中深语音团队|speech team|第二作者|Second author/
     );
@@ -178,6 +180,7 @@ describe("HomePageView", () => {
     internshipRecords.forEach((record) => {
       expect(html).toContain(escapeHtml(record.homeCompany?.[locale] ?? record.company[locale]));
       expect(html).toContain(escapeHtml(record.role[locale]));
+      expect(html).toContain(escapeHtml(record.description[locale]));
       record.works?.forEach((work) => {
         expect(html).toContain(escapeHtml(work.title));
         expect(html).toContain(work.url);
@@ -210,7 +213,7 @@ describe("TradingAgentsPageView", () => {
     expect(html).toContain("https://github.com/TauricResearch/TradingAgents");
     expect(html).toContain('poster="/images/tradingagents-demo-poster-20261213.jpg"');
     expect(html).toContain('src="/videos/tradingagents-demo-20261213.mp4"');
-    expect(html).toContain(locale === "zh" ? "我做了哪些扩展" : "What I added");
+    expect(html).toContain(locale === "zh" ? "A 股投研与证据核查" : "A-share research and evidence verification");
     expect(html).toContain("TauricResearch/TradingAgents");
     expect(html).toContain("ARCHITECTURE.md");
     expect(html).toContain("a-stock-data");

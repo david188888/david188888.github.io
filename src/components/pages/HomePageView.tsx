@@ -34,14 +34,14 @@ const homeCopy = {
     currentBadge: "现任",
     researchTitle: "论文研究",
     researchDescription:
-      "我与港中深语音团队合作，研究多人对话中的隐私保护，以及语音大模型在不同场景下的安全、公平与隐私表现。",
+      "与港中深语音团队合作，主导搭建中英双语评测基准，评估 Gemini、GPT-4o 和 Qwen-Omni 等模型在语音交互中的隐私保护与安全表现。",
     paperLabel: "阅读论文 ↗",
     educationTitle: "教育背景",
     projectsTitle: "项目与开源",
-    projectsDescription: "什么证据会让我改变判断？我把查找反例这一步做进了研究工具。",
+    projectsDescription: "聚焦多智能体投研与证据核查，支持从研究结论回溯原始资料。",
     projectKicker: "A 股研究工具 · 开源扩展",
     summary:
-      "我扩展了 TauricResearch/TradingAgents，让 A 股研报的每条观点都能回查依据。",
+      "基于 TauricResearch/TradingAgents 扩展 A 股研报生成流程，设计财务分析、估值与风险评估任务，引入独立智能体核查投资假设、检索反证并提出替代解释。",
     projectCaption: "沃尔核材研究 · 查看 25 秒演示",
     projectDetail: "项目详情 →",
     upstreamLabel: "上游项目 ↗",
@@ -64,15 +64,15 @@ const homeCopy = {
     currentBadge: "Present",
     researchTitle: "Selected papers",
     researchDescription:
-      "With the speech team at CUHK-Shenzhen, I studied privacy in multi-user conversations and tested how speech models handle safety, fairness and privacy across different settings.",
+      "In collaboration with the speech team at CUHK-Shenzhen, I led the development of Chinese and English benchmarks to evaluate privacy and safety in speech models including Gemini, GPT-4o and Qwen-Omni.",
     paperLabel: "Read paper ↗",
     educationTitle: "Education",
     projectsTitle: "Projects and open source",
     projectsDescription:
-      "What evidence would change my mind? I built a step into my research process to look for counterexamples.",
+      "Multi-agent equity research with source verification for individual claims.",
     projectKicker: "A-share research · Open-source extension",
     summary:
-      "I adapted TauricResearch/TradingAgents for Chinese A-shares so readers can trace findings back to company filings and financial data.",
+      "Extended TauricResearch/TradingAgents for Chinese A-share research. Designed workflows for financial analysis, valuation and risk assessment, with a separate agent to test investment assumptions against counterevidence and alternative explanations.",
     projectCaption: "Woer Heat-Shrinkable Material · Watch the 25-second demo",
     projectDetail: "Project details →",
     upstreamLabel: "Upstream project ↗",
