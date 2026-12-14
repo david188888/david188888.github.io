@@ -23,6 +23,32 @@ export const valuation = {
 
 export const featuredResearch = [
   {
+    slug: "2026-12-14-legal-ai-value-mapping",
+    zh: {
+      tab: "行业研究",
+      line1: "AI 让法律服务变便宜，",
+      line2: "省下的钱归谁？",
+      claim: "Harvey 所在的 Harness 层收入涨得最快，护城河却最弱。",
+      explanation:
+        "长期能留住价值的，是离结果最近、能把律师办案经验沉淀成机器可调用知识的环节。中国律所不能引进外部资本，我最看好持牌调解加科技的批量纠纷处置。",
+      method: "价值链拆解",
+      evidence: "我把中美 Legal AI 拆成五层，逐层看谁在收钱、能守住多少，并用知识捕获衡量每层的长期潜力。",
+      cta: "阅读 Legal AI 研究",
+    },
+    en: {
+      tab: "Industry",
+      line1: "AI makes legal work cheaper.",
+      line2: "Who keeps the savings?",
+      claim: "The Harness layer, home to Harvey and Legora, is growing fastest but has the weakest moat.",
+      explanation:
+        "Lasting value goes to whoever sits closest to outcomes and turns lawyers’ case experience into knowledge machines can use. In China, where law firms can’t take outside capital, I’m most interested in licensed mediation plus technology for high-volume disputes.",
+      method: "Value chain",
+      evidence:
+        "I split Legal AI in the U.S. and China into five layers, tracked who gets paid at each, and used knowledge capture to judge each layer’s long-term potential.",
+      cta: "Read the Legal AI study",
+    },
+  },
+  {
     slug: "2026-11-01-instinct-personal-agent-valuation",
     valuation,
     zh: {

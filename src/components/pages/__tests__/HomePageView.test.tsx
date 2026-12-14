@@ -125,7 +125,7 @@ describe("HomePageView", () => {
     const posts = getPublishedPosts(locale);
     const html = renderToStaticMarkup(<HomePageView locale={locale} />);
     const prefix = locale === "en" ? "/en" : "";
-    expect(html).toContain("01 / 04");
+    expect(html).toContain("01 / 05");
     expect(html).toContain(locale === "en" ? "Next article" : "下一篇");
     expect(html).toContain(locale === "en" ? "$312.5B" : "3,125 亿美元");
     expect(html).toContain('<details class="model">');
