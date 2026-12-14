@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { featuredResearch, type valuation } from "@/config/featuredResearch";
 import { localizedHref } from "@/i18n/links";
 import type { Locale } from "@/i18n/locales";
@@ -27,9 +27,9 @@ function Wave({ index }: { index: number }) {
   );
 }
 
-function Valuation({ model }: { model: (typeof valuation)[Locale] }) {
+function Valuation({ model, onOpen }: { model: (typeof valuation)[Locale]; onOpen: (open: boolean) => void }) {
   return (
-    <details className="model">
+    <details className="model" onToggle={(event) => onOpen(event.currentTarget.open)}>
       <summary>{model.summary}</summary>
       <dl>
         {model.steps.map(([label, value]) => (
@@ -41,6 +41,18 @@ function Valuation({ model }: { model: (typeof valuation)[Locale] }) {
       </dl>
       <p>{model.note}</p>
     </details>
+  );
+}
+
+// Remount the progress line on article changes without moving keyboard focus.
+function SlideProgress({ running, advance }: { running: boolean; advance: () => void }) {
+  return (
+    <span className="carousel-track" aria-hidden="true">
+      <span
+        style={{ animationPlayState: running ? "running" : "paused" }}
+        onAnimationEnd={advance}
+      />
+    </span>
   );
 }
 
@@ -56,6 +68,41 @@ export function LatestInsightCarousel({ locale, posts }: Props) {
   const label = zh ? "深度研究" : "In-depth research";
   const cards = featuredResearch.filter((card) => posts.some((post) => post.slug === card.slug));
   const count = cards.length;
+  const container = useRef<HTMLElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const running = visible && !reducedMotion && !hovered && !focused && !expanded;
+  const advance = useCallback(() => setActive((i) => (i + 1) % count), [count]);
+  function select(index: number) {
+    if (index === active) return;
+    setExpanded(false);
+    setActive(index);
+  }
+
+  useEffect(() => {
+    if (count < 2 || !container.current) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setReducedMotion(motion.matches);
+    syncMotion();
+    let inView = false;
+    const syncVisibility = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.4;
+      syncVisibility();
+    }, { threshold: 0.4 });
+    observer.observe(container.current);
+    document.addEventListener("visibilitychange", syncVisibility);
+    motion.addEventListener("change", syncMotion);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncVisibility);
+      motion.removeEventListener("change", syncMotion);
+    };
+  }, [count]);
+
   if (!count)
     return (
       <div id="insights" className="insight-wrap">
@@ -67,8 +114,11 @@ export function LatestInsightCarousel({ locale, posts }: Props) {
   const pad = (n: number) => String(n).padStart(2, "0");
   return (
     <section
+      ref={container}
       className="insight-wrap"
       id="insights"
+      onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
+      onBlur={() => setFocused(false)}
       aria-label={label}
       aria-roledescription={zh ? "轮播" : "carousel"}
     >
@@ -78,30 +128,38 @@ export function LatestInsightCarousel({ locale, posts }: Props) {
           <span>／</span>
           <small>{zh ? "精选" : "Featured"}</small>
         </p>
+        {count > 1 && (
+          <SlideProgress key={selected.slug} running={running} advance={advance} />
+        )}
         <div className="carousel-controls">
           <span className="carousel-counter">
             {pad(active + 1)} / {pad(count)}
           </span>
           <button
             aria-label={zh ? "上一篇" : "Previous article"}
-            onClick={() => setActive((active + count - 1) % count)}
+            onClick={() => select((active + count - 1) % count)}
           >
             ←
           </button>
-          <button aria-label={zh ? "下一篇" : "Next article"} onClick={() => setActive((active + 1) % count)}>
+          <button aria-label={zh ? "下一篇" : "Next article"} onClick={() => select((active + 1) % count)}>
             →
           </button>
         </div>
       </div>
       <div className="modes" role="group" aria-label={zh ? "研究视角" : "Topics"}>
         {cards.map((card, i) => (
-          <button key={card.slug} aria-pressed={active === i} onClick={() => setActive(i)}>
+          <button key={card.slug} aria-pressed={active === i} onClick={() => select(i)}>
             {card[locale].tab}
           </button>
         ))}
         <Wave index={active} />
       </div>
-      <div id="reading" aria-live="polite">
+      <div
+        id="reading"
+        aria-live={running ? "off" : "polite"}
+        onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
+        onPointerLeave={() => setHovered(false)}
+      >
         {cards.map((card) => {
           const copy = card[locale];
           return (
@@ -123,12 +181,22 @@ export function LatestInsightCarousel({ locale, posts }: Props) {
                 <b>{copy.method}</b>
                 {copy.evidence}
               </p>
-              {"valuation" in card && <Valuation model={card.valuation[locale]} />}
+              {"valuation" in card && (
+                <Valuation
+                  key={card === selected ? "active" : "hidden"}
+                  model={card.valuation[locale]}
+                  onOpen={setExpanded}
+                />
+              )}
             </article>
           );
         })}
       </div>
-      <div className="carousel-foot">
+      <div
+        className="carousel-foot"
+        onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
+        onPointerLeave={() => setHovered(false)}
+      >
         <div>
           <Link className="read-primary" href={localizedHref("/insights/" + selected.slug + "/", locale)}>
             {selected[locale].cta}

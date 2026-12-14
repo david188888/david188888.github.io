@@ -162,7 +162,6 @@ export const internshipRecords: readonly InternshipRecord[] = [
     id: "amphion-r-and-d",
     period: { en: "Jun 2025 - Sep 2025", zh: "2025 年 6 月 - 2025 年 9 月" },
     company: { en: "Amphion Technology Co., Ltd", zh: "安菲翁科技有限公司" },
-    homeCompany: { zh: "安菲翁 Amphion Technology" },
     role: { en: "R&D Intern", zh: "研发实习生" },
     location: { en: "Shenzhen, China", zh: "中国深圳" },
     description: {

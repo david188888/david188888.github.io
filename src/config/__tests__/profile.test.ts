@@ -406,7 +406,7 @@ const selectorFixtures = {
       {
         id: "amphion-r-and-d",
         time: "2025 年 6 月 - 2025 年 9 月",
-        company: "安菲翁 Amphion Technology",
+        company: "安菲翁科技有限公司",
         role: "研发实习生",
         meta: "中国深圳",
         description: "为语音克隆应用开发语音合成（TTS）模型，协助将模型接入视频翻译服务。",

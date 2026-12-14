@@ -39,10 +39,10 @@ const homeCopy = {
     educationTitle: "教育背景",
     projectsTitle: "项目与开源",
     projectsDescription: "什么证据会让我改变判断？我把查找反例这一步做进了研究工具。",
-    projectKicker: "多智能体研报生成 · 开源扩展",
+    projectKicker: "A 股研究工具 · 开源扩展",
     summary:
-      "我基于 TauricResearch/TradingAgents 扩展了研报生成流程。多个智能体分别分析公司经营、重大事件和市场表现，另一个智能体专门寻找反例。读者可以从研报中的结论回查证据，也能看到哪些分歧尚未解决。",
-    projectCaption: "研报示例 · 查看估值依据与事实来源",
+      "我扩展了 TauricResearch/TradingAgents，让 A 股研报的每条观点都能回查依据。",
+    projectCaption: "沃尔核材研究 · 查看 25 秒演示",
     projectDetail: "项目详情 →",
     upstreamLabel: "上游项目 ↗",
     openSourceKicker: "开源贡献",
@@ -70,10 +70,10 @@ const homeCopy = {
     projectsTitle: "Projects and open source",
     projectsDescription:
       "What evidence would change my mind? I built a step into my research process to look for counterexamples.",
-    projectKicker: "Multi-agent research reports · Open-source extension",
+    projectKicker: "A-share research · Open-source extension",
     summary:
-      "I extended TauricResearch/TradingAgents to generate equity research reports. Separate agents analyze the business, major events and market data. Another looks for counterexamples. Readers can trace conclusions to their sources and see where the agents still disagree.",
-    projectCaption: "Sample report · Valuation assumptions and sources",
+      "I adapted TauricResearch/TradingAgents for Chinese A-shares so readers can trace findings back to company filings and financial data.",
+    projectCaption: "Woer Heat-Shrinkable Material · Watch the 25-second demo",
     projectDetail: "Project details →",
     upstreamLabel: "Upstream project ↗",
     openSourceKicker: "Open-source contribution",
@@ -289,8 +289,8 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
                       loading="lazy"
                       alt={
                         locale === "zh"
-                          ? "TradingAgents 历史研报样例中的估值依据与证据"
-                          : "Valuation assumptions and evidence from a sample TradingAgents report"
+                          ? "TradingAgents 沃尔核材研究演示封面"
+                          : "TradingAgents demo for Woer Heat-Shrinkable Material"
                       }
                     />
                   </Link>

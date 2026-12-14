@@ -38,6 +38,10 @@ export const tradingAgentsProject = {
   repositoryUrl: "https://github.com/david188888/TradingAgents",
   upstreamUrl: "https://github.com/TauricResearch/TradingAgents",
   detailHref: "/projects/tradingagents/",
+  description: {
+    zh: "输入 A 股代码，TradingAgents 会整理公司公告、财务数据和股价表现，生成一份研报。你可以点开每条观点，查看原始依据、不同意见和仍需核实的问题。",
+    en: "Enter an A-share stock code to get a report based on company disclosures, financial results and market data. Open a finding to see its sources, objections and unanswered questions.",
+  },
   screenshot: "/images/tradingagents-demo-poster-20261213.jpg",
   screenshotWidth: 1920,
   screenshotHeight: 1080,

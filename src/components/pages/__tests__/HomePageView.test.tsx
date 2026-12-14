@@ -126,6 +126,11 @@ describe("HomePageView", () => {
     const html = renderToStaticMarkup(<HomePageView locale={locale} />);
     const prefix = locale === "en" ? "/en" : "";
     expect(html).toContain("01 / 05");
+    expect(html).toContain('class="carousel-track"');
+    const header = html.split('class="carousel-head"')[1].split('class="modes"')[0];
+    expect(header).not.toMatch(/\d+\s*(?:秒|s\b)/);
+    expect(header.match(/<button\b/g)).toHaveLength(2);
+    expect(header).toContain(locale === "zh" ? "上一篇" : "Previous article");
     expect(html).toContain(locale === "en" ? "Next article" : "下一篇");
     expect(html).toContain(locale === "en" ? "$312.5B" : "3,125 亿美元");
     expect(html).toContain('<details class="model">');
@@ -205,12 +210,14 @@ describe("TradingAgentsPageView", () => {
     expect(html).toContain("https://github.com/TauricResearch/TradingAgents");
     expect(html).toContain('poster="/images/tradingagents-demo-poster-20261213.jpg"');
     expect(html).toContain('src="/videos/tradingagents-demo-20261213.mp4"');
-    expect(html).toContain(locale === "zh" ? "上游与个人扩展" : "Upstream and personal extension");
+    expect(html).toContain(locale === "zh" ? "我做了哪些扩展" : "What I added");
+    expect(html).toContain("TauricResearch/TradingAgents");
+    expect(html).toContain("ARCHITECTURE.md");
+    expect(html).toContain("a-stock-data");
+    expect(html).toContain("Sascha Ende");
     expect(html).toContain(locale === "zh" ? "不构成投资建议" : "not investment advice");
-    expect(html).toContain(
-      locale === "zh"
-        ? "2026 年 12 月 13 日在 Web 工作台真实运行的 002130.SZ V9 研究"
-        : "A real V9 study of 002130.SZ run on 13 December 2026"
-    );
+    expect(html).toContain("002130.SZ");
+    expect(html).toContain(locale === "zh" ? "2026 年 12 月 13 日" : "13 December 2026");
+    expect(html.indexOf("002130.SZ")).toBeLessThan(html.indexOf('class="ta-steps"'));
   });
 });
