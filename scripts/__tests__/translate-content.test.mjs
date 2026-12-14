@@ -23,6 +23,9 @@ import {
   planHtmlTextUnits,
   restoreHtmlBlocks,
   splitFenceBlock,
+  splitNoteShell,
+  validateUnitMarkup,
+  wrapNoteShell,
   splitOversizedBlock,
   splitProseBlocks,
   splitTranslatedTags,
@@ -489,7 +492,7 @@ describe("translation glossary", () => {
   it("carries a version that a prompt-shape change has to bump", () => {
     // Guards against editing the prompts without deciding what happens to the
     // caches written by the previous shape.
-    expect(TRANSLATION_PIPELINE_VERSION).toBe("hy-mt2-v3");
+    expect(TRANSLATION_PIPELINE_VERSION).toBe("hy-mt2-v4");
   });
 });
 
@@ -1225,5 +1228,36 @@ describe("translated header fields", () => {
         requireTranslated: false,
       })
     ).not.toThrow();
+  });
+});
+
+describe("margin-note shell", () => {
+  it("sends only the text of a note-only unit", () => {
+    expect(splitNoteShell("^[律师费的变化。]")).toBe("律师费的变化。");
+    expect(splitNoteShell("^[带 [链接](https://example.com) 的批注]")).toBe("带 [链接](https://example.com) 的批注");
+    expect(splitNoteShell("正文。")).toBeNull();
+    expect(splitNoteShell("^[一条]\n\n^[两条]")).toBeNull();
+  });
+
+  it("puts the shell back exactly once", () => {
+    expect(wrapNoteShell(" Legal fees changed. ")).toBe("^[Legal fees changed.]");
+    expect(wrapNoteShell("^[Legal fees changed.]")).toBe("^[Legal fees changed.]");
+  });
+});
+
+describe("per-unit markup check", () => {
+  const unit = { kind: "prose", source: "==red|关键判断==在这里。" };
+
+  it("accepts a translation that keeps the marks", () => {
+    expect(() => validateUnitMarkup(unit, "==red|The key judgement== is here.")).not.toThrow();
+  });
+
+  it("rejects a sample that echoed an extra mark or lost a note", () => {
+    expect(() => validateUnitMarkup(unit, "==red|The key== ==judgement== is here.")).toThrow(/== 标记符数量/);
+    expect(() => validateUnitMarkup({ kind: "prose", source: "^[批注]" }, "Note")).toThrow(/页边批注数量/);
+  });
+
+  it("skips tag lists and diagram labels", () => {
+    expect(() => validateUnitMarkup({ kind: "tags", source: "AI @@ 投资" }, "AI @@ ==x")).not.toThrow();
   });
 });

@@ -1,0 +1,1519 @@
+{
+  "version": 4,
+  "pipeline": "hy-mt2-v4",
+  "glossary": "c1f0a7ed",
+  "sourcePath": "content/posts/2026-12-14-legal-ai-value-mapping.mdx",
+  "sourceHash": "6a6a9cc4fb31772ae0f9b50017671a741b7f245b8e553b912ede7252eb0cfd39",
+  "sourceLanguage": "zh",
+  "targetLanguage": "en",
+  "model": "hy-mt2-7b",
+  "generation": {
+    "parameters": {
+      "temperature": 0.7,
+      "top_p": 0.6,
+      "top_k": 20,
+      "repetition_penalty": 1.05,
+      "max_tokens": 4096
+    },
+    "modelDigest": "1c5ce930bf2e2655893f88e56f9d3bbcaf6edf87c3734ec7b0046edb7a554e0d"
+  },
+  "mode": "hy-mt2",
+  "title": "Where Will the Revenue from Legal AI Flow?",
+  "excerpt": "Once AI makes legal work cheaper, who gets the savings depends on how law firms charge their clients and how tool companies charge law firms. This article breaks down Legal AI in China and the United States into five layers, examining who collects money at each layer and how much they can retain, using knowledge capture as a metric to assess the long-term potential of each layer.",
+  "tags": [
+    "AI",
+    "Legal Tech",
+    "Investment"
+  ],
+  "body": "\n*This article summarizes my research on the Legal AI industry conducted during my internship at IOSG Ventures. The data is up to date as of December 8, 2026, and all information comes from public sources; no internal company data was used.*\n\n**Once AI reduces the cost of a legal task, to whom the savings go depends on two pricing factors: how law firms charge their clients, and how tool companies charge those law firms. In the United States, the sector experiencing the fastest revenue growth is the Harness layer, where companies like Harvey and Legora operate, yet this layer has the weakest competitive advantages. In the long run, it is the segments that are closest to achieving the desired outcome and can transform lawyers’ experience in handling cases into knowledge that machines can utilize that will retain value. Since Chinese law firms cannot attract external investment and the path followed by U.S. service-based firms is not viable, the most promising approach is the use of licensed mediation combined with technology for handling large numbers of disputes.**\n\nI reviewed the company announcements, financial reports, regulatory documents, iResearch’s industry whitepapers, as well as discussions by top lawyers on Reddit. Many key figures are still only provided by the company itself; they will be marked when encountered in the text.\n\n## Let’s start with MSO: How can capital enter law firms legally\n\nIn highly regulated industries such as law and medicine, there is an old rule in place. To prevent commercial interests from influencing professional judgment, ==red|in most places, it is prohibited for non-practitioners to hold equity in law firms or clinics, and it is also forbidden to charge them professional fees==. As a result, law firms find it difficult to obtain funding from VCs for substantial investment in technology research and development, nor can they be acquired by external companies as equity holdings.\n\nMSO (Management Services Organization) is a dual-entity structure designed to break this deadlock, ==red|regulated professional practice and unregulated business operations are separated into two legally independent companies==. The law firm itself remains 100% owned by licensed lawyers, who handle only those tasks that require legal qualifications, such as providing legal opinions, representing clients, signing documents, and assuming legal responsibilities. The MSO management company can be controlled by non-lawyer founders, VCs, or technology companies, and it contains all assets that do not require a license, including the brand, proprietary AI systems, customer acquisition efforts, office space, administrative functions, and financial operations.\n\nThe two companies are tied together through long-term service contracts. Clients sign agreements and make payments to the licensed law firms, which in turn pay the MSO fees in the form of technology licensing fees, brand usage fees, and management service fees. Although external capital does not legally own the law firms, it can still invest in or acquire the MSOs that possess technical and commercial value.\n\nThis structure has certain constraints. ==purple|MSO cannot interfere in specific legal decisions==; management fees are generally set at fair market values, such as fixed fees or cost-plus approaches, and cannot be based on a percentage of the law firm’s revenue. Confidentiality obligations, conflict of interest checks, and the varying regulatory rules across U.S. states remain in effect, resulting in high compliance costs for firms expanding across states.\n\nCrosby is a ready-made example. The law firm Crosby Legal PLLC handles client relationships and assumes professional responsibilities, while the technology company Crosby Legal, Inc. develops the agents and attracts VC investment; the two parties enter into service and licensing agreements, following the approach used by the now-defunct Atrium ([Artificial Lawyer](https://www.artificiallawyer.com/2026/06/18/the-crosby-story-with-co-founder-ryan-daniels/)).\n\n## The gap between China and the US lies in scale, as well as in who pays\n\nThe top two companies in the U.S. generated combined revenues of over $600 million this year, with Harvey’s ARR exceeding $400 million and Legora’s exceeding $200 million. This figure is already close to China’s estimated annual output for AI under current laws by 2030, which is around 5.02 billion yuan, equivalent to approximately $700 million ([iResearch White Paper](https://pdf.dfcfw.com/pdf/H3_AP202611261832065636_1.pdf)). No Chinese startup has disclosed its ARR; the only one with audited data, Huayu Yuandian, had revenues of 23.91 million yuan in 2025 and a loss of 12.89 million yuan ([Huayu Software Announcement](http://static.cninfo.com.cn/finalpage/2026-11-13/1225671947.PDF)).\n\n^[The U.S. legal services market is worth around $400 billion, while the global Legal AI software market amounts to only about $650 million per year. In China, the amount spent on legal technology by law firms is 670 million yuan, which is less than one-fourth of Harvey’s annual revenue.]\n\nThe parties who pay for these technologies are also different. In the U.S., Legal AI is mainly sold to law firms and corporate legal departments, where it is purchased by lawyers for use. In China, 58.7% of the funding for legal technology (including AI) comes from enterprises, 29.0% from courts, law firms account for only 10.3%, and individuals account for 2.1% (iResearch, 2026 figures).\n\nThe root cause of the gap lies in labor costs. American lawyers charge by the hour, with fees rising by 9.6% in 2025 ([Global Legal Post](https://www.globallegalpost.com/news/us-firms-see-revenue-grow-in-2025-driven-by-rising-billing-rates-and-demand-study-1006740245)), while AI saves money per hour saved. The number of lawyers in China increased from 328,000 in 2016 to 830,000 in 2025, and corporate legal advisory fees have been on the decline ([虎嗅](https://www.huxiu.com/article/4869791.html)). ==red|With cheaper labor, AI can save less money.==\n\nTraditional Chinese law firms also find it difficult to become good customers for Legal AI SaaS services. Most law firms operate on a commission-based system, with partners making independent decisions; there is no unified IT budget available for purchasing enterprise-level AI solutions. The annual cost of legal AI tools designed for individual lawyers ranges from around 300 to 700 yuan ([Huxiu](https://m.huxiu.com/article/4893572.html)). Leading law firms such as Guohao and Guantao have already started making enterprise-level purchases, indicating that customers are being segmented into different groups. In China, Legal AI services primarily generate revenue from corporate legal departments, with the fastest growth coming from financial institutions that use AI to handle large volumes of disputes—AI is used to generate documents in bulk, facilitate mediation and litigation, and fees are charged on a per-case or per-payment basis, with customers paying for the results.\n\n## How the tripartite two-price agreement determines who gets the saved money\n\nAI reduces the cost for law firms to handle a task. Where the savings go is determined by two factors related to pricing.\n\n```text\nClient → Pays attorney fees (Price 1) → Law firm → Pays tool fees (Price 2) → Legal AI company\n```\n\nThe first component of the price is the amount paid by the client to the law firm. When charged on an hourly basis, if the firm works fewer hours, it charges less, and the savings go to the client. When charged per task or based on results, the price remains unchanged while costs decrease, and the savings go to the law firm.\n\nThe second cost is the amount paid by law firms to tool companies. Fees are charged based on seats, with tool companies receiving only a fixed fee; law firms that charge by hour may also reduce prices, resulting in an upper limit on income. Only when fees are charged based on usage or outcomes can tool companies receive a share of the savings. ==red|Therefore, the best clients for tool companies are law firms that charge by outcome, or those that set their own prices based on outcomes.== As we examine each level and type of company, we will keep returning to these two pricing models.\n\n## Five-Level Value Chain\n\nI divide the industry into five layers, from public knowledge to signed accountability.\n\n<figure class=\"insight-table\">\n  <table>\n    <thead>\n      <tr><th>Layer</th><th>What to do</th><th>Examples</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Content and data</td><td>General legal knowledge. Databases organize and annotate precedents and regulations before selling them via subscriptions, ensuring all law firms receive identical content. AI queries this database in real time when providing answers to ensure reliable citations.</td><td>Westlaw, Beida LawMaster</td></tr>\n      <tr><td>Model</td><td>General comprehension and writing skills</td><td>Claude, GPT, Kimi</td></tr>\n      <tr><td>Harness</td><td>It connects models, law firm documents, and legal databases to create workflows that lawyers can use directly—for tasks like contract review, due diligence, team collaboration, and access control. It is sold to lawyers to improve efficiency, without delivering specific outcomes or assuming responsibility.</td><td>Harvey, Legora</td></tr>\n      <tr><td>Record-keeping system</td><td>Law firm-specific data, including case files, contracts, evidence of clients within the firm, and the permissions assigned for accessing such data</td><td>iManage, Clio</td></tr>\n      <tr><td>Services</td><td>Licensed law firms, which deliver specific outcomes and assume responsibility through signing</td><td>Traditional law firms, KPMG Law US, AI-native law firms like Crosby</td></tr>\n    </tbody>\n  </table>\n</figure>\n\nThe content layer and the record system are the easiest to confuse. The content layer consists of public knowledge that answers questions about what the law stipulates, and it is the same for all law firms. The record system, on the other hand, is proprietary to each law firm; it contains the contracts related to specific clients and is subject to confidentiality obligations. AI uses both of these elements when handling a particular case — the content layer for checking regulations, and the record system for reviewing client materials. The quality of delivery today depends on how well Harness is utilized, as well as whether the law firm’s internal record system is complete and accurate.\n\n^[However, the presence of a large number of files and records in the system does not mean that the relevant experience has been preserved.]\n\nThere are two premises underlying this analysis. Legal responsibility lies with the signing lawyers and law firms; AI can only serve as an aid, and the final deliverables must go through licensed law firms. External capital from the United States can enter law firms via Arizona ABS or MSO, but this is not currently possible for China.\n\n^[This depends on whether Legal AI can earn money from legal services themselves, in addition to selling tools and charging service fees.]\n\n## The standard for a moat is knowledge capture\n\nModel capabilities are being commercialized, and public legal resources are available to everyone. What is scarce and unavailable to others are lawyers’ judgments when handling specific cases — such as whether a certain rule should be changed, to what extent, and which types of evidence can lead to higher compensation. Most of this experience resides in lawyers’ minds and is not documented in writing. ==red|Only those who can transform lawyers’ implicit experience into knowledge that machines can access will achieve technological differentiation.== Improving only the Harness may offer advantages in terms of user experience and processes, but it does not constitute a strong competitive advantage.\n\nKnowledge capture requires three interrelated conditions.\n\n1. **Private data labeled with outcomes serves as the raw material.** In addition to authoritative legal sources, it is also necessary to know how contracts are ultimately finalized, how much compensation is awarded in cases, and whether patents have been granted. Without such outcomes, it is impossible to determine which approach is better.\n2. **Knowledge management handles the processing.** Lawyers’ revisions, rationale, preferences, and negotiation positions are organized into playbooks, skills frameworks, knowledge graphs, or evaluation sets, enabling machines to retrieve and reuse this information.\n3. **The data feedback loop creates compounding benefits.** As products are used in actual work, lawyers make corrections, and these corrections are stored for future reference. This leads to more accurate handling of subsequent cases, reduces the time lawyers spend, lowers costs, and allows them to take on more clients.\n\nFor the flywheel to keep spinning, it’s necessary to retain clients, continuously improve the user experience and model capabilities, and earn their trust. The value of the flywheel varies; ==brown|Standardized batch cases can also help accumulate data, but what’s most scarce are complex cases and the handling approaches of experienced lawyers==.\n\n## Who is collecting money at each level, and how much can they hold onto\n\n<figure class=\"insight-table\">\n  <table>\n    <thead>\n      <tr><th>Layer</th><th>Represent companies</th><th>Pricing model</th><th>Defensibility</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Content and data</td><td>Thomson Reuters, LexisNexis; in China, there are Beida LawMaster and Wisecase</td><td>Subscription, licensing</td><td>Moderate. Public precedents have already been covered by the search indexes of model providers, but barriers still exist for secondary materials and edited content.</td></tr>\n      <tr><td>Model</td><td>Anthropic, OpenAI; open-source weighted models like Kimi and Nemotron</td><td>Token, enterprise seats</td><td>Low (for legal scenarios). The same law firm can purchase services from multiple providers simultaneously.</td></tr>\n      <tr><td>Harness</td><td>Harvey, Legora, vertical Legal AI</td><td>Charged based on seat fees annually, with usage-based pricing added starting in 2026</td><td>Moderate. Migration costs stem from existing workflows and team habits, which are gradually being reduced by model providers and large law firms building their own solutions.</td></tr>\n      <tr><td>Record-keeping system</td><td>iManage, NetDocuments, Relativity, Everlaw, Clio, Ironclad</td><td>Subscription, based on data volume</td><td>High. They hold the data and permission chains; by 2026, many will integrate AI directly into their platform pricing</td></tr>\n      <tr><td>Services</td><td>Traditional law firms, AI-native law firms, MSO-structured law firms</td><td>Hourly rate, fixed fee, contingency fee</td><td>Depends on licensing status and the economic conditions of the firm</td></tr>\n    </tbody>\n  </table>\n</figure>\n\n<figure class=\"supply-chain-diagram\">\n  <div class=\"supply-chain-diagram-scroll\">\n    <svg\n      aria-labelledby=\"legal-squeeze-title legal-squeeze-description\"\n      class=\"supply-chain-diagram-svg\"\n      role=\"img\"\n      viewBox=\"0 0 1120 580\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n    >\n      <title id=\"legal-squeeze-title\">The Harness layer is under pressure from three sides</title>\n      <desc id=\"legal-squeeze-description\">\n        Model providers, record-keeping systems, and content giants are all expanding into the intermediate Harness layer. In turn, the Harness layer extends toward the record layer and model layer, supplying tools to law firms in the service layer.\n      </desc>\n      <defs>\n        <marker id=\"legal-arrow\" markerHeight=\"8\" markerWidth=\"8\" orient=\"auto-start-reverse\" refX=\"8\" refY=\"4\" viewBox=\"0 0 8 8\">\n          <path class=\"supply-chain-arrow\" d=\"M 0 0 L 8 4 L 0 8 z\" />\n        </marker>\n      </defs>\n\n      <text class=\"supply-chain-heading\" x=\"40\" y=\"50\">The Harness layer is under pressure from three sides</text>\n      <text class=\"supply-chain-subheading\" x=\"40\" y=\"78\">Solid lines represent expansion into adjacent layers, while dashed lines indicate the flow of money</text>\n\n      <g class=\"supply-chain-node\">\n        <rect height=\"70\" rx=\"14\" width=\"240\" x=\"440\" y=\"110\" />\n        <text x=\"560\" y=\"140\">Model</text>\n        <text class=\"supply-chain-node-small\" x=\"560\" y=\"164\">Anthropic, OpenAI</text>\n      </g>\n\n      <g class=\"supply-chain-node\">\n        <rect height=\"70\" rx=\"14\" width=\"260\" x=\"40\" y=\"250\" />\n        <text x=\"170\" y=\"280\">Record-keeping system</text>\n        <text class=\"supply-chain-node-small\" x=\"170\" y=\"304\">iManage, Clio, Relativity</text>\n      </g>\n\n      <g class=\"supply-chain-node supply-chain-node-bottleneck\">\n        <rect height=\"70\" rx=\"14\" width=\"240\" x=\"440\" y=\"250\" />\n        <text x=\"560\" y=\"280\">Harness</text>\n        <text class=\"supply-chain-node-small\" x=\"560\" y=\"304\">Harvey, Legora</text>\n      </g>\n\n      <g class=\"supply-chain-node\">\n        <rect height=\"70\" rx=\"14\" width=\"260\" x=\"820\" y=\"250\" />\n        <text x=\"950\" y=\"280\">Content and data</text>\n        <text class=\"supply-chain-node-small\" x=\"950\" y=\"304\">Thomson Reuters, LexisNexis</text>\n      </g>\n\n      <g class=\"supply-chain-node supply-chain-node-demand\">\n        <rect height=\"70\" rx=\"14\" width=\"240\" x=\"440\" y=\"430\" />\n        <text x=\"560\" y=\"460\">Services</text>\n        <text class=\"supply-chain-node-small\" x=\"560\" y=\"484\">Traditional law firms, AI-native law firms</text>\n      </g>\n\n      <path class=\"supply-chain-flow\" d=\"M 530 180 V 248\" marker-end=\"url(#legal-arrow)\" />\n      <text class=\"supply-chain-subheading\" text-anchor=\"end\" x=\"520\" y=\"220\">skill, plugin, connector</text>\n      <path class=\"supply-chain-flow\" d=\"M 590 250 V 182\" marker-end=\"url(#legal-arrow)\" />\n      <text class=\"supply-chain-subheading\" x=\"602\" y=\"220\">Proprietary model Tenet</text>\n\n      <path class=\"supply-chain-flow\" d=\"M 300 272 H 438\" marker-end=\"url(#legal-arrow)\" />\n      <text class=\"supply-chain-node-small\" x=\"370\" y=\"262\">AI-integrated platform</text>\n      <path class=\"supply-chain-flow\" d=\"M 440 300 H 302\" marker-end=\"url(#legal-arrow)\" />\n      <text class=\"supply-chain-node-small\" x=\"370\" y=\"324\">Vault, Portal</text>\n\n      <path class=\"supply-chain-flow\" d=\"M 820 285 H 682\" marker-end=\"url(#legal-arrow)\" />\n      <text class=\"supply-chain-node-small\" x=\"750\" y=\"275\">Included within subscriptions</text>\n\n      <path class=\"supply-chain-risk-flow\" d=\"M 560 320 V 428\" marker-end=\"url(#legal-arrow)\" />\n      <text class=\"supply-chain-subheading\" x=\"574\" y=\"380\">Selling tools, which represents the second pricing tier</text>\n\n      <text class=\"supply-chain-subheading\" x=\"40\" y=\"550\">Record-keeping systems are also absorbing the content layer; for example, Clio acquired the legal database vLex for $1 billion</text>\n    </svg>\n  </div>\n  <figcaption>\n    The Harness layer sits in the middle, with model providers upstream and record-keeping systems and content giants on the sides all expanding into this layer. The service layer is at the bottom, as it is the only one required to assume responsibility through signing\n  </figcaption>\n</figure>\n\nBy 2026, each layer will be reaching out to adjacent layers. Model vendors are pushing skills, plugins, and connectors toward Harness. Recording systems are also moving toward Harness; Relativity has renamed its platform Relativity aiR, while Everlaw positions itself as the evidence layer. Harvey and Legora, on the other hand, are using Vault and Portal to move toward the recording layer, with Harvey additionally using its own model, Tenet, to reach the model layer. It is the Harness layer that is under pressure from multiple parties at once.\n\nThe service layer is the only one that needs to sign off and take responsibility. The most significant new capital inflows in 2026 will be directed here; AI-focused law firms raised a total of around $300 million in funding, and there are also increasing numbers of MSO transactions carried out by PE firms, though these amounts still fall short of the combined $1.1 billion raised by Harvey and Legora. To enter the service layer, one must first address issues related to licenses, ABS or MSO structures, and insurance; companies in other layers have not expanded into this area.\n\n^[AI-native law firms essentially belong to the service layer, but they integrate Harness, internal knowledge management, and record-keeping systems deeply into their legal service processes, delivering legal service outcomes.]\n\nOn an independent basis, legally specialized configurations are not superior to top-tier general-purpose models. On the Vals Legal Research Bench dataset, Astra for Law 6.2 achieved 53.85%, while the general-purpose Claude Opus 5 scored 55.29% ([OrcaRouter](https://www.orcarouter.ai/blog/astra-for-law-6-2-legal-intelligence)). For tasks such as research and drafting that can be completed by a single person, the premium is being taken by model manufacturers, and senior lawyers often complain that the writing style of Harvey and Legora is not as good as using Claude directly. Costs are also constrained by upstream factors. Reports indicate that Harvey’s agent token usage increased by 14 times in just half a year, resulting in a negative gross margin; subsequently, the company shifted to its own model, Tenet, which is based on Kimi K3 ([Beri](https://www.beri.net/article/harvey-negative-gross-margin-open-weight-pivot-agentic-ai-seat-pricing-renewal)).\n\n^[This indicates that the technical barriers of the Harness layer are not strong enough to prove that it is more advantageous than generic models from a legal perspective.]\n\nThere are three types of team tasks that remain at the Harness layer; they rely on organizational-level infrastructure and are not closely related to the strength of the models.\n\n- Batch table-based due diligence: Hundreds of contracts are reviewed using the same set of questions, with the results compiled into a single table.  \n- Permission management organized by task.  \n- Multiple model switching. Large firms often represent competing AI companies simultaneously, and clients may prohibit data from flowing through a particular company’s model, which is not possible with products tied to a single model vendor.\n\nAccording to the standards for knowledge acquisition, the potential of each layer varies greatly.\n\n- **Content and Data**: Experts with decades of experience provide annotations, but this is public knowledge that anyone can acquire. The growth rate accelerates once AI is integrated into subscription services; Thomson Reuters’ legal division saw a 9% organic growth, while LexisNexis reported the fastest growth in its history. These companies are also major buyers of AI products — Thomson Reuters acquired Casetext for $650 million in 2023.  \n- **Model Providers**: They generate little revenue from legal services; instead, they aim to gain access to lawyers. Astra for Law collaborates with law firms through FDE, allowing it to gain exposure to their expertise.  \n- **Harness**: Integrated into lawyers’ workflows, it enables monitoring of their edits and corrections, providing the conditions for knowledge capture. However, it currently retains clients through collaboration, permissions, and multiple models. Among them, vertical Legal AI is closest to delivering results, making it most likely to achieve sustained growth, though it is limited by the constraints of a single business line.  \n- **Record-Keeping Systems**: These systems hold private data and permission chains, resulting in the highest cost for clients to switch systems. Having piles of documents does not mean that expertise is preserved — knowledge management determines whether such systems can scale up.  \n- **Service Layer**: This layer has the highest potential for integrating lawyers’ expertise into processes. However, the low-cost-per-task model only works for low-complexity tasks, and it is also subject to licensing, insurance, and regulatory constraints.\n\n## The Six Types of Players in the United States\n\nMost states follow ABA Model Rule 5.4, which restricts non-lawyers from holding equity in law firms or sharing in attorney fees. There are two ways for external capital to enter this sector. Arizona’s ABS framework allows individuals to become direct shareholders of law firms; as of April 2026, more than 150 such firms have been approved, and KPMG Law US was established in this manner ([Washington Times](https://www.washingtontimes.com/news/2026/apr/27/arizona-model-allowing-non-lawyers-law-firms-shakes-legal-profession/)). A more common approach is to invest in the MSOs that back law firms — Holland & Knight handled 35 such deals in the first nine months of 2026 alone ([NYSBA](https://nysba.org/?p=309757)). On the other hand, Illinois and Colorado have enacted laws to tighten regulations, and MSOs have yet to undergo judicial scrutiny ([Yale Law Journal](https://yalelawjournal.org/index.php/forum/private-equitys-law-firm-workaround-msos-rule-54-and-the-governance-gap)).\n\n<figure class=\"insight-table\">\n  <table>\n    <thead>\n      <tr><th>Category</th><th>What to do and how to charge</th><th>Representation</th><th>Can the revenue be retained?</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Legal content giants</td><td>Provide authoritative legal sources that can be cited and verified, integrated by AI into content subscriptions</td><td>Thomson Reuters CoCounsel, LexisNexis Protégé</td><td><strong>High</strong>The original text of precedents is already public. The barriers lie in the annotation layers built over decades, including precedent summaries and classification systems, KeyCite and Shepard's citation markers, practical guides, as well as the expert teams responsible for maintaining them</td></tr>\n      <tr><td>AI legal workspace</td><td>Integrate model capabilities into legal business processes, charged based on seat fees annually, with usage-based pricing added</td><td>Harvey (annual recurring revenue over $400 million, valued at $15.5 billion), Legora (annual recurring revenue over $200 million, valued at $8.8 billion)</td><td><strong>Moderate</strong>It experiences the fastest revenue growth, but profits are constrained by the costs of upstream models. Additionally, it is under pressure from model providers, record-keeping systems, and content giants on three sides</td></tr>\n      <tr><td>The legal version of model providers</td><td>Allow lawyers to use general large models directly for legal work, included as part of the enterprise version</td><td>Claude for Legal, Astra for Law</td><td><strong>Low</strong>(Considering only legal revenue). Their goal is to gain access to lawyers; they act as both suppliers of workspaces and competitors</td></tr>\n      <tr><td>Vertical Legal AI</td><td>Focus on a single business line or type of task, charging based on seats or per case</td><td>EvenUp, Eve, Supio (personal injury and plaintiff litigation), Solve Intelligence (patents), Spellbook (contracts)</td><td><strong>Moderate to high</strong>It is closest to delivering actual outcomes, making it most likely to generate a data-driven growth cycle. The limitation is the scale ceiling imposed by a single business line</td></tr>\n      <tr><td>Record-keeping systems combined with AI</td><td>Hold real business data from law firms or enterprises, with AI costs included in the platform pricing</td><td>Clio (annual recurring revenue over $500 million), Ironclad (annual recurring revenue over $200 million), iManage, Relativity, Everlaw</td><td><strong>High</strong>The cost of switching systems is the highest, and knowledge management determines whether the business can scale up</td></tr>\n      <tr><td>AI-native law firms</td><td>Deliver legal outcomes directly and assume responsibility through signing, charging on a per-file basis, with fixed fees or contingency fees</td><td>Crosby, Norm Law, Manifest, Lawhive</td><td><strong>Highest scale ceiling</strong>It is the only category that directly charges for legal services. The unit economics only work well for low-complexity tasks, and no firm has disclosed its renewal rate</td></tr>\n    </tbody>\n  </table>\n</figure>\n\nEvenUp is a law firm that assists plaintiffs in personal injury cases; it automatically generates claim letters and estimates compensation amounts based on medical records and bills. It serves over 2,000 law firms, with an estimated valuation of more than $2 billion ([Dealroom](https://app.dealroom.co/news/feed/evenup-raises-385m-valued-over-2b)). Law firms charge fees based on the percentage of compensation obtained, and by helping clients secure higher amounts of compensation, EvenUp increases their income. Since clients are willing to pay for better outcomes, this represents an optimal position in terms of pricing. Solve Intelligence handles patent drafting and responses to examination requests. Sacra estimates that its annual recurring revenue has risen from around $1 million to about $12 million, and the company is already profitable ([Sacra](https://sacra.com/c/solve-intelligence)).\n\n^[It is equivalent to meeting the lawyer’s specific requirements for certain procedures.]\n\n## Is the accounting of AI-native law firms sound?\n\n==brown|Standardized services and unilateral filings have achieved a viable economics model per case, but complex business negotiations have not; no firm has disclosed its renewal rate.==\n\n<figure class=\"insight-table\">\n  <table>\n    <thead>\n      <tr><th>Company</th><th>Business and structure</th><th>Valuation or financing</th><th>Scale indicators (from the company's perspective)</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Crosby</td><td>Business contracts for growth-stage companies, combining law firms structured as PLLC with technology companies structured as Inc.</td><td>Valued at $400 million (as of March 2026)</td><td>Revenue doubled quarter-over-quarter for three consecutive quarters, with 50 to 60 lawyers</td></tr>\n      <tr><td>Norm Law</td><td>Financial institution compliance, funds, and transactions; technology sourced from its affiliated company Norm Ai</td><td>Norm Ai is valued at $1.2 billion</td><td>65 lawyers, including 29 partners from large law firms. It is known that most of its major clients are investors of Norm Ai</td></tr>\n      <tr><td>Manifest</td><td>Corporate immigration visas, Arizona ABS</td><td>Valued at $750 million</td><td>Over 400 corporate clients, with growth of 10 times since the beginning of this year</td></tr>\n      <tr><td>Lawhive</td><td>Individuals and small businesses, through Arizona ABS and acquisitions of traditional law firms</td><td>Valued at $685 million</td><td>Annualized revenue exceeded $40 million (as of October 2026)</td></tr>\n      <tr><td>General legal services</td><td>Business contracts for startups</td><td>Raised $11.5 million in financing</td><td>Reached annualized revenue of $2 million in 6 months, with the number of lawyers increasing from 14 to 24</td></tr>\n    </tbody>\n  </table>\n</figure>\n\nThe amount of time lawyers can save depends on whether there is a negotiating opponent on the other side. Manifest’s corporate immigration applications have been reduced from 20 to 30 hours to just 20 minutes (CEO Podcast, [First Round](https://review.firstround.com/podcast/why-the-ai-race-is-becoming-a-brand-race-dan-mishin-founder-ceo-of-manifest-os/)), while Fearn’s patent applications have been cut from 30 to 40 hours to as little as 30 minutes ([GlobeNewswire](https://www.globenewswire.com/news-release/2026/09/23/3367529/0/en/ai-native-patent-firm-fearn-launches-to-take-on-the-billable-hour-in-a-14b-market.html)). The time required for unilateral filings has been reduced by roughly 1% to 5% of the original amount. For business contracts, which require back-and-forth negotiations with the other party, the reduction is much smaller. In a controlled trial involving 30 contracts, Crosby reduced the time needed for NDA reviews from 17.9 minutes to 4.7 minutes, and MSA reviews from 91 minutes to 18 minutes — with those figures already reflecting times aided by AI ([Crosby Blog](https://crosby.ai/blog/how-we-do-evals-at-crosby)). For General Legal matters, the entire MSA process, including negotiations, was reduced from 8 to 10 hours to 2.2 hours ([Artificial Lawyer](https://www.artificiallawyer.com/2026/03/31/how-do-ai-native-law-firms-work/)).\n\nUnder a fixed-fee model, the money saved goes to the law firm, as do the losses incurred from multiple rounds of negotiation. A price benchmark has been established: reviewing an NDA costs around $250, reviewing a standard contract costs about $500, and handling the entire negotiation process costs around $1,000 ([AI Native Map](https://ainativemap.com/flat-fee-startup-lawyers/)). The only firm that provides a specific profit margin is General Legal, at around 40% to 50%. Eudia and Fearn claim profits of over 80%, though these figures are not audited; Fearn raised its prices just three months after launching and also removed the guarantee of unauthorized refunds. Crosby’s CEO also admitted that some cases resulted in losses due to an underestimation of their complexity.\n\nInsurance takes over as the liability coverage. Crosby purchased $5 million in AI agent liability insurance in November 2026, issued by Testudo, a Lloyd’s underwriter; as a result, about 20% of lawyer-assistant tasks no longer require legal review, saving roughly 36 lawyer hours per day. The current ratio of agents to lawyers is 1 to 1, with the goal of reaching 15 to 1 by the end of the year ([Crosby Blog](https://crosby.ai/blog/ai-agent-insurance)). The issue at hand is that it is now the underwriter who decides when human intervention is needed for AI, with legal associations not being involved in this decision-making process.\n\n## Harvey and Legora Win in Multiplayer Collaboration\n\nLegora is built on Claude, and the difference between the two companies and model providers lies in two aspects. First, whether work is organized around a specific task or around an individual. Second, who has control over the data and permissions in law firms. ==red|For general tasks involving individual lawyers, small firms, and corporate legal departments, the products of model providers are sufficient and much cheaper. For larger firm projects that require teamwork, separate permissions, and client sharing, Harvey and Legora still have clear advantages.== This is also why Legora accounts for over 40% of its new business in corporate legal services, while Harvey continues to expand into the documentation area.\n\nThe four companies exist in both a supply relationship and a competitive one. OpenAI has explicitly stated that Harvey and Legora will develop applications on Astra for Law as API clients ([LawSites](https://lawnext.com/2026/09/openai-releases-astra-for-law-a-gpt-6-model-configured-for-legal-work.html)). Legora’s assistants, document reviews, and workflows are all run on Claude ([Anthropic](https://www.anthropic.com/customers/legora)). Harvey is a multi-model platform and also one of the connectors for Claude for Legal; in August 2026, it released Tenet, which was trained using the open-source weights of Kimi K3, thereby reducing reliance on any single model provider.\n\nLarge firms purchase collaborative platforms that offer bulk document review and organization by matter. Addleshaw Goddard chose Harvey due to its matter spaces, while Fieldfisher selected Legora after a 6-week trial ([Artificial Lawyer](https://www.artificiallawyer.com/2026/11/09/addleshaw-goddard-picks-harvey-fieldfisher-opts-for-legora/)). Frontline lawyers have generally negative opinions regarding the drafting style, precise comparison capabilities, and accuracy of citations. One lawyer used Harvey to review the definition terms in a 350-page financing agreement and missed around 30 errors that would have been detected by specialized comparison tools ([r/uklaw](https://www.reddit.com/r/uklaw/comments/1s7o4v6/ai_will_take_your_job_as_an_associate_okay_great/)). Firms such as Macfarlanes, Skadden, and Hogan Lovells purchased both platforms to negotiate lower renewal costs, whereas Freshfields bypassed them altogether and signed a multi-year agreement with Anthropic covering 5,700 people.\n\nILTA’s survey in September 2026 covered more than 500 law firms. Claude and CoCounsel had an adoption rate of 44% each, while Harvey had a rate of 43%. Among large firms with 700 or more employees, Harvey’s adoption rate reached 84%, compared to 16% for Legora; overall, 47% of large firms were using or exploring generative AI ([LawSites](https://www.lawnext.com/2026/09/which-ai-product-is-most-popular-among-law-firms-findings-of-iltas-tech-survey-may-surprise-you.html)). These product-level figures come from media reports on the full report, while ILTA’s official executive summary only confirmed that 94% of law firms were using or exploring generative AI.\n\n## The bottleneck lies at different levels\n\n==red|The Harness layer is primarily constrained by billing methods, data locking, and pressure from large organizations building their own solutions, while the service layer is mainly limited by ownership issues, insurance requirements, and unit economic constraints.== Accuracy is a constraint that all layers must address.\n\nThe first issue at the Harness level is that hourly billing hinders revenue generation. 71% to 75% of small firms and solo lawyers use AI, yet only about one-third of them see an increase in income; 86% of solo lawyers and 78% of small firms use AI without adjusting their fees ([ABA](https://www.americanbar.org/groups/law_practice/resources/law-technology-today/2026/closing-the-ai-revenue-gap-at-solo-small-firms/)). Clio predicts that the proportion of time lawyers can bill per day will rise from 39% to 42% by 2026 ([Clio](https://www.clio.com/about/press/2026-legal-trends-report/)), so hourly billing is unlikely to be overcome in the short term. The pressure for change comes from clients, with 71% preferring fixed fees — fixed fees already account for 53% of cases in the UK and Ireland ([Legal Futures](https://www.legalfutures.co.uk/associate-news/inside-the-uk-ireland-legal-insights-report-2026-ai-integration-and-the-firms-pulling-ahead)).\n\nThe second issue is that data is locked within record-keeping systems. Relativity and Everlaw integrate AI into their platform pricing, while Harvey has to rely on Vault and MCP connectors as alternatives; Everlaw chose to cooperate with Harvey. The third issue relates to firms building their own platforms — Kirkland has committed $500 million to developing its own platform, and Latham purchases GPUs on its own. However, only these two top-earning firms have the capability to do so, and they still purchase services from Harvey and Legora as well.\n\nAt the service level, most states follow Rule 5.4 regarding ownership, while 4 states restrict cooperation with ABS from other states. In terms of insurance, ISO has been offering exclusions for generative AI since January 2026 ([Insurance Business](https://www.insurancebusinessmag.com/us/news/professional-liability/why-your-clients-probably-arent-covered-for-ai-597354.aspx)), but specialized policies like those from Crosby remain rare. The concept of a per-policy economy still exists only at the corporate level.\n\nAccuracy and verification costs are inevitable. As of October 10, 2026, there were 2,184 court cases cited by AI systems that had been documented ([AI Law Blog](https://www.ailawblog.ai/post/the-last-independent-number)). In the Oregon case, the penalties and costs amounted to $109,700 ([OPB](https://www.opb.org/article/2026/04/03/penalties-stack-up-as-ai-spreads-through-the-legal-system/)). With access to authoritative sources, outright fabrication has decreased, but the primary risk now is misrepresenting the essence of real court decisions and citing incorrect page numbers.\n\n## Money in China: Companies and Courts\n\nUnder current national laws, law firms in China can only be established by lawyer partnerships, individual lawyers, or with state funding ([State Council Gazette](https://www.gov.cn/gongbao/content/2009/content_1205384.htm)). Legal technology companies can sell tools but cannot represent clients in cases. ==red|The United States has two capital channels: Arizona ABS and MSO, neither of which exists in China.== A draft proposal released in Shanghai in May 2026 allowed five categories of professionals, including those in artificial intelligence, to become special partners, but their numbers and shareholding could not exceed 10%. It also explicitly prohibited actual control over law firms through methods such as funding, nominee ownership, or contractual control ([Sina Finance](https://cj.sina.com.cn/articles/view/1733360754/6750fc7202001fowo)), making it more of an incentive mechanism for large firms to attract technical talent. Online marketing law firms that are actually controlled by non-lawyers and transfer most of their attorney fees to marketing companies have had their practice licenses revoked in various regions.\n\niResearch divides China’s legal technology sector into four paid segments; the following shows the scale in 2025 and the estimated figures for 2030 ([iResearch White Paper](https://pdf.dfcfw.com/pdf/H3_AP202611261832065636_1.pdf)).\n\n- **In the corporate sector**, the amount increased from 3.87 billion yuan to 15.65 billion yuan. Half of this was spent on resolving external disputes, rising from 1.83 billion yuan to 8.31 billion yuan, while the other half was used for contracts, compliance SaaS services, and electronic signing.\n- **In the judicial sector**, the amount rose from 2.01 billion yuan to 5.26 billion yuan. Huayu and Tongdahai held the highest market share, while requirements such as security certification, confidentiality assessment, and on-site support posed barriers to entry.\n- **In law firms**, the amount increased from 0.67 billion yuan to 2.66 billion yuan. Fees are charged based on the number of seats available, decision-making is decentralized, and clients are price-sensitive.\n- **For individuals**, the amount rose from 0.11 billion yuan to 0.57 billion yuan. This area has seen competition from general-purpose large models and free public legal services.\n\n## Chinese players are divided into three categories\n\nClassified by what they offer, Chinese players can be divided into three categories: those who sell tools, those who sell results, and those who sell data and access points. This corresponds exactly to the previous model of three parties and two pricing models. Those who sell tools charge based on seats or projects, with income limits. Those who sell results charge per item or per payment received, allowing them to keep a share of the savings. Those who sell data and access points are related to the content layer.\n\nThere are the most companies selling tools, while buyers can be found in law firms, enterprises, governments, and courts. Zhihe AI focuses on serving law firms; it raised tens of millions in Series A financing in August 2026, with nearly a hundred law firms making bulk purchases. Its 30-day and 90-day retention rates were 58% and 55% respectively ([Tonghuashun Finance](https://stock.10jqka.com.cn/20260821/c679172856.shtml)). PowerLaw Intelligence deals in corporate legal services, with large enterprise projects accounting for over 90% of its revenue, and the average order value ranging from 800,000 to 1 million yuan ([Huxiu](https://www.huxiu.com/article/4850995.html)). Alibaba’s Tongyi Farui offers pricing based on usage: 4 yuan per page for contract review and 0.3 yuan per query for regulatory searches, thus setting a cost benchmark for the industry ([Alibaba Cloud Documentation](https://help.aliyun.com/zh/model-studio/billing-for-tongyi-farui-1)). Individual lawyers generally use DeepSeek and DouBao; however, these general-purpose models lack verifiable legal databases.\n\n==red|Only corporate external dispute resolution involves selling outcomes, yet it is the fastest-growing segment.== Chinese-funded firms have handled over 1.9 million cases, involving more than 60 billion yuan, and serving more than 160 financial institutions.\n\n^[Chinese-funded companies tend to adopt a workflow approach.]\n\nGongdao is a joint venture between Hangzhou Urban Investment and Alibaba, and neither its revenue nor the number of cases it handles has been made public.\n\n^[Gongdao is more AI-native, featuring functions such as the Fading Large Model and AI digital mediators.]\n\nThe category that sells data and access points is integrating legal data into general-purpose large models. Huayu Yuandian is the only entity with audited financial data; its revenue in 2025 was 23.906 million yuan, with a loss of 12.8917 million yuan, resulting in negative net assets. Its parent company increased its investment by 55 million yuan. Its legal data MCP interface has been integrated into 12 platforms including Kimi, with approximately 4.5 million calls made in September 2026 ([Huayu Software Announcement](http://static.cninfo.com.cn/finalpage/2026-11-13/1225671947.PDF)). Peking University Law Database also converted its legal data into an MCP interface and integrated it into Qianwen. As a result, law firm tools not only need to compete with general-purpose models in terms of performance but may also have their access points taken over by general assistants equipped with legal data interfaces.\n\n## Which aspects of the American model can be adapted to China\n\nWhether it can be implemented depends on two factors. First, whether to run the law firm independently or have investors hold shares in it. In China, law firms can only be owned by lawyers, so AI-based law firms or those acquired through capital investment are essentially not feasible. Second, when only technology is sold, do clients pay for the tool itself or for the results achieved. ==red|Paying for results in bulk dispute resolution is the most viable approach, as there is a lower ceiling on the fees charged to law firms for such tools.==\n\n<figure class=\"insight-table\">\n  <table>\n    <thead>\n      <tr><th>U.S. model</th><th>Chinese equivalent</th><th>Replicability</th><th>Reasons</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Charging based on outcomes, avoiding tools used in practice (EvenUp)</td><td>Batch processing of disputes by financial institutions</td><td><strong>Moderate to high</strong></td><td>Charging per case and per payment received, delivered by licensed mediation organizations; it is the fastest-growing segment in China</td></tr>\n      <tr><td>Corporate legal SaaS (Legora's corporate legal service line)</td><td>Contract and compliance SaaS</td><td><strong>Moderate</strong></td><td>State-owned enterprises and listed companies are making purchases; budgets are real, and competition is fierce</td></tr>\n      <tr><td>Tools sold to law firms based on seat fees (Harvey)</td><td>AI assistants for law firms</td><td><strong>Moderate to low</strong></td><td>In the law firm sector, the market size was only 670 million yuan in 2025. Payments are scattered, and price sensitivity is high. It is feasible but has a low scale ceiling</td></tr>\n      <tr><td>AI-native law firms (Crosby)</td><td>None</td><td><strong>Low</strong></td><td>In the U.S., high lawyer costs and access to venture capital enable growth. In China, there is an oversupply of lawyers leading to falling prices, and capital lacks legal channels for entry</td></tr>\n      <tr><td>MSO-structured capitalized law firms, platform-acquired law firms (Lawhive)</td><td>None</td><td><strong>Very low</strong></td><td>Agreement control is a key focus for enforcement. The Shanghai draft explicitly prohibits it, and there have already been cases of license revocation for commission-based cooperation</td></tr>\n    </tbody>\n  </table>\n</figure>\n\n## The most noteworthy part is the bulk dispute resolution\n\nThe structure for handling batch disputes is similar to that of MSOs in the United States. Licensed mediation organizations are responsible for carrying out the mediation and collecting fees, while technology companies do not get involved in licensed services but instead charge for technical services; they can also accept external investment. After the implementation of the Commercial Mediation Regulations on May 1, 2026, this division of roles was established, with licensed resources combined with technological capabilities becoming the key criteria for competition (iResearch white paper). The difference lies in the fact that behind MSOs in the U.S. are law firms, whereas here it is mediation organizations, without any involvement of lawyers in their work.\n\n<figure class=\"supply-chain-diagram\">\n  <div class=\"supply-chain-diagram-scroll\">\n    <svg\n      aria-labelledby=\"legal-cn-flow-title legal-cn-flow-description\"\n      class=\"supply-chain-diagram-svg\"\n      role=\"img\"\n      viewBox=\"0 0 1120 440\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n    >\n      <title id=\"legal-cn-flow-title\">How money flows in China's version of MSO</title>\n      <desc id=\"legal-cn-flow-description\">\n        Financial institutions such as banks and consumer finance companies pay mediation fees to licensed mediation organizations and technology service fees to technology companies. These technology companies use AI to generate documents in bulk to facilitate mediation and litigation\n      </desc>\n      <defs>\n        <marker id=\"legal-cn-arrow\" markerHeight=\"8\" markerWidth=\"8\" orient=\"auto-start-reverse\" refX=\"8\" refY=\"4\" viewBox=\"0 0 8 8\">\n          <path class=\"supply-chain-arrow\" d=\"M 0 0 L 8 4 L 0 8 z\" />\n        </marker>\n      </defs>\n\n      <text class=\"supply-chain-heading\" x=\"40\" y=\"50\">How money flows in China's version of MSO</text>\n      <text class=\"supply-chain-subheading\" x=\"40\" y=\"78\">The licensed party assumes responsibility, while the technology company collects technology service fees</text>\n\n      <g class=\"supply-chain-node supply-chain-node-demand\">\n        <rect height=\"84\" rx=\"14\" width=\"300\" x=\"40\" y=\"180\" />\n        <text x=\"190\" y=\"214\">Financial institutions such as banks and consumer finance companies</text>\n        <text class=\"supply-chain-node-small\" x=\"190\" y=\"240\">Commissioning party</text>\n      </g>\n\n      <g class=\"supply-chain-node\">\n        <rect height=\"84\" rx=\"14\" width=\"320\" x=\"760\" y=\"110\" />\n        <text x=\"920\" y=\"144\">Licensed mediation organization</text>\n        <text class=\"supply-chain-node-small\" x=\"920\" y=\"170\">Collects mediation fees and assumes procedural responsibilities</text>\n      </g>\n\n      <g class=\"supply-chain-node supply-chain-node-bottleneck\">\n        <rect height=\"84\" rx=\"14\" width=\"320\" x=\"760\" y=\"280\" />\n        <text x=\"920\" y=\"314\">Technology company</text>\n        <text class=\"supply-chain-node-small\" x=\"920\" y=\"340\">Hanzi, Gongdao</text>\n      </g>\n\n      <path class=\"supply-chain-flow\" d=\"M 340 205 L 758 152\" marker-end=\"url(#legal-cn-arrow)\" />\n      <text class=\"supply-chain-node-small\" x=\"545\" y=\"160\">Mediation fees</text>\n      <path class=\"supply-chain-flow\" d=\"M 340 240 L 758 312\" marker-end=\"url(#legal-cn-arrow)\" />\n      <text class=\"supply-chain-node-small\" x=\"530\" y=\"306\">Technology service fees, charged per task, per milestone, or per payment received</text>\n\n      <path class=\"supply-chain-risk-flow\" d=\"M 920 280 V 196\" marker-end=\"url(#legal-cn-arrow)\" />\n      <text class=\"supply-chain-subheading\" text-anchor=\"end\" x=\"906\" y=\"232\">AI generates documents in bulk</text>\n      <text class=\"supply-chain-subheading\" text-anchor=\"end\" x=\"906\" y=\"254\">Facilitates mediation and litigation</text>\n\n      <text class=\"supply-chain-subheading\" x=\"40\" y=\"410\">There are also structures where licensed organizations pay technology companies, with the technology companies taking overall responsibility</text>\n    </svg>\n  </div>\n  <figcaption>\n    After the implementation of the Commercial Mediation Regulations, licensed mediation organizations collect mediation fees, while technology companies collect technology service fees. Similar to U.S. MSOs, the party assuming responsibility is licensed, while the party collecting technology fees can accept external investment\n  </figcaption>\n</figure>\n\nThe reason it was able to function effectively first is the same as that of AI-based law firms in the United States. Financial disputes are highly standardized, with little variation per case; the less bargaining there is, the more labor can be saved. It also comes with built-in outcome tags, recording whether payment was received and how much was recovered. According to the standards for knowledge extraction, it is easier to create a data-driven cycle using this approach than with tools provided by law firms. It should be noted that what is accumulated here are mainly experiences in handling large numbers of standardized cases, and it may not include insights from dealing with complex cases or from experienced lawyers.\n\n<figure class=\"insight-table\">\n  <table>\n    <thead>\n      <tr><th>Direction</th><th>From 2025 to 2030 (in hundred million yuan)</th><th>Why it is worth watching</th><th>Main risks</th></tr>\n    </thead>\n    <tbody>\n      <tr><td><strong>Batch processing of disputes</strong>(Licensed mediation combined with technology)</td><td>18.3 → 83.1</td><td>Charging based on outcomes; it will have the largest scale and the fastest growth by 2030, according to iResearch's estimates</td><td>Contraction of the mediation industry due to regulatory reforms</td></tr>\n      <tr><td><strong>Improving efficiency within corporate legal departments</strong></td><td>20.4 → 73.4</td><td>Real budgets</td><td>Competitive pressure from vendors of e-signature, OA, and ERP systems</td></tr>\n      <tr><td><strong>AI assistants for law firms</strong></td><td>6.7 → 26.6</td><td>It is possible to foster successful companies, but it is difficult to create firms on the scale of Harvey</td><td>The entry point has been taken over by general assistants and legal data interfaces</td></tr>\n      <tr><td><strong>Individual segment</strong></td><td>1.1 → 5.7</td><td>More suitable as a customer acquisition entry point</td><td>Attracted away by general large models and free public services</td></tr>\n    </tbody>\n  </table>\n</figure>\n\nThe single change made by the lawyer to the contract – which was originally just part of that particular delivery – would be filed in the record system after the modification was done. Once it’s stored in the system, this modification, along with the reasons for it and the final outcome reached, becomes the starting point for the next order. Harvey’s workbench, along with the 1.9 million cases handled by Hanzi, all boil down to the same thing: figuring out who can keep track of these modifications and enable the next order to be processed more quickly and accurately.\n\n## Key Sources\n\n1. [iResearch’s “White Paper on China’s Legal Technology Industry”](https://pdf.dfcfw.com/pdf/H3_AP202611261832065636_1.pdf), covering China’s market size and payment structures.\n1. [Huayu Software’s announcement regarding Huayu Yuandian, November 13, 2026](http://static.cninfo.com.cn/finalpage/2026-11-13/1225671947.PDF), the only audited data on Legal AI revenue in China.\n1. [Artificial Lawyer, “The Crosby Story”, June 18, 2026](https://www.artificiallawyer.com/2026/06/18/the-crosby-story-with-co-founder-ryan-daniels/), detailing Crosby’s dual-entity structure and loss-making deals.\n1. [OrcaRouter’s review of Astra for Law 6.2’s Vals](https://www.orcarouter.ai/blog/astra-for-law-6-2-legal-intelligence), comparing legal-specific configurations with general-purpose models.\n1. [Beri’s report on Harvey’s negative gross margin and shift to open-weight models](https://www.beri.net/article/harvey-negative-gross-margin-open-weight-pivot-agentic-ai-seat-pricing-renewal), a media report, not an official company disclosure.\n1. [Crosby Blog, “How we do evals”](https://crosby.ai/blog/how-we-do-evals-at-crosby), describing controlled tests using 30 contracts, according to the company’s perspective.\n1. [Crosby Blog, “AI agent insurance”](https://crosby.ai/blog/ai-agent-insurance), covering AI agent liability insurance and approval rates.\n1. [LawSites’ report on the ILTA 2026 technology survey](https://www.lawnext.com/2026/09/which-ai-product-is-most-popular-among-law-firms-findings-of-iltas-tech-survey-may-surprise-you.html), focusing on the adoption rates of AI products among law firms.\n1. [Artificial Lawyer, “Addleshaw Goddard and Fieldfisher’s choices”, November 9, 2026](https://www.artificiallawyer.com/2026/11/09/addleshaw-goddard-picks-harvey-fieldfisher-opts-for-legora/), explaining why large law firms made these selections.\n1. [Yale Law Journal, “Private Equity’s Law Firm Workaround”](https://yalelawjournal.org/index.php/forum/private-equitys-law-firm-workaround-msos-rule-54-and-the-governance-gap), discussing the governance gaps related to MSO and Rule 5.4.\n1. [ABA, “Closing the AI Revenue Gap at Solo and Small Firms”](https://www.americanbar.org/groups/law_practice/resources/law-technology-today/2026/closing-the-ai-revenue-gap-at-solo-small-firms/), addressing revenue and pricing trends for solo and small firms using AI.\n\n*The figures regarding working hours, profit margins, and revenue of the companies mentioned in this text are mostly provided by the companies themselves or reported by the media, and have not been audited. This article does not constitute investment advice.*\n",
+  "units": {
+    "6ef713e5beea08103066e069edc6122c6ff21648c037c6886feff51cd104e0b5": {
+      "kind": "title",
+      "source": "Legal AI 的钱会落在哪一层",
+      "context": "",
+      "translation": "Where Will the Revenue from Legal AI Flow?"
+    },
+    "c4135220fdf568eab9b75659c5014acedbbbd8c4d3ddb87211995d8f72eedec7": {
+      "kind": "excerpt",
+      "source": "AI 让法律工作变便宜以后，省下的钱归谁，取决于律所怎么向客户收费、工具公司怎么向律所收费。本文把中美 Legal AI 拆成五层，逐层看谁在收钱、能守住多少，并用知识捕获这把尺子衡量各层的长期潜力。",
+      "context": "",
+      "translation": "Once AI makes legal work cheaper, who gets the savings depends on how law firms charge their clients and how tool companies charge law firms. This article breaks down Legal AI in China and the United States into five layers, examining who collects money at each layer and how much they can retain, using knowledge capture as a metric to assess the long-term potential of each layer."
+    },
+    "dc3fda54b18f90c944e92800567b18ab5639742c802be48d745272cea27125a5": {
+      "kind": "tags",
+      "source": "AI @@ Legal Tech @@ Investment",
+      "context": "",
+      "translation": "AI @@ Legal Tech @@ Investment"
+    },
+    "f7a7fae0b5fb2d81a696ecf1d82020ffb819d93688ef8585657dfb08c327f78f": {
+      "kind": "htmltext",
+      "source": "层",
+      "context": "",
+      "translation": "Layer"
+    },
+    "f131d31a7741de433a75fccaff9693034431b031bfa975bf6d4d18670706bd39": {
+      "kind": "htmltext",
+      "source": "做什么",
+      "context": "",
+      "translation": "What to do"
+    },
+    "dab7c1356b0fbf5bee2ef415099b7f5bafbfcb0498c26eaa0b8a3984c43d79b0": {
+      "kind": "htmltext",
+      "source": "例子",
+      "context": "",
+      "translation": "Examples"
+    },
+    "5faf96882c31d57af385bf837edb87a8d99fead550fd8cedc9a96f8c1a605f12": {
+      "kind": "htmltext",
+      "source": "内容与数据",
+      "context": "",
+      "translation": "Content and data"
+    },
+    "88c0b80eadc8dda4c6d9947d1c819402e628f72707aa0cf08f22ce048d337b84": {
+      "kind": "htmltext",
+      "source": "公共的法律知识。数据库把判例、法规整理加注后卖订阅，所有律所买到的都一样。AI 回答时实时查这里，引用才可靠",
+      "context": "",
+      "translation": "General legal knowledge. Databases organize and annotate precedents and regulations before selling them via subscriptions, ensuring all law firms receive identical content. AI queries this database in real time when providing answers to ensure reliable citations."
+    },
+    "f87ff3374b60984db53dc6f6e84acf0dae6fc821439377aa4ebb67416c4070ae": {
+      "kind": "htmltext",
+      "source": "Westlaw、北大法宝",
+      "context": "",
+      "translation": "Westlaw, Beida LawMaster"
+    },
+    "f1e268f48263b7ee14ad79b57fce3791f036562a1b99f11b925920ae941e2e4b": {
+      "kind": "htmltext",
+      "source": "模型",
+      "context": "",
+      "translation": "Model"
+    },
+    "805473c445751fbf138f187c0d34f0725ac9461afa1c6fe64be18e7ec8f433bb": {
+      "kind": "htmltext",
+      "source": "通用的理解和写作能力",
+      "context": "",
+      "translation": "General comprehension and writing skills"
+    },
+    "1b0788bbfbe58b03e8d50ae81f8e2eecd20ba8883eb6024161ddbca8757439ef": {
+      "kind": "htmltext",
+      "source": "Claude、GPT、Kimi",
+      "context": "",
+      "translation": "Claude, GPT, Kimi"
+    },
+    "f856fc6e3b1310b8c1979f78c1c15b6a473f27db198f582d240820f8be470b32": {
+      "kind": "htmltext",
+      "source": "Harness",
+      "context": "",
+      "translation": "Harness"
+    },
+    "5261cb15bba9682fbc00c05563507b8e99b6264edd8954b2cc3f803e73c341d1": {
+      "kind": "htmltext",
+      "source": "把模型、律所文件和法律数据库接在一起，做成律师能直接用的流程，比如审合同、尽调、团队协作和权限管控。卖给律师提效，不交付结果、不担责",
+      "context": "",
+      "translation": "It connects models, law firm documents, and legal databases to create workflows that lawyers can use directly—for tasks like contract review, due diligence, team collaboration, and access control. It is sold to lawyers to improve efficiency, without delivering specific outcomes or assuming responsibility."
+    },
+    "a35fa81272e0462c5185c8641189ebc7f7dff8920016818972dd9ac9f28705c8": {
+      "kind": "htmltext",
+      "source": "Harvey、Legora",
+      "context": "",
+      "translation": "Harvey, Legora"
+    },
+    "c212dadb76e4e96e8bcf60e716beb0968bfb921ff01b16f1958110ee26de2477": {
+      "kind": "htmltext",
+      "source": "记录系统",
+      "context": "",
+      "translation": "Record-keeping system"
+    },
+    "eb84d1657f0d316003db0f8ffc52f9bc809409877c24dd68d423faacb22efbfb": {
+      "kind": "htmltext",
+      "source": "律所私有的数据，本所客户的案卷、合同、证据，以及谁能看的权限",
+      "context": "",
+      "translation": "Law firm-specific data, including case files, contracts, evidence of clients within the firm, and the permissions assigned for accessing such data"
+    },
+    "9c2c1aef81b5670a8b1415c62556b6f8004852fa18bfc868f222973e940cc36e": {
+      "kind": "htmltext",
+      "source": "iManage、Clio",
+      "context": "",
+      "translation": "iManage, Clio"
+    },
+    "bb2b9383855719ab98754f711e63d60e664f0bdf22fdb279d5dde683a48ad1da": {
+      "kind": "htmltext",
+      "source": "服务",
+      "context": "",
+      "translation": "Services"
+    },
+    "73be07e4e8bc36f6f93fa455706a216ccb50fad9fc7381cf8070d617c639e63b": {
+      "kind": "htmltext",
+      "source": "持牌律所，交付结果、签字担责",
+      "context": "",
+      "translation": "Licensed law firms, which deliver specific outcomes and assume responsibility through signing"
+    },
+    "a0f64fa9505e486fe43d3ba8d637469fbb886943c200e654eb8f4c128ab566ea": {
+      "kind": "htmltext",
+      "source": "传统律所、KPMG Law US、AI 原生律所 Crosby",
+      "context": "",
+      "translation": "Traditional law firms, KPMG Law US, AI-native law firms like Crosby"
+    },
+    "03e247b806fad7cbf794b398305cca4b3e9c716292c5403a854958c9a64ed433": {
+      "kind": "htmltext",
+      "source": "代表公司",
+      "context": "",
+      "translation": "Represent companies"
+    },
+    "4b35b07826678b38c04307e93e7ac45e2f83b046955e6fa4fadefb07b87ae415": {
+      "kind": "htmltext",
+      "source": "收费方式",
+      "context": "",
+      "translation": "Pricing model"
+    },
+    "a3fa609b085ce6b9d2cf6b65521fae2293d13d052884f31e165518ac076e9f69": {
+      "kind": "htmltext",
+      "source": "可防御性",
+      "context": "",
+      "translation": "Defensibility"
+    },
+    "7282c25f9b8b3381d55f0eb8a9bf271a7a54d0c6424360f38009fb5203203046": {
+      "kind": "htmltext",
+      "source": "Thomson Reuters、LexisNexis，中国有北大法宝、威科",
+      "context": "",
+      "translation": "Thomson Reuters, LexisNexis; in China, there are Beida LawMaster and Wisecase"
+    },
+    "188bc05de94dd828d6e97e6821c646ff1e3d75c86655864fda10a86fccd0096f": {
+      "kind": "htmltext",
+      "source": "订阅、授权",
+      "context": "",
+      "translation": "Subscription, licensing"
+    },
+    "3e0159d4af69f945beefa1ba7ba9f849fff71e0ba704f4ae784efc673bda9ded": {
+      "kind": "htmltext",
+      "source": "中。公开判例已被模型厂商的检索索引覆盖，二手资料和编辑内容仍有壁垒",
+      "context": "",
+      "translation": "Moderate. Public precedents have already been covered by the search indexes of model providers, but barriers still exist for secondary materials and edited content."
+    },
+    "6a7c1c6bc053acbf52892148bb4128970137abf9338e4688599b1b3aa7214dd4": {
+      "kind": "htmltext",
+      "source": "Anthropic、OpenAI，开源权重的 Kimi、Nemotron",
+      "context": "",
+      "translation": "Anthropic, OpenAI; open-source weighted models like Kimi and Nemotron"
+    },
+    "bc114d10b53ba75a285c8e093907700d8c2004b16e84dfc3e7dc6f9e01a961b6": {
+      "kind": "htmltext",
+      "source": "Token、企业席位",
+      "context": "",
+      "translation": "Token, enterprise seats"
+    },
+    "9ffa1661c9c57d878f3ddd107756ad36fa477707fd5ec5b3ade36f1e1a064a36": {
+      "kind": "htmltext",
+      "source": "低（对法律场景而言）。同一律所可以同时买好几家",
+      "context": "",
+      "translation": "Low (for legal scenarios). The same law firm can purchase services from multiple providers simultaneously."
+    },
+    "ebc2791b1b9b63b01831ce1b0d0f4d43ef00e6a1a7eb9affae0e7f3ea5f5629a": {
+      "kind": "htmltext",
+      "source": "Harvey、Legora、垂直 Legal AI",
+      "context": "",
+      "translation": "Harvey, Legora, vertical Legal AI"
+    },
+    "24fd48722d3757db6ab21b872ec1f93e6b5a9ad57eb3b8b661c1405b39fdef86": {
+      "kind": "htmltext",
+      "source": "按席位年费，2026 年开始叠加按用量计费",
+      "context": "",
+      "translation": "Charged based on seat fees annually, with usage-based pricing added starting in 2026"
+    },
+    "5682c8c0b57236a793a4208cfd900922cc281f37ae657df7145d3cb2da6a131c": {
+      "kind": "htmltext",
+      "source": "中。迁移成本来自工作流和团队习惯，正被模型厂商和大所自建侵蚀",
+      "context": "",
+      "translation": "Moderate. Migration costs stem from existing workflows and team habits, which are gradually being reduced by model providers and large law firms building their own solutions."
+    },
+    "c901f2e7f6ee7fdca79458c4b54db78f866ad6145773220afce2d3bc8eb105fe": {
+      "kind": "htmltext",
+      "source": "iManage、NetDocuments、Relativity、Everlaw、Clio、Ironclad",
+      "context": "",
+      "translation": "iManage, NetDocuments, Relativity, Everlaw, Clio, Ironclad"
+    },
+    "60bdd1a8b697aa2e18e6a719d073b7aa6c9b49fbd2a63d37199ac339adeac394": {
+      "kind": "htmltext",
+      "source": "订阅、按数据量",
+      "context": "",
+      "translation": "Subscription, based on data volume"
+    },
+    "9c4cb5d17dc3147940baa23b85549fda5b553bd65048eba1b57492cf177efd9c": {
+      "kind": "htmltext",
+      "source": "高。持有数据和权限链，2026 年多家把 AI 内置进平台价格",
+      "context": "",
+      "translation": "High. They hold the data and permission chains; by 2026, many will integrate AI directly into their platform pricing"
+    },
+    "dba9ca62c9432c10058c9815185cc05d75e259f7db98566ef6e97894b55d7841": {
+      "kind": "htmltext",
+      "source": "传统律所、AI 原生律所、MSO 结构律所",
+      "context": "",
+      "translation": "Traditional law firms, AI-native law firms, MSO-structured law firms"
+    },
+    "573a9559bf7c06fc39a74b65e8fa55ff0c55c9b24f3cc22f607f35f93cf80a79": {
+      "kind": "htmltext",
+      "source": "按小时、固定收费、风险代理",
+      "context": "",
+      "translation": "Hourly rate, fixed fee, contingency fee"
+    },
+    "92db54e9b3d0eb6abe5097a3220c3b74d59a7d197eac21856f0502d8a8e0e102": {
+      "kind": "htmltext",
+      "source": "取决于牌照和单位经济",
+      "context": "",
+      "translation": "Depends on licensing status and the economic conditions of the firm"
+    },
+    "a90947d500bbaf99acb786faa2a51714ee6818b0a134885d141e973a8446cee3": {
+      "kind": "htmltext",
+      "source": "Harness 层被三面挤压",
+      "context": "",
+      "translation": "The Harness layer is under pressure from three sides"
+    },
+    "491c62d8be5e7bd184400236bf0098457f2f0a73b057192ede4cb78ee6ab69a9": {
+      "kind": "htmltext",
+      "source": "模型厂商、记录系统和内容巨头都在向中间的 Harness 层延伸，Harness 层反过来向记录层和模型层延伸，并把工具卖给服务层的律所。",
+      "context": "",
+      "translation": "Model providers, record-keeping systems, and content giants are all expanding into the intermediate Harness layer. In turn, the Harness layer extends toward the record layer and model layer, supplying tools to law firms in the service layer."
+    },
+    "760850b56587df596eac0a5583a652627804686da09137436685983b469b9567": {
+      "kind": "htmltext",
+      "source": "实线是向邻层延伸，虚线是钱的流向",
+      "context": "",
+      "translation": "Solid lines represent expansion into adjacent layers, while dashed lines indicate the flow of money"
+    },
+    "0417e56b163a278c610ff95ba44d40aa5b9d54109bad79694575a926cc7edcfc": {
+      "kind": "htmltext",
+      "source": "Anthropic、OpenAI",
+      "context": "",
+      "translation": "Anthropic, OpenAI"
+    },
+    "7dbea9fef77fe972c8c7414d8d3940551c42ea5e07f5f5ca1afa06fd5691c747": {
+      "kind": "htmltext",
+      "source": "iManage、Clio、Relativity",
+      "context": "",
+      "translation": "iManage, Clio, Relativity"
+    },
+    "fade02f716de3cfb4bdaafa541f9bb6cfc212b99419e8f66c24ea05b62333bbc": {
+      "kind": "htmltext",
+      "source": "Thomson Reuters、LexisNexis",
+      "context": "",
+      "translation": "Thomson Reuters, LexisNexis"
+    },
+    "a015a8c3303ec81324d74f2d7fd16cd87f2c0147c5a65c97f6687b74799e57dd": {
+      "kind": "htmltext",
+      "source": "传统律所、AI 原生律所",
+      "context": "",
+      "translation": "Traditional law firms, AI-native law firms"
+    },
+    "fd222ec32a0c4a85412c06b29e5f668f0f6a884f48051bce6bf8f7263e9cd087": {
+      "kind": "htmltext",
+      "source": "skill、plugin、connector",
+      "context": "",
+      "translation": "skill, plugin, connector"
+    },
+    "07cb9fe25189448aa76ca808628f6ba81fdbb70e0e40e03a057a8e98c3e93903": {
+      "kind": "htmltext",
+      "source": "自有模型 Tenet",
+      "context": "",
+      "translation": "Proprietary model Tenet"
+    },
+    "3d60a6da2c614baf571e2b22c45ecf43e1fe0af87428f977bf3d21c6a896b600": {
+      "kind": "htmltext",
+      "source": "AI 内置平台",
+      "context": "",
+      "translation": "AI-integrated platform"
+    },
+    "01b8553ad5760d14900d5d5fc7913109d887258f20443efecc2582885a510c1d": {
+      "kind": "htmltext",
+      "source": "Vault、Portal",
+      "context": "",
+      "translation": "Vault, Portal"
+    },
+    "bc1206c88d6826c1f1b7e1e354a48d33b9d3c00ff8a49632770ecb930b68873f": {
+      "kind": "htmltext",
+      "source": "打包进订阅",
+      "context": "",
+      "translation": "Included within subscriptions"
+    },
+    "3d7468f197e4cf91cab9f60d8683801ba6aee084627b6fe05102de627fe9e770": {
+      "kind": "htmltext",
+      "source": "卖工具，即价格二",
+      "context": "",
+      "translation": "Selling tools, which represents the second pricing tier"
+    },
+    "9768c2b3a98e05ceb7c30d27afe1af58b4ede90a30380d14d37e4cb311266c41": {
+      "kind": "htmltext",
+      "source": "记录系统也在吞并内容层，Clio 以 10 亿美元收购了法律数据库 vLex",
+      "context": "",
+      "translation": "Record-keeping systems are also absorbing the content layer; for example, Clio acquired the legal database vLex for $1 billion"
+    },
+    "5cfbe7184a75eb0f590fdeb6b1fc2051d0cd67846fce698bdb6fb8d9d8e3f55c": {
+      "kind": "htmltext",
+      "source": "Harness 层坐在中间，上游的模型、旁边的记录系统和内容巨头都在往这一层延伸。服务层在最下方，只有它需要签字担责",
+      "context": "",
+      "translation": "The Harness layer sits in the middle, with model providers upstream and record-keeping systems and content giants on the sides all expanding into this layer. The service layer is at the bottom, as it is the only one required to assume responsibility through signing"
+    },
+    "05616760aec73d3515ca61aebed96d8e6747209a690f1a35d5fa9f696c3a9f0b": {
+      "kind": "htmltext",
+      "source": "类别",
+      "context": "",
+      "translation": "Category"
+    },
+    "3c9679468bf58186949b7b285b7f167bf149bd2acacb4439074b15b5fa77b075": {
+      "kind": "htmltext",
+      "source": "做什么，怎么收钱",
+      "context": "",
+      "translation": "What to do and how to charge"
+    },
+    "6ab0e6f0a77af6d2a47b29d1af348776a94955bb872a35f15a10b91e522dd22b": {
+      "kind": "htmltext",
+      "source": "代表",
+      "context": "",
+      "translation": "Representation"
+    },
+    "bc933a356e77fa405ee9ec5ce351515f71fc9edf48d7e6aea24eb33e28ab95ce": {
+      "kind": "htmltext",
+      "source": "钱留得住吗",
+      "context": "",
+      "translation": "Can the revenue be retained?"
+    },
+    "04e8d2788716a2ac5d336e77bfacada16f7cb0acf0f88c3c0d432fa871e5ebe2": {
+      "kind": "htmltext",
+      "source": "法律内容巨头",
+      "context": "",
+      "translation": "Legal content giants"
+    },
+    "9291cdec290d886f9a0b8c08ad781f6b66e72ad505de4f9a2fb4d7bcabc1965f": {
+      "kind": "htmltext",
+      "source": "提供可引用、可核验的权威法源，AI 打包进内容订阅",
+      "context": "",
+      "translation": "Provide authoritative legal sources that can be cited and verified, integrated by AI into content subscriptions"
+    },
+    "fba593bcc35f3eb92c131584a591b0b5af04cfeb0144edac793dd015d31ff8b7": {
+      "kind": "htmltext",
+      "source": "Thomson Reuters CoCounsel、LexisNexis Protégé",
+      "context": "",
+      "translation": "Thomson Reuters CoCounsel, LexisNexis Protégé"
+    },
+    "72113346df484a05b1148a3ef0d3cd725052c0722abb0db709da03dc440bb3a4": {
+      "kind": "htmltext",
+      "source": "高",
+      "context": "",
+      "translation": "High"
+    },
+    "b87129cec13602d920870dbaba98be62e3372bce4264716b4880c174823197ee": {
+      "kind": "htmltext",
+      "source": "。判例原文已经公开，壁垒是几十年积累的标注层，包括判例摘要和分类体系、KeyCite 与 Shepard's 引证标记、实务指南，以及维护它们的专家团队",
+      "context": "",
+      "translation": "The original text of precedents is already public. The barriers lie in the annotation layers built over decades, including precedent summaries and classification systems, KeyCite and Shepard's citation markers, practical guides, as well as the expert teams responsible for maintaining them"
+    },
+    "0f32989a5fd9cb67003f314c5302179a34a6e8f5f06c6d579cd18a9c87fdfcf5": {
+      "kind": "htmltext",
+      "source": "AI 法律工作台",
+      "context": "",
+      "translation": "AI legal workspace"
+    },
+    "7828c4b53f72f143940f096ea963599ad9918db663bddf6fd30936eb90695481": {
+      "kind": "htmltext",
+      "source": "把模型能力整合进法律业务流程，按席位年费，叠加用量计费",
+      "context": "",
+      "translation": "Integrate model capabilities into legal business processes, charged based on seat fees annually, with usage-based pricing added"
+    },
+    "f20278491f7df9719279274046ba9aadd036bcc87a927576c23b52b0b5eb40e0": {
+      "kind": "htmltext",
+      "source": "Harvey（ARR 超 4 亿美元，估值 155 亿美元）、Legora（ARR 超 2 亿美元，估值 88 亿美元）",
+      "context": "",
+      "translation": "Harvey (annual recurring revenue over $400 million, valued at $15.5 billion), Legora (annual recurring revenue over $200 million, valued at $8.8 billion)"
+    },
+    "9b12e2391187c7959c158e6c7557e9a2067666b2e0a61635a3c94e6bdc422a91": {
+      "kind": "htmltext",
+      "source": "中",
+      "context": "",
+      "translation": "Moderate"
+    },
+    "b3911592d91e1c08fd22c7eb8673efce96b459897c9964d7caf3910ba105b685": {
+      "kind": "htmltext",
+      "source": "。收入增长最快，利润受上游模型成本限制，又被模型厂商、记录系统、内容巨头三面挤压",
+      "context": "",
+      "translation": "It experiences the fastest revenue growth, but profits are constrained by the costs of upstream models. Additionally, it is under pressure from model providers, record-keeping systems, and content giants on three sides"
+    },
+    "804f223c4ed094fd308d6b422e36e9735332757f1a7cc7efef5c0f7e3d591ae8": {
+      "kind": "htmltext",
+      "source": "模型厂商的法律版",
+      "context": "",
+      "translation": "The legal version of model providers"
+    },
+    "4cdec0f4ffb412bf7c5006e4138e2df8a8e6a2847c2257bf840eff13eb72b65b": {
+      "kind": "htmltext",
+      "source": "让律师直接用通用大模型完成法律工作，随企业版附带",
+      "context": "",
+      "translation": "Allow lawyers to use general large models directly for legal work, included as part of the enterprise version"
+    },
+    "8a8d682ab1afaa36912a9469e3cf479c51a0f82434a0a8002bb847947709b53f": {
+      "kind": "htmltext",
+      "source": "Claude for Legal、Astra for Law",
+      "context": "",
+      "translation": "Claude for Legal, Astra for Law"
+    },
+    "7dc1252dcced17fa7d9c0f91020ba1eb595ba2b00e725861ab788056df8503ef": {
+      "kind": "htmltext",
+      "source": "低",
+      "context": "",
+      "translation": "Low"
+    },
+    "5bb41de32c9bd74edf80f0cc3097708a9b3204440f18f1644d72e5c8d2ebaff1": {
+      "kind": "htmltext",
+      "source": "（只看法律收入）。要的是律师的入口，既是工作台的供应商，也是对手",
+      "context": "",
+      "translation": "(Considering only legal revenue). Their goal is to gain access to lawyers; they act as both suppliers of workspaces and competitors"
+    },
+    "153ac635bffc9f14a1428f32f636b1dc65f4695a9ca86b1f6a48bb1750672f4c": {
+      "kind": "htmltext",
+      "source": "垂直 Legal AI",
+      "context": "",
+      "translation": "Vertical Legal AI"
+    },
+    "8c875ac291f9e2c38892bde923f6a065f7291bc63c46ec5cf3d30f6298044d38": {
+      "kind": "htmltext",
+      "source": "只做一条业务线或一类任务，按席位或按案件收费",
+      "context": "",
+      "translation": "Focus on a single business line or type of task, charging based on seats or per case"
+    },
+    "49d59a217aabcac3c0a699b2e5fc71a89752e44f93663bd7f5809d8561c11f48": {
+      "kind": "htmltext",
+      "source": "EvenUp、Eve、Supio（人身伤害与原告诉讼），Solve Intelligence（专利），Spellbook（合同）",
+      "context": "",
+      "translation": "EvenUp, Eve, Supio (personal injury and plaintiff litigation), Solve Intelligence (patents), Spellbook (contracts)"
+    },
+    "2cc2ece89b081ab393b30ede3280f3ad3a2213cd4c8ff4e2b070c15022b682a0": {
+      "kind": "htmltext",
+      "source": "中高",
+      "context": "",
+      "translation": "Moderate to high"
+    },
+    "e24d23979e6f048fffa7304212d4d5ca9f1510422e8838372d5b0d03486d0201": {
+      "kind": "htmltext",
+      "source": "。离结果最近，数据飞轮最有可能转起来，限制是单一业务线的规模天花板",
+      "context": "",
+      "translation": "It is closest to delivering actual outcomes, making it most likely to generate a data-driven growth cycle. The limitation is the scale ceiling imposed by a single business line"
+    },
+    "41290e6146f1392e3f942a20b506b64b67395bc88c1d8c4d968fff5da20e0f38": {
+      "kind": "htmltext",
+      "source": "记录系统加 AI",
+      "context": "",
+      "translation": "Record-keeping systems combined with AI"
+    },
+    "ed3ca2bfb6a0efddae48e460f04b04b98c421560c9c227a85c61d067cbc76731": {
+      "kind": "htmltext",
+      "source": "掌握律所或企业真实发生过的业务数据，AI 计入平台价格",
+      "context": "",
+      "translation": "Hold real business data from law firms or enterprises, with AI costs included in the platform pricing"
+    },
+    "585dacc74e6657397c842a9607579ab8efc5fe085fdae0b72796279911c271e8": {
+      "kind": "htmltext",
+      "source": "Clio（ARR 超 5 亿美元）、Ironclad（ARR 超 2 亿美元）、iManage、Relativity、Everlaw",
+      "context": "",
+      "translation": "Clio (annual recurring revenue over $500 million), Ironclad (annual recurring revenue over $200 million), iManage, Relativity, Everlaw"
+    },
+    "3d80e5c4d42652df2c6b4da09277e0fd4f355dd3692dbc0e22278e88376d5793": {
+      "kind": "htmltext",
+      "source": "。换系统成本最高，知识管理决定能不能做大",
+      "context": "",
+      "translation": "The cost of switching systems is the highest, and knowledge management determines whether the business can scale up"
+    },
+    "4b7c592f40e1a9a2fc1c9d278fbb3984a782d6e98093835a441807acc6d70022": {
+      "kind": "htmltext",
+      "source": "AI 原生律所",
+      "context": "",
+      "translation": "AI-native law firms"
+    },
+    "0c2c8dc094a90803bdbe8efebedf128760102c3f3dde9cf37228ee2598fe691c": {
+      "kind": "htmltext",
+      "source": "直接交付法律结果、签字担责，按份、固定收费或风险代理",
+      "context": "",
+      "translation": "Deliver legal outcomes directly and assume responsibility through signing, charging on a per-file basis, with fixed fees or contingency fees"
+    },
+    "8cea6b184437a7a4db33ba3a63d235cbbc9024ed866ea79743aa82af6bc8aba6": {
+      "kind": "htmltext",
+      "source": "Crosby、Norm Law、Manifest、Lawhive",
+      "context": "",
+      "translation": "Crosby, Norm Law, Manifest, Lawhive"
+    },
+    "03913d0eac5ac0026268e9f15c14a7993baed0df89541e3560fc1d3953a96918": {
+      "kind": "htmltext",
+      "source": "天花板最高",
+      "context": "",
+      "translation": "Highest scale ceiling"
+    },
+    "05414437bed608f1bf26a7a21ec5bf40ec495ee1d6452306c0b6ff19dd0e25b4": {
+      "kind": "htmltext",
+      "source": "。唯一直接拿法律服务费的一类，单件经济只在低复杂度业务跑通，续约率无一家公开",
+      "context": "",
+      "translation": "It is the only category that directly charges for legal services. The unit economics only work well for low-complexity tasks, and no firm has disclosed its renewal rate"
+    },
+    "870e4c1da1aa1cc728eb8ab1cf2cbaa8616c22d553462d62287535917cd1a5f0": {
+      "kind": "htmltext",
+      "source": "公司",
+      "context": "",
+      "translation": "Company"
+    },
+    "76d925b24e0e103cc6d7abb5b60edf6c160bd32001040192a70292443326aecd": {
+      "kind": "htmltext",
+      "source": "业务与结构",
+      "context": "",
+      "translation": "Business and structure"
+    },
+    "5e839d9231b5c836251845355648af06bdd81217c411df28b20a06b5c7de4fd2": {
+      "kind": "htmltext",
+      "source": "估值或融资",
+      "context": "",
+      "translation": "Valuation or financing"
+    },
+    "e50c7730f4cb1d7ce09842ea20160c4d200a91f2c56a9d6eb84b54c042fd70dc": {
+      "kind": "htmltext",
+      "source": "规模信号（公司口径）",
+      "context": "",
+      "translation": "Scale indicators (from the company's perspective)"
+    },
+    "b5c7192c3c8e80d512a660ca5b02b15e91fc7d42b0ebc733de6b01cd766c2c64": {
+      "kind": "htmltext",
+      "source": "Crosby",
+      "context": "",
+      "translation": "Crosby"
+    },
+    "86e1ff25141d99844f6f0cf81caa65c9e45badd98c4ab851ab5785dffb2cd1b4": {
+      "kind": "htmltext",
+      "source": "成长期公司的商业合同，律所 PLLC 加技术公司 Inc.",
+      "context": "",
+      "translation": "Business contracts for growth-stage companies, combining law firms structured as PLLC with technology companies structured as Inc."
+    },
+    "7c9248a9fded575c55cf2a5b1dc11f0d68f5ab2f68d26ff3f89ff05c3bea7cdf": {
+      "kind": "htmltext",
+      "source": "估值 4 亿美元（2026 年 3 月）",
+      "context": "",
+      "translation": "Valued at $400 million (as of March 2026)"
+    },
+    "437124d5d734a384708c487f679026656ea24a08ef8e388661a8ca0543c7f92e": {
+      "kind": "htmltext",
+      "source": "连续 3 个季度收入环比翻倍，50 到 60 名律师",
+      "context": "",
+      "translation": "Revenue doubled quarter-over-quarter for three consecutive quarters, with 50 to 60 lawyers"
+    },
+    "d24ba001f68dee1a10a7aebfce8fa0d20fc50793ac8b9d7352977a451bb2f61a": {
+      "kind": "htmltext",
+      "source": "Norm Law",
+      "context": "",
+      "translation": "Norm Law"
+    },
+    "02006b74279136ccd00a6ad2862157f56c8a3fe52bc6297b9165d8446331fc9e": {
+      "kind": "htmltext",
+      "source": "金融机构合规、基金与交易，技术来自关联公司 Norm Ai",
+      "context": "",
+      "translation": "Financial institution compliance, funds, and transactions; technology sourced from its affiliated company Norm Ai"
+    },
+    "372115979e938bff95265f13965162eefe60df7a15b90d5a67248571ceb732a9": {
+      "kind": "htmltext",
+      "source": "Norm Ai 估值 12 亿美元",
+      "context": "",
+      "translation": "Norm Ai is valued at $1.2 billion"
+    },
+    "5693552e4e7529a2129ebccc74d4947782831ca5d1ef21ae41a8ae4498a707be": {
+      "kind": "htmltext",
+      "source": "65 名律师，29 名来自大所合伙人，已知大客户多为 Norm Ai 的投资方",
+      "context": "",
+      "translation": "65 lawyers, including 29 partners from large law firms. It is known that most of its major clients are investors of Norm Ai"
+    },
+    "a643670bc5f8bb1f2f271d162032082101cd2cf32aeeaf8cb53f93ff2daf3fe4": {
+      "kind": "htmltext",
+      "source": "Manifest",
+      "context": "",
+      "translation": "Manifest"
+    },
+    "6396f29c4ec2e5e0dede5d91296af3f9bd81f2f49b245ed6ad5aa1cb6e603286": {
+      "kind": "htmltext",
+      "source": "企业移民签证，Arizona ABS",
+      "context": "",
+      "translation": "Corporate immigration visas, Arizona ABS"
+    },
+    "80693e52d803f367fc7e009b0a924426a4aa6936f9eb6eecfc0df717c6dbb693": {
+      "kind": "htmltext",
+      "source": "估值 7.5 亿美元",
+      "context": "",
+      "translation": "Valued at $750 million"
+    },
+    "84bb9037048702aeac2be77294663cd718ca51443cd2a063a004af88110a0d53": {
+      "kind": "htmltext",
+      "source": "400 多家企业客户，今年以来增长 10 倍",
+      "context": "",
+      "translation": "Over 400 corporate clients, with growth of 10 times since the beginning of this year"
+    },
+    "62bf2fccf70293b15c8c4500475c25013dc0e77f4e123463570fc6db87ad57bc": {
+      "kind": "htmltext",
+      "source": "Lawhive",
+      "context": "",
+      "translation": "Lawhive"
+    },
+    "1e6c38011855ce67772a8513f40631c6afb5b806413a64a8374dae41b37a43c7": {
+      "kind": "htmltext",
+      "source": "个人和小企业，Arizona ABS 加收购传统律所",
+      "context": "",
+      "translation": "Individuals and small businesses, through Arizona ABS and acquisitions of traditional law firms"
+    },
+    "c298d09619c9be7668d031cc6ba38ffacbc47bf347602f13744f29e8350cc3de": {
+      "kind": "htmltext",
+      "source": "估值 6.85 亿美元",
+      "context": "",
+      "translation": "Valued at $685 million"
+    },
+    "6bd60b7cf82eb02712a64e7d337d2095b7ba88e584f4eec4e7007ca2fdcb210b": {
+      "kind": "htmltext",
+      "source": "年化收入超过 4,000 万美元（2026 年 10 月）",
+      "context": "",
+      "translation": "Annualized revenue exceeded $40 million (as of October 2026)"
+    },
+    "80d6b74b94bfbab6db8ffc256deadce7051914ef1df8064f14a9ffe684a51bb3": {
+      "kind": "htmltext",
+      "source": "General Legal",
+      "context": "",
+      "translation": "General legal services"
+    },
+    "70e109aef3b5253ce28a93fba753c9005a0f5a95a2c34c592baceb9057cae6fd": {
+      "kind": "htmltext",
+      "source": "初创公司商业合同",
+      "context": "",
+      "translation": "Business contracts for startups"
+    },
+    "278a2ca43ada21fcbc23d967fa341507b6b2478ce857cc3d9f64b500321568d2": {
+      "kind": "htmltext",
+      "source": "融资 1,150 万美元",
+      "context": "",
+      "translation": "Raised $11.5 million in financing"
+    },
+    "f9571526212284744e36d67e89742e356e34b8e7297a5dd7412f3167c406dd9f": {
+      "kind": "htmltext",
+      "source": "6 个月做到年化 200 万美元，律师从 14 名增至 24 名",
+      "context": "",
+      "translation": "Reached annualized revenue of $2 million in 6 months, with the number of lawyers increasing from 14 to 24"
+    },
+    "adf4e607775bfffea898ddb79fe8308b82241a44716436ebdc6dc82d277f0c07": {
+      "kind": "htmltext",
+      "source": "美国模式",
+      "context": "",
+      "translation": "U.S. model"
+    },
+    "9047d33d2eb44a24b0b038d5cbd164d2f6b7dd9072167b6daf430893776ae43b": {
+      "kind": "htmltext",
+      "source": "中国对应",
+      "context": "",
+      "translation": "Chinese equivalent"
+    },
+    "34702b10379bfa05a2662579cff68f36cc67fc990c1684e420e3169c39aa2c47": {
+      "kind": "htmltext",
+      "source": "可复制性",
+      "context": "",
+      "translation": "Replicability"
+    },
+    "35df03ecc1c3647c01b837cb1a95bd0726d1d368e386f816cd099f67c1caf55d": {
+      "kind": "htmltext",
+      "source": "原因",
+      "context": "",
+      "translation": "Reasons"
+    },
+    "72f6fc4a86bbcb2ab296c5ac929f3d7ea605eb51497af4b5deaf56582fa55d96": {
+      "kind": "htmltext",
+      "source": "按结果收费、不碰执业的工具（EvenUp）",
+      "context": "",
+      "translation": "Charging based on outcomes, avoiding tools used in practice (EvenUp)"
+    },
+    "c7dc6778011168c1f318f7fe837660e6ee4bef975db88a9eafefa8c269fd5eb2": {
+      "kind": "htmltext",
+      "source": "金融机构批量纠纷处置",
+      "context": "",
+      "translation": "Batch processing of disputes by financial institutions"
+    },
+    "ab4500c59f5cc898af7a54180329c41a9a0251f8604ce948db3190014189d15f": {
+      "kind": "htmltext",
+      "source": "按案件和回款付费，经持牌调解组织交付，是中国增长最快的细分",
+      "context": "",
+      "translation": "Charging per case and per payment received, delivered by licensed mediation organizations; it is the fastest-growing segment in China"
+    },
+    "a7c1e1eb22a2931d615dc214347c9f9a3a55d1310b39653076f67b2fb9b29e03": {
+      "kind": "htmltext",
+      "source": "企业法务 SaaS（Legora 企业法务线）",
+      "context": "",
+      "translation": "Corporate legal SaaS (Legora's corporate legal service line)"
+    },
+    "c97b556a8ee13eed74ed0eae76893279b2c02a07f1a5b530acd4508b5052395c": {
+      "kind": "htmltext",
+      "source": "合同、合规 SaaS",
+      "context": "",
+      "translation": "Contract and compliance SaaS"
+    },
+    "fae224be43467fd8d1cad187448a3036e02a07b77e5f82cf8071d8d8c4162faa": {
+      "kind": "htmltext",
+      "source": "央国企、上市公司在采购，预算真实，竞争激烈",
+      "context": "",
+      "translation": "State-owned enterprises and listed companies are making purchases; budgets are real, and competition is fierce"
+    },
+    "a642656acb34a0c54cfe45c65e45125901b878eba6f1dc7d52b1e3c5ebd007e1": {
+      "kind": "htmltext",
+      "source": "按席位卖给律所的工具（Harvey）",
+      "context": "",
+      "translation": "Tools sold to law firms based on seat fees (Harvey)"
+    },
+    "67968c1f86e8379083cbe33e4afb311bdff090dac9e64015475a1ea27f3a1201": {
+      "kind": "htmltext",
+      "source": "律所端 AI 助手",
+      "context": "",
+      "translation": "AI assistants for law firms"
+    },
+    "384d8f480b01f75e9b1fe37674d543f1f55c0898b2c8b8931b6fc2fa91461ef5": {
+      "kind": "htmltext",
+      "source": "中低",
+      "context": "",
+      "translation": "Moderate to low"
+    },
+    "aa46564dacd05b52d30d61fad69cf91e636880029ddfacae28ebd2bdc7287f53": {
+      "kind": "htmltext",
+      "source": "律所端 2025 年仅 6.7 亿元，付费分散、价格敏感，能做但天花板低",
+      "context": "",
+      "translation": "In the law firm sector, the market size was only 670 million yuan in 2025. Payments are scattered, and price sensitivity is high. It is feasible but has a low scale ceiling"
+    },
+    "440fa72577eb0f9a2784e2c2eec7081977147bf592944cc58835d48a4a57e21a": {
+      "kind": "htmltext",
+      "source": "AI 原生律所（Crosby）",
+      "context": "",
+      "translation": "AI-native law firms (Crosby)"
+    },
+    "57625958ed0f7f8db7a1182ad649c6609699fceffe8def0300411efe3863d2e3": {
+      "kind": "htmltext",
+      "source": "无",
+      "context": "",
+      "translation": "None"
+    },
+    "9729e09058882ffc1843bdf2f5fce67e90940b8533f9015a7e86eae814658259": {
+      "kind": "htmltext",
+      "source": "美国靠律师贵、律所能拿风投。中国律师供给过剩、价格在降，资本也没有合法通道",
+      "context": "",
+      "translation": "In the U.S., high lawyer costs and access to venture capital enable growth. In China, there is an oversupply of lawyers leading to falling prices, and capital lacks legal channels for entry"
+    },
+    "dd07d0582d55bdbab4ce2412e78fe66d247a92efe6ea2a0cb9cf9d9172f01c33": {
+      "kind": "htmltext",
+      "source": "MSO 资本化律所、平台收购律所（Lawhive）",
+      "context": "",
+      "translation": "MSO-structured capitalized law firms, platform-acquired law firms (Lawhive)"
+    },
+    "46a0cc693eb9cce755f0bab278af0158d84bf7e63ab5cd75371de9d278e944cb": {
+      "kind": "htmltext",
+      "source": "很低",
+      "context": "",
+      "translation": "Very low"
+    },
+    "3df1818070ad9b5d52dfba3e0980071d53a0af33203f33cff964b60c84f76cd6": {
+      "kind": "htmltext",
+      "source": "协议控制是执法重点，上海草案明文禁止，抽成式合作已有吊证先例",
+      "context": "",
+      "translation": "Agreement control is a key focus for enforcement. The Shanghai draft explicitly prohibits it, and there have already been cases of license revocation for commission-based cooperation"
+    },
+    "c4ff3d3eeb998dfb2682a0e4682f0683101bc7fc0a3a55ebb9ab869fdcd10aa5": {
+      "kind": "htmltext",
+      "source": "中国版 MSO 的钱怎么流",
+      "context": "",
+      "translation": "How money flows in China's version of MSO"
+    },
+    "f1aa5ef57a43d742e644cb06005dc5d3aad7e4abcb45d4770b5a9c3fece8d3a3": {
+      "kind": "htmltext",
+      "source": "银行、消金等金融机构分别向持牌调解组织付调解费、向科技公司付技术服务费，科技公司用 AI 批量生成文书，推进调解和诉讼。",
+      "context": "",
+      "translation": "Financial institutions such as banks and consumer finance companies pay mediation fees to licensed mediation organizations and technology service fees to technology companies. These technology companies use AI to generate documents in bulk to facilitate mediation and litigation"
+    },
+    "a5fc4201de187155bc81165ee34a6e491378c72e6bace0498c009209cbf50d9d": {
+      "kind": "htmltext",
+      "source": "持牌的一方担责，科技公司收技术费",
+      "context": "",
+      "translation": "The licensed party assumes responsibility, while the technology company collects technology service fees"
+    },
+    "8a81243d4897983b1a47c379a1068345388f4df142ff3b7d4684739d8c439247": {
+      "kind": "htmltext",
+      "source": "银行、消金等金融机构",
+      "context": "",
+      "translation": "Financial institutions such as banks and consumer finance companies"
+    },
+    "f4b699e8d747090cb7bdc95a1c03343bc386179ee373034e7734004f44e73535": {
+      "kind": "htmltext",
+      "source": "委托方",
+      "context": "",
+      "translation": "Commissioning party"
+    },
+    "ed39d3f98e95b6823d2f6257b08e7601c40b72a5904b8413e1c969ffc1485471": {
+      "kind": "htmltext",
+      "source": "持牌调解组织",
+      "context": "",
+      "translation": "Licensed mediation organization"
+    },
+    "0a1eaa2ce5b05f79fcdca15d3565556637ddb3bc29120b1776a1b185e7d06e1e": {
+      "kind": "htmltext",
+      "source": "收调解费，承担程序责任",
+      "context": "",
+      "translation": "Collects mediation fees and assumes procedural responsibilities"
+    },
+    "c768f09e0963581e508640dce27cb68242cbd973b271d26559c0c2531c41b8b2": {
+      "kind": "htmltext",
+      "source": "科技公司",
+      "context": "",
+      "translation": "Technology company"
+    },
+    "9e077de0df0bbd40e723cd2088e6121c955ab33f31e25d1321251243eb5e24ea": {
+      "kind": "htmltext",
+      "source": "汉资、共道",
+      "context": "",
+      "translation": "Hanzi, Gongdao"
+    },
+    "028d5948cdd7ae832ccb82ad02da87f24b1d8ee86580909074da0b414773c88b": {
+      "kind": "htmltext",
+      "source": "调解费",
+      "context": "",
+      "translation": "Mediation fees"
+    },
+    "7ad283493213ae127958bf2f9c5c30e00c9f264b84e86c686cbd3dd47e384b92": {
+      "kind": "htmltext",
+      "source": "技术服务费，按件、按节点或按回款",
+      "context": "",
+      "translation": "Technology service fees, charged per task, per milestone, or per payment received"
+    },
+    "86fb4c37df94a6883e916b055a6bff4f730e604448cd31603f92c242e8817884": {
+      "kind": "htmltext",
+      "source": "AI 批量生成文书",
+      "context": "",
+      "translation": "AI generates documents in bulk"
+    },
+    "9de5d4f71311b8b59a47ff0171a406074a930238b718e223ec871caf9230f9a6": {
+      "kind": "htmltext",
+      "source": "推进调解和诉讼",
+      "context": "",
+      "translation": "Facilitates mediation and litigation"
+    },
+    "1b0e97fd70a49405b9f167a174447c47fa6f5bdf23c14d53131e7e4ca3132121": {
+      "kind": "htmltext",
+      "source": "另有持牌组织付费给科技公司、科技公司总包两种结构",
+      "context": "",
+      "translation": "There are also structures where licensed organizations pay technology companies, with the technology companies taking overall responsibility"
+    },
+    "dc879674052bcfdebb2532f95cc90ba9db041068056313a9cdebda6ac56fd402": {
+      "kind": "htmltext",
+      "source": "《商事调解条例》施行后，持牌调解组织收调解费，科技公司收技术服务费。和美国 MSO 一样，担责的一方持牌，收技术费的一方可以接受外部投资",
+      "context": "",
+      "translation": "After the implementation of the Commercial Mediation Regulations, licensed mediation organizations collect mediation fees, while technology companies collect technology service fees. Similar to U.S. MSOs, the party assuming responsibility is licensed, while the party collecting technology fees can accept external investment"
+    },
+    "622456e903a88d047a1c3ad9e6f89fd6060f0995cee5fa38c8d07cab5b74fa01": {
+      "kind": "htmltext",
+      "source": "方向",
+      "context": "",
+      "translation": "Direction"
+    },
+    "828e383ae9e013974190f533b61c55348bf9e7d26be04dc0e3654de0fd87902b": {
+      "kind": "htmltext",
+      "source": "2025 到 2030 年（亿元）",
+      "context": "",
+      "translation": "From 2025 to 2030 (in hundred million yuan)"
+    },
+    "cf4ae949c57edb4dc984eb7820b5b1383a5ae8e45f34d69a26e95e3ca207767f": {
+      "kind": "htmltext",
+      "source": "为什么值得看",
+      "context": "",
+      "translation": "Why it is worth watching"
+    },
+    "4d393e6e264b600a25bc43872f68f4b0dae12afaf891f01d0187fe7c7a2f1c1f": {
+      "kind": "htmltext",
+      "source": "主要风险",
+      "context": "",
+      "translation": "Main risks"
+    },
+    "b2aa7b85e188474176c8128b9996158090c6df81b0b2379885b0650a4e8edfab": {
+      "kind": "htmltext",
+      "source": "批量纠纷处置",
+      "context": "",
+      "translation": "Batch processing of disputes"
+    },
+    "8b8a4656115ce65fb2a103ccdb67e5298710601884b9b53d2af668f6db5274ef": {
+      "kind": "htmltext",
+      "source": "（持牌调解加科技）",
+      "context": "",
+      "translation": "(Licensed mediation combined with technology)"
+    },
+    "ecd18d0c8f04a0036d139a3e9433b3c9a8ab3fd547d0f0d1c8cd3496d9e1615a": {
+      "kind": "htmltext",
+      "source": "18.3 → 83.1",
+      "context": "",
+      "translation": "18.3 → 83.1"
+    },
+    "226dc99540ca025884858af4e728ed3f8ae41db885fe7bbafa58539280ce48a3": {
+      "kind": "htmltext",
+      "source": "按结果收费，2030 年规模最大、新增最多，艾瑞估计增速最快",
+      "context": "",
+      "translation": "Charging based on outcomes; it will have the largest scale and the fastest growth by 2030, according to iResearch's estimates"
+    },
+    "b12c2b3d667ebc6c9fd11acd87373e15d563ea782a77917daead89cf44d70228": {
+      "kind": "htmltext",
+      "source": "调解行业因合规整顿收缩",
+      "context": "",
+      "translation": "Contraction of the mediation industry due to regulatory reforms"
+    },
+    "61c95dcf5029662a67b47e205ad6be5be00d83435f2524ddb7a33bfcaeb31f23": {
+      "kind": "htmltext",
+      "source": "企业法务对内提效",
+      "context": "",
+      "translation": "Improving efficiency within corporate legal departments"
+    },
+    "5eb6a9d96e9c6792067d13696a0c2ee66663c543e9adbc902cbe251758152d45": {
+      "kind": "htmltext",
+      "source": "20.4 → 73.4",
+      "context": "",
+      "translation": "20.4 → 73.4"
+    },
+    "75274e6d0d0560443286e44090c0747181c940043dfdfefb889577577488ca2f": {
+      "kind": "htmltext",
+      "source": "预算真实",
+      "context": "",
+      "translation": "Real budgets"
+    },
+    "08f05946c5624c53cd247126b13f7828c8a61d24361648aa2731a99c4c469c21": {
+      "kind": "htmltext",
+      "source": "与电子签、OA、ERP 厂商的捆绑竞争",
+      "context": "",
+      "translation": "Competitive pressure from vendors of e-signature, OA, and ERP systems"
+    },
+    "533acae786138ef10a01ca05ec200068fb3865f7dcb0eefef8dcd555a725f9c0": {
+      "kind": "htmltext",
+      "source": "6.7 → 26.6",
+      "context": "",
+      "translation": "6.7 → 26.6"
+    },
+    "d85230b84f1a7d4a5d32dd3a5aa0fb855e753413b6decaf1674b9a21a303cde3": {
+      "kind": "htmltext",
+      "source": "能长出好公司，难长出 Harvey 体量的公司",
+      "context": "",
+      "translation": "It is possible to foster successful companies, but it is difficult to create firms on the scale of Harvey"
+    },
+    "7f53e4de83677aa7dfac92d9033ddba85f14bd19814784b39181a09a5eb0e242": {
+      "kind": "htmltext",
+      "source": "入口被通用助手加法律数据接口拿走",
+      "context": "",
+      "translation": "The entry point has been taken over by general assistants and legal data interfaces"
+    },
+    "1aa49cf689d306cc4de84885867bed03789dd647919824049c91c795f20a6ef5": {
+      "kind": "htmltext",
+      "source": "个人端",
+      "context": "",
+      "translation": "Individual segment"
+    },
+    "d777dbc865e3bb62d95fb8472fdf038f8aebfa1309bab77bfa5e921adcf61a39": {
+      "kind": "htmltext",
+      "source": "1.1 → 5.7",
+      "context": "",
+      "translation": "1.1 → 5.7"
+    },
+    "60b431f3cb08620be75cc4a118a442685b719cf3045d8a3101c2a8f0283efbd2": {
+      "kind": "htmltext",
+      "source": "更适合作为获客入口",
+      "context": "",
+      "translation": "More suitable as a customer acquisition entry point"
+    },
+    "edc587f2de89f6c31e88b59c8d268bb2f5f4704f50b6f859b425f48ab6bd3d65": {
+      "kind": "htmltext",
+      "source": "被通用大模型和免费公共服务分流",
+      "context": "",
+      "translation": "Attracted away by general large models and free public services"
+    },
+    "609b451c4907f3c4244fd46ab1ed6eb96b3a02a35ae113d764b88983269c09e3": {
+      "kind": "prose",
+      "source": "*本文整理自我在 IOSG Ventures 实习期间做的 Legal AI 行业研究，资料截至 2026 年 12 月 8 日，全部来自公开信息，没有使用任何公司的内部数据。*",
+      "context": "",
+      "translation": "*This article summarizes my research on the Legal AI industry conducted during my internship at IOSG Ventures. The data is up to date as of December 8, 2026, and all information comes from public sources; no internal company data was used.*"
+    },
+    "81dbc9c46c9d62432f53aebfc71aaf53f182ccc22712d092470255ff4267c364": {
+      "kind": "prose",
+      "source": "**AI 让一单法律工作的成本下降以后，省下的钱归谁，取决于律所怎么向客户收费、工具公司怎么向律所收费这两道价格。美国眼下收入涨得最快的是 Harvey、Legora 所在的 Harness 层，这一层的护城河却最弱。长期能留住价值的，是离结果最近、能把律师处理案件的经验沉淀成机器可调用知识的环节。中国律所不能引进外部资本，美国服务层的路走不通，最值得看的是持牌调解加科技的批量纠纷处置。**",
+      "context": "",
+      "translation": "**Once AI reduces the cost of a legal task, to whom the savings go depends on two pricing factors: how law firms charge their clients, and how tool companies charge those law firms. In the United States, the sector experiencing the fastest revenue growth is the Harness layer, where companies like Harvey and Legora operate, yet this layer has the weakest competitive advantages. In the long run, it is the segments that are closest to achieving the desired outcome and can transform lawyers’ experience in handling cases into knowledge that machines can utilize that will retain value. Since Chinese law firms cannot attract external investment and the path followed by U.S. service-based firms is not viable, the most promising approach is the use of licensed mediation combined with technology for handling large numbers of disputes.**"
+    },
+    "8e24251d07e3ca43c77638742ef69f406041158fa939115f877643b239b1df5e": {
+      "kind": "prose",
+      "source": "我把公司公告、财报会、监管文件、艾瑞的行业白皮书和一线律师在 Reddit 上的讨论对了一遍。不少关键数字仍然只有公司口径，文中遇到时会标出来。",
+      "context": "",
+      "translation": "I reviewed the company announcements, financial reports, regulatory documents, iResearch’s industry whitepapers, as well as discussions by top lawyers on Reddit. Many key figures are still only provided by the company itself; they will be marked when encountered in the text."
+    },
+    "b570a1c05f9181b809e4ede4e80573314adcdc92122871f6789675d7981fb74b": {
+      "kind": "prose",
+      "source": "## 先看 MSO，资本怎样合法进入律所",
+      "context": "",
+      "translation": "## Let’s start with MSO: How can capital enter law firms legally"
+    },
+    "e998418e5907e69932b61f107ed844d151cc6100ba984fd6921091f8faf15f8e": {
+      "kind": "prose",
+      "source": "律师、医生这类强监管行业有一条老规矩。为了不让商业利益左右专业判断，==red|大多数地方禁止非执业人士持有律所或诊所的股权，也禁止和非执业人士分专业服务费==。结果是律所很难拿 VC 的钱做重投入的技术研发，也没法作为股权标的被外部公司收购。",
+      "context": "先看 MSO，资本怎样合法进入律所",
+      "translation": "In highly regulated industries such as law and medicine, there is an old rule in place. To prevent commercial interests from influencing professional judgment, ==red|in most places, it is prohibited for non-practitioners to hold equity in law firms or clinics, and it is also forbidden to charge them professional fees==. As a result, law firms find it difficult to obtain funding from VCs for substantial investment in technology research and development, nor can they be acquired by external companies as equity holdings."
+    },
+    "0f52c87f2c3b77772d643ea073592cd27a8cc5a81bd643fb69d4428a649be04b": {
+      "kind": "prose",
+      "source": "MSO（Management Services Organization）是为打破这个僵局设计的双实体结构，==red|受监管的专业执业和不受监管的商业运营被拆成两家法律上独立的公司==。律所本体仍然百分之百由持牌律师持有，只做必须有执业资格的事，出具法律意见、代理案件、签字并承担法定责任。MSO 管理公司可以由非律师创始人、VC 或科技公司控股，装着所有不需要牌照的资产，包括品牌、自研 AI 系统、获客、场地、行政和财务。",
+      "context": "先看 MSO，资本怎样合法进入律所",
+      "translation": "MSO (Management Services Organization) is a dual-entity structure designed to break this deadlock, ==red|regulated professional practice and unregulated business operations are separated into two legally independent companies==. The law firm itself remains 100% owned by licensed lawyers, who handle only those tasks that require legal qualifications, such as providing legal opinions, representing clients, signing documents, and assuming legal responsibilities. The MSO management company can be controlled by non-lawyer founders, VCs, or technology companies, and it contains all assets that do not require a license, including the brand, proprietary AI systems, customer acquisition efforts, office space, administrative functions, and financial operations."
+    },
+    "ba778f497a177af65cf3a47af95b6838ca544e68d715d40fba06394095cdb623": {
+      "kind": "prose",
+      "source": "两家公司靠长期服务合同绑在一起。客户和持牌律所签约、付费，律所再以技术授权费、品牌使用费和管理服务费的名义付钱给 MSO。外部资本在法律上不拥有律所，却可以投资甚至并购握有技术和商业价值的 MSO。",
+      "context": "先看 MSO，资本怎样合法进入律所",
+      "translation": "The two companies are tied together through long-term service contracts. Clients sign agreements and make payments to the licensed law firms, which in turn pay the MSO fees in the form of technology licensing fees, brand usage fees, and management service fees. Although external capital does not legally own the law firms, it can still invest in or acquire the MSOs that possess technical and commercial value."
+    },
+    "950bb0dad9cba1c65680db114ca7de6d1c6c674312edd0c6f31c104258637a3f": {
+      "kind": "prose",
+      "source": "这套结构有红线。==purple|MSO 不能插手具体的法律判断==，管理费一般按公允市场价定，比如固定费用或成本加成，不能直接按律所营收抽成。保密义务、利益冲突审查和美国各州互不统一的监管细则依然有效，跨州扩张的合规成本很高。",
+      "context": "先看 MSO，资本怎样合法进入律所",
+      "translation": "This structure has certain constraints. ==purple|MSO cannot interfere in specific legal decisions==; management fees are generally set at fair market values, such as fixed fees or cost-plus approaches, and cannot be based on a percentage of the law firm’s revenue. Confidentiality obligations, conflict of interest checks, and the varying regulatory rules across U.S. states remain in effect, resulting in high compliance costs for firms expanding across states."
+    },
+    "5398beedf24385fd062105d6ea99fb97532d49213cdbd1f5f27d3e94c31d2ee6": {
+      "kind": "prose",
+      "source": "Crosby 是现成的例子。律所 Crosby Legal PLLC 签客户、承担执业责任，技术公司 Crosby Legal, Inc. 开发 agent、接受 VC 投资，两者之间签服务与许可协议，参照的是已关停的 Atrium 的做法（[Artificial Lawyer](https://www.artificiallawyer.com/2026/06/18/the-crosby-story-with-co-founder-ryan-daniels/)）。",
+      "context": "先看 MSO，资本怎样合法进入律所",
+      "translation": "Crosby is a ready-made example. The law firm Crosby Legal PLLC handles client relationships and assumes professional responsibilities, while the technology company Crosby Legal, Inc. develops the agents and attracts VC investment; the two parties enter into service and licensing agreements, following the approach used by the now-defunct Atrium ([Artificial Lawyer](https://www.artificiallawyer.com/2026/06/18/the-crosby-story-with-co-founder-ryan-daniels/))."
+    },
+    "872a91b9c69b9c3512bb28525f85b5c9afc8db818063e7de3b9e7fdeb452ea6a": {
+      "kind": "prose",
+      "source": "## 中美差距在规模，也在谁付钱",
+      "context": "",
+      "translation": "## The gap between China and the US lies in scale, as well as in who pays"
+    },
+    "68a705f95f7996a89004a3989f11a24de76d298a094185a708761260bd3d7398": {
+      "kind": "prose",
+      "source": "美国头部两家公司今年收入合计超过 6 亿美元，Harvey 的 ARR 超过 4 亿美元，Legora 超过 2 亿美元。这已经接近中国法律 AI 到 2030 年的预计全年产值，约 50.2 亿元人民币，合 7 亿美元左右（[艾瑞白皮书](https://pdf.dfcfw.com/pdf/H3_AP202611261832065636_1.pdf)）。中国没有一家创业公司公开 ARR，唯一有审计数据的华宇元典 2025 年营收 2,391 万元，亏损 1,289 万元（[华宇软件公告](http://static.cninfo.com.cn/finalpage/2026-11-13/1225671947.PDF)）。",
+      "context": "中美差距在规模，也在谁付钱",
+      "translation": "The top two companies in the U.S. generated combined revenues of over $600 million this year, with Harvey’s ARR exceeding $400 million and Legora’s exceeding $200 million. This figure is already close to China’s estimated annual output for AI under current laws by 2030, which is around 5.02 billion yuan, equivalent to approximately $700 million ([iResearch White Paper](https://pdf.dfcfw.com/pdf/H3_AP202611261832065636_1.pdf)). No Chinese startup has disclosed its ARR; the only one with audited data, Huayu Yuandian, had revenues of 23.91 million yuan in 2025 and a loss of 12.89 million yuan ([Huayu Software Announcement](http://static.cninfo.com.cn/finalpage/2026-11-13/1225671947.PDF))."
+    },
+    "77065b4e064431659f924fca3ae1d0ea59f64e21078cf713e033e8669acb8ace": {
+      "kind": "prose",
+      "source": "^[美国法律服务市场约 4,000 亿美元，全球 Legal AI 软件一年只有约 6.5 亿美元。中国律所端的法律科技只有 6.7 亿元，不到 Harvey 一家收入的四分之一。]",
+      "context": "中美差距在规模，也在谁付钱",
+      "translation": "^[The U.S. legal services market is worth around $400 billion, while the global Legal AI software market amounts to only about $650 million per year. In China, the amount spent on legal technology by law firms is 670 million yuan, which is less than one-fourth of Harvey’s annual revenue.]"
+    },
+    "441e0bd3b205a6f47a9b754c51d9c844a094af013f4d9fc9b188b2a1d35e3df6": {
+      "kind": "prose",
+      "source": "付钱的人也不一样。美国的 Legal AI 主要卖给律所和企业法务，由律所买来给律师用。中国法律科技（含 AI）的钱 58.7% 来自企业，29.0% 来自法院，律所只占 10.3%，个人占 2.1%（艾瑞，2026 年占比）。",
+      "context": "中美差距在规模，也在谁付钱",
+      "translation": "The parties who pay for these technologies are also different. In the U.S., Legal AI is mainly sold to law firms and corporate legal departments, where it is purchased by lawyers for use. In China, 58.7% of the funding for legal technology (including AI) comes from enterprises, 29.0% from courts, law firms account for only 10.3%, and individuals account for 2.1% (iResearch, 2026 figures)."
+    },
+    "dd89edf21650ec186a00a8b849690e5b962e3d420fa3dbdf49cb7ddb3828105c": {
+      "kind": "prose",
+      "source": "差距的根源是人工价格。美国律师按小时收费，2025 年费率又涨了 9.6%（[Global Legal Post](https://www.globallegalpost.com/news/us-firms-see-revenue-grow-in-2025-driven-by-rising-billing-rates-and-demand-study-1006740245)），AI 每省一小时都值钱。中国律师从 2016 年的 32.8 万人增加到 2025 年的 83 万人，企业常年法律顾问费在往下走（[虎嗅](https://www.huxiu.com/article/4869791.html)）。==red|人工便宜，AI 能省的钱就少。==",
+      "context": "中美差距在规模，也在谁付钱",
+      "translation": "The root cause of the gap lies in labor costs. American lawyers charge by the hour, with fees rising by 9.6% in 2025 ([Global Legal Post](https://www.globallegalpost.com/news/us-firms-see-revenue-grow-in-2025-driven-by-rising-billing-rates-and-demand-study-1006740245)), while AI saves money per hour saved. The number of lawyers in China increased from 328,000 in 2016 to 830,000 in 2025, and corporate legal advisory fees have been on the decline ([虎嗅](https://www.huxiu.com/article/4869791.html)). ==red|With cheaper labor, AI can save less money.=="
+    },
+    "bcf59b4c5fdee000b50bbef908183ae92a2f9a6105c2c71bd329e731cc2f739b": {
+      "kind": "prose",
+      "source": "中国传统律所也很难成为 Legal AI SaaS 的好客户。多数律所实行提成制，合伙人各自决策，没有统一的 IT 预算去买机构级 AI，面向律师个人的法律 AI 工具年费大约 300 到 700 元（[虎嗅](https://m.huxiu.com/article/4893572.html)）。国浩、观韬等头部律所已经出现机构级采购，说明客户在分层。中国 Legal AI 赚钱主要靠企业法务部门，增长最快的是金融机构的批量纠纷处置，AI 批量生成文书、推进调解和诉讼，按件或按回款收费，客户为结果付钱。",
+      "context": "中美差距在规模，也在谁付钱",
+      "translation": "Traditional Chinese law firms also find it difficult to become good customers for Legal AI SaaS services. Most law firms operate on a commission-based system, with partners making independent decisions; there is no unified IT budget available for purchasing enterprise-level AI solutions. The annual cost of legal AI tools designed for individual lawyers ranges from around 300 to 700 yuan ([Huxiu](https://m.huxiu.com/article/4893572.html)). Leading law firms such as Guohao and Guantao have already started making enterprise-level purchases, indicating that customers are being segmented into different groups. In China, Legal AI services primarily generate revenue from corporate legal departments, with the fastest growth coming from financial institutions that use AI to handle large volumes of disputes—AI is used to generate documents in bulk, facilitate mediation and litigation, and fees are charged on a per-case or per-payment basis, with customers paying for the results."
+    },
+    "f9767fac64fe8c187f3ec25c80f21f1dcc1b1105ebed646fc15e03fb0aa46053": {
+      "kind": "prose",
+      "source": "## 三方两价决定省下的钱归谁",
+      "context": "",
+      "translation": "## How the tripartite two-price agreement determines who gets the saved money"
+    },
+    "e9bbca8994f1e9d6a3e1c466a462e14755433ef44f154195163e6a38cdf9e187": {
+      "kind": "prose",
+      "source": "AI 让律所干一单活的成本下降。省下的钱流向哪里，由两道价格决定。",
+      "context": "三方两价决定省下的钱归谁",
+      "translation": "AI reduces the cost for law firms to handle a task. Where the savings go is determined by two factors related to pricing."
+    },
+    "670913dfafda31461a6e8acfcf715374a8580a9b7bb0bedbf061f811d2dcf633": {
+      "kind": "fenced",
+      "source": "客户 → 付律师费（价格一）→ 律所 → 付工具费（价格二）→ Legal AI 公司",
+      "context": "三方两价决定省下的钱归谁",
+      "translation": "Client → Pays attorney fees (Price 1) → Law firm → Pays tool fees (Price 2) → Legal AI company"
+    },
+    "5710a6e53acc3fc4cdc89852efaf3fdfc9725d7a583e20d793f042c25102ce7e": {
+      "kind": "prose",
+      "source": "价格一是客户付给律所的钱。按小时收费时，律所少干几小时就少收几小时，省下的钱归客户。按件或按结果收费时，价格不变、成本下降，省下的钱归律所。",
+      "context": "三方两价决定省下的钱归谁",
+      "translation": "The first component of the price is the amount paid by the client to the law firm. When charged on an hourly basis, if the firm works fewer hours, it charges less, and the savings go to the client. When charged per task or based on results, the price remains unchanged while costs decrease, and the savings go to the law firm."
+    },
+    "1ec127fc25f01860cebd8c6a0a46ad907bfebd1626cdd26179b9405a38a82e04": {
+      "kind": "prose",
+      "source": "价格二是律所付给工具公司的钱。按席位收费，工具公司只拿固定费用，按小时收费的律所还会压价，收入有上限。按用量或按结果收费，工具公司才能分到省下的钱。==red|所以工具公司最好的客户是按结果收费的律所，或者干脆自己按结果定价。==后面看每一层、每一类公司，都会回到这两道价格。",
+      "context": "三方两价决定省下的钱归谁",
+      "translation": "The second cost is the amount paid by law firms to tool companies. Fees are charged based on seats, with tool companies receiving only a fixed fee; law firms that charge by hour may also reduce prices, resulting in an upper limit on income. Only when fees are charged based on usage or outcomes can tool companies receive a share of the savings. ==red|Therefore, the best clients for tool companies are law firms that charge by outcome, or those that set their own prices based on outcomes.== As we examine each level and type of company, we will keep returning to these two pricing models."
+    },
+    "4439107becfeb61eb43595480257194b8ecea096d2e4dc29094edc143b37f3f3": {
+      "kind": "prose",
+      "source": "## 五层价值链",
+      "context": "",
+      "translation": "## Five-Level Value Chain"
+    },
+    "4fbd21a337e74bb3f398a8da6733c34e84411c92f105d4cdef06a1faede4d137": {
+      "kind": "prose",
+      "source": "我把行业拆成五层，从公共知识到签字担责。",
+      "context": "五层价值链",
+      "translation": "I divide the industry into five layers, from public knowledge to signed accountability."
+    },
+    "0d50f2a3fdc5379b4090bec2e8b44188a49ab97b7529984d66c33b741f8a8444": {
+      "kind": "prose",
+      "source": "内容层和记录系统最容易混。内容层是公共知识，回答法律怎么规定，所有律所买到的都一样。记录系统是律所私有的，装的是这个客户的这份合同，受保密义务约束。AI 处理一单具体的活两样都要用，查法规靠内容层，读客户材料靠记录系统。当下的交付质量取决于 Harness 做得好不好，以及律所内部的记录系统是否完整、准确。",
+      "context": "五层价值链",
+      "translation": "The content layer and the record system are the easiest to confuse. The content layer consists of public knowledge that answers questions about what the law stipulates, and it is the same for all law firms. The record system, on the other hand, is proprietary to each law firm; it contains the contracts related to specific clients and is subject to confidentiality obligations. AI uses both of these elements when handling a particular case — the content layer for checking regulations, and the record system for reviewing client materials. The quality of delivery today depends on how well Harness is utilized, as well as whether the law firm’s internal record system is complete and accurate."
+    },
+    "48b9642f68e973eaa85ec1f1cbded09c60e7cfda1b05fa45c24b92020ea88e1b": {
+      "kind": "prose",
+      "source": "^[但是记录系统里有大量文件和记录，不代表相关的经验被存下来了。]",
+      "context": "五层价值链",
+      "translation": "^[However, the presence of a large number of files and records in the system does not mean that the relevant experience has been preserved.]"
+    },
+    "54a0a14aad675ff518e5bcf6f49e607dc69eb7291765defe9082782d4e094a5c": {
+      "kind": "prose",
+      "source": "整个分析有两个前提。法律责任由签字的律师和律所承担，AI 只能辅助，最终交付必须经过持牌律所。美国外部资本可以通过 Arizona ABS 或 MSO 进入律所，中国暂时不行。",
+      "context": "五层价值链",
+      "translation": "There are two premises underlying this analysis. Legal responsibility lies with the signing lawyers and law firms; AI can only serve as an aid, and the final deliverables must go through licensed law firms. External capital from the United States can enter law firms via Arizona ABS or MSO, but this is not currently possible for China."
+    },
+    "61fa213c715b01d37fe0b2da5660e99376f6b3d31440016655c91c1f6241a950": {
+      "kind": "prose",
+      "source": "^[这个取决于 Legal AI 公司除了卖工具和服务费之外，能不能赚到法律服务本身的钱。]",
+      "context": "五层价值链",
+      "translation": "^[This depends on whether Legal AI can earn money from legal services themselves, in addition to selling tools and charging service fees.]"
+    },
+    "7cda1c62e115443948369ea83ab9afe249019ff3015e41a2e96c1bbf6633c1a3": {
+      "kind": "prose",
+      "source": "## 护城河的标准是知识捕获",
+      "context": "",
+      "translation": "## The standard for a moat is knowledge capture"
+    },
+    "a9e3692ef0d772a93d5e2b61e9909ec060e8cc83e878a9e7cd62f6044f53af7b": {
+      "kind": "prose",
+      "source": "模型能力在商品化，公共法源人人可买。稀缺、别人买不到的，是律师处理具体事项时的判断，这一条该不该改、让到哪一步、哪类证据能多赔。这些经验大多在律师脑子里，没有写进文件。==red|谁能把律师的隐性经验变成机器可以调用的知识，谁才有技术上的差异化。==只改进 Harness，只能在体验和流程上领先，构不成强护城河。",
+      "context": "护城河的标准是知识捕获",
+      "translation": "Model capabilities are being commercialized, and public legal resources are available to everyone. What is scarce and unavailable to others are lawyers’ judgments when handling specific cases — such as whether a certain rule should be changed, to what extent, and which types of evidence can lead to higher compensation. Most of this experience resides in lawyers’ minds and is not documented in writing. ==red|Only those who can transform lawyers’ implicit experience into knowledge that machines can access will achieve technological differentiation.== Improving only the Harness may offer advantages in terms of user experience and processes, but it does not constitute a strong competitive advantage."
+    },
+    "d94c76ab3a616a8f8cccf3a405771e6a26c6ece3f7c1b83211034bb34ba4a0c9": {
+      "kind": "prose",
+      "source": "知识捕获需要三个条件，环环相扣。",
+      "context": "护城河的标准是知识捕获",
+      "translation": "Knowledge capture requires three interrelated conditions."
+    },
+    "37e79ec39e0e3c2a2c1e9cb77467bb058870541e71a58125fc8e5b04c962b7a1": {
+      "kind": "prose",
+      "source": "1. **带结果标签的私有数据是原料。** 权威法源之外，还要知道合同最后谈成什么样、案子赔了多少、专利有没有授权。没有结果，就判断不了哪种做法更好。\n2. **知识管理负责加工。** 把律师的修改、理由、偏好和谈判立场整理成 playbook、skills、知识图谱或评测集，让机器能检索、能复用。\n3. **数据飞轮带来复利。** 产品在真实工作里被使用，律师纠正，纠正被沉淀下来，下一单更准、律师花的时间更少，成本降下来又能接更多业务。",
+      "context": "护城河的标准是知识捕获",
+      "translation": "1. **Private data labeled with outcomes serves as the raw material.** In addition to authoritative legal sources, it is also necessary to know how contracts are ultimately finalized, how much compensation is awarded in cases, and whether patents have been granted. Without such outcomes, it is impossible to determine which approach is better.\n2. **Knowledge management handles the processing.** Lawyers’ revisions, rationale, preferences, and negotiation positions are organized into playbooks, skills frameworks, knowledge graphs, or evaluation sets, enabling machines to retrieve and reuse this information.\n3. **The data feedback loop creates compounding benefits.** As products are used in actual work, lawyers make corrections, and these corrections are stored for future reference. This leads to more accurate handling of subsequent cases, reduces the time lawyers spend, lowers costs, and allows them to take on more clients."
+    },
+    "57d3291b9730aa2a8433a4168622b30f510a31911c38543308c1567235a59946": {
+      "kind": "prose",
+      "source": "飞轮要一直转下去，还得留住客户，持续迭代使用体验和模型能力，并拿住客户的信任。飞轮的价值也有高低，==brown|标准化的批量案件也能积累数据，最稀缺的是疑难案件和资深律师的处理轨迹==。",
+      "context": "护城河的标准是知识捕获",
+      "translation": "For the flywheel to keep spinning, it’s necessary to retain clients, continuously improve the user experience and model capabilities, and earn their trust. The value of the flywheel varies; ==brown|Standardized batch cases can also help accumulate data, but what’s most scarce are complex cases and the handling approaches of experienced lawyers==."
+    },
+    "ebf3f7b49a8697ba74ef12bf1eaeee77a7ab6d393e6139962f45f95bc889db75": {
+      "kind": "prose",
+      "source": "## 每层谁在收钱，能守住多少",
+      "context": "",
+      "translation": "## Who is collecting money at each level, and how much can they hold onto"
+    },
+    "ed874e5a6ef9cf6bb45b7bc898edce32b6795987fcb2ba7e7d40fb43d3a6fa2c": {
+      "kind": "prose",
+      "source": "2026 年各层都在往邻层伸手。模型厂商用 skill、plugin、connector 往 Harness 推。记录系统也在往 Harness 推，Relativity 把平台改名为 Relativity aiR，Everlaw 把自己定位成证据层。Harvey 和 Legora 反过来用 Vault、Portal 往记录层走，Harvey 还用自有模型 Tenet 往模型层走。被几方同时挤压的是 Harness 层。",
+      "context": "每层谁在收钱，能守住多少",
+      "translation": "By 2026, each layer will be reaching out to adjacent layers. Model vendors are pushing skills, plugins, and connectors toward Harness. Recording systems are also moving toward Harness; Relativity has renamed its platform Relativity aiR, while Everlaw positions itself as the evidence layer. Harvey and Legora, on the other hand, are using Vault and Portal to move toward the recording layer, with Harvey additionally using its own model, Tenet, to reach the model layer. It is the Harness layer that is under pressure from multiple parties at once."
+    },
+    "38aceabe7b78e09cb5ae16596074786273823b0d85de698a7b7fa0e8b19372d5": {
+      "kind": "prose",
+      "source": "服务层是唯一要签字担责的层。2026 年新增资本在这里最集中，AI 原生律所融资合计约 3 亿美元，PE 做的 MSO 交易也在增多，但金额仍不及 Harvey、Legora 两家合计的 11 亿美元。进入服务层要先解决牌照、ABS 或 MSO 结构和保险，其他层的公司扩张时都没有跨进来。",
+      "context": "每层谁在收钱，能守住多少",
+      "translation": "The service layer is the only one that needs to sign off and take responsibility. The most significant new capital inflows in 2026 will be directed here; AI-focused law firms raised a total of around $300 million in funding, and there are also increasing numbers of MSO transactions carried out by PE firms, though these amounts still fall short of the combined $1.1 billion raised by Harvey and Legora. To enter the service layer, one must first address issues related to licenses, ABS or MSO structures, and insurance; companies in other layers have not expanded into this area."
+    },
+    "2e7f0340873cfe517b387168dfce3db1be26552c00193019cce3ec640894e226": {
+      "kind": "prose",
+      "source": "^[AI 原生律所本质上属于服务层，但它把 Harness、内部知识管理和记录系统深度整合进自己的法律服务流程，交付的是法律服务结果。]",
+      "context": "每层谁在收钱，能守住多少",
+      "translation": "^[AI-native law firms essentially belong to the service layer, but they integrate Harness, internal knowledge management, and record-keeping systems deeply into their legal service processes, delivering legal service outcomes.]"
+    },
+    "e478ae09f5b40baff8135fe2c9d2b70cb1584f7173054b27422486ea009debab": {
+      "kind": "prose",
+      "source": "独立基准上，法律专用配置并不比顶级通用模型强。在 Vals Legal Research Bench 公开集上，Astra for Law 6.2 得 53.85%，通用的 Claude Opus 5 得 55.29%（[OrcaRouter](https://www.orcarouter.ai/blog/astra-for-law-6-2-legal-intelligence)）。检索、起草这类一个人就能做完的任务，溢价正在被模型厂商拿走，一线律师也常抱怨 Harvey、Legora 的文风不如直接用 Claude。成本同样受上游限制。据报道，Harvey 的 agent token 消耗半年涨了 14 倍，毛利率一度为负，之后转向基于 Kimi K3 的自有模型 Tenet（[Beri](https://www.beri.net/article/harvey-negative-gross-margin-open-weight-pivot-agentic-ai-seat-pricing-renewal)）。",
+      "context": "每层谁在收钱，能守住多少",
+      "translation": "On an independent basis, legally specialized configurations are not superior to top-tier general-purpose models. On the Vals Legal Research Bench dataset, Astra for Law 6.2 achieved 53.85%, while the general-purpose Claude Opus 5 scored 55.29% ([OrcaRouter](https://www.orcarouter.ai/blog/astra-for-law-6-2-legal-intelligence)). For tasks such as research and drafting that can be completed by a single person, the premium is being taken by model manufacturers, and senior lawyers often complain that the writing style of Harvey and Legora is not as good as using Claude directly. Costs are also constrained by upstream factors. Reports indicate that Harvey’s agent token usage increased by 14 times in just half a year, resulting in a negative gross margin; subsequently, the company shifted to its own model, Tenet, which is based on Kimi K3 ([Beri](https://www.beri.net/article/harvey-negative-gross-margin-open-weight-pivot-agentic-ai-seat-pricing-renewal))."
+    },
+    "2fcbf5480680c8a95c51fc020f2e427bca55e8e7e22d816b241b8237645cc2d6": {
+      "kind": "prose",
+      "source": "^[说明 Harness 那一层的技术壁垒不够硬，无法证明它在法律问题上比通用模型更聪明。]",
+      "context": "每层谁在收钱，能守住多少",
+      "translation": "^[This indicates that the technical barriers of the Harness layer are not strong enough to prove that it is more advantageous than generic models from a legal perspective.]"
+    },
+    "de992f97987538e5e57cd554496b6df16212d2518fdfe4e5a3e4013b3731e58f": {
+      "kind": "prose",
+      "source": "有三类团队任务仍然留在 Harness 层，它们靠的是组织层面的基础设施，跟模型强弱关系不大。",
+      "context": "每层谁在收钱，能守住多少",
+      "translation": "There are three types of team tasks that remain at the Harness layer; they rely on organizational-level infrastructure and are not closely related to the strength of the models."
+    },
+    "4a38e8f28e3dd7e09de435f9f30dd142ddb399ccdb9f1c44b0122d875e86f921": {
+      "kind": "prose",
+      "source": "- 批量表格化尽调，几百份合同用同一个问题过一遍，结果整理成一张表。\n- 按事项组织的权限管理。\n- 多模型切换。大所常同时代理互为竞争对手的 AI 公司，客户可能禁止数据流经某一家的模型，绑定单一模型厂商的产品做不到。",
+      "context": "每层谁在收钱，能守住多少",
+      "translation": "- Batch table-based due diligence: Hundreds of contracts are reviewed using the same set of questions, with the results compiled into a single table.  \n- Permission management organized by task.  \n- Multiple model switching. Large firms often represent competing AI companies simultaneously, and clients may prohibit data from flowing through a particular company’s model, which is not possible with products tied to a single model vendor."
+    },
+    "621c83fe50bea4fb14a7e291f68dd33a37b7da10c2280ebe87546ef8e15e1c39": {
+      "kind": "prose",
+      "source": "按知识捕获的标准看，各层潜力差别很大。",
+      "context": "每层谁在收钱，能守住多少",
+      "translation": "According to the standards for knowledge acquisition, the potential of each layer varies greatly."
+    },
+    "17dd2f63f5f386362de29ee170d9b1b1724c50f83cab71b2ec20d8ba8aac9bfa": {
+      "kind": "prose",
+      "source": "- **内容与数据**握有几十年的专家标注，但那是人人可买的公共知识。AI 打包进订阅后增长加快，Thomson Reuters 法律板块有机增长 9%，LexisNexis 称迎来史上最快增长，它们也是收购 AI 产品的主要买家，Thomson Reuters 2023 年以 6.5 亿美元收购了 Casetext。\n- **模型厂商**在法律上的收入很少，要的是律师的入口。Astra for Law 通过 FDE 和律所合作，有机会接触律所的经验。\n- **Harness** 坐在律师的工作流里，看得到律师的修改和纠正，有条件做知识捕获，但目前留住客户靠的是协作、权限和多模型。其中垂直 Legal AI 离结果最近，飞轮最有可能转起来，限制是单一业务线的天花板。\n- **记录系统**握有私有数据和权限链，客户换系统的成本最高。文件堆满不等于经验被存下来，知识管理决定它能不能做大。\n- **服务层**天花板最高，也最有可能把律师的经验迭代进流程，但单件经济只在低复杂度业务跑通，还受牌照、保险和监管约束。",
+      "context": "每层谁在收钱，能守住多少",
+      "translation": "- **Content and Data**: Experts with decades of experience provide annotations, but this is public knowledge that anyone can acquire. The growth rate accelerates once AI is integrated into subscription services; Thomson Reuters’ legal division saw a 9% organic growth, while LexisNexis reported the fastest growth in its history. These companies are also major buyers of AI products — Thomson Reuters acquired Casetext for $650 million in 2023.  \n- **Model Providers**: They generate little revenue from legal services; instead, they aim to gain access to lawyers. Astra for Law collaborates with law firms through FDE, allowing it to gain exposure to their expertise.  \n- **Harness**: Integrated into lawyers’ workflows, it enables monitoring of their edits and corrections, providing the conditions for knowledge capture. However, it currently retains clients through collaboration, permissions, and multiple models. Among them, vertical Legal AI is closest to delivering results, making it most likely to achieve sustained growth, though it is limited by the constraints of a single business line.  \n- **Record-Keeping Systems**: These systems hold private data and permission chains, resulting in the highest cost for clients to switch systems. Having piles of documents does not mean that expertise is preserved — knowledge management determines whether such systems can scale up.  \n- **Service Layer**: This layer has the highest potential for integrating lawyers’ expertise into processes. However, the low-cost-per-task model only works for low-complexity tasks, and it is also subject to licensing, insurance, and regulatory constraints."
+    },
+    "d9912c7ab8ed43510baa233a271409d00cec7c8bbf04fc931e1b8e5682f68642": {
+      "kind": "prose",
+      "source": "## 美国的六类玩家",
+      "context": "",
+      "translation": "## The Six Types of Players in the United States"
+    },
+    "c20ab0685d17c672771f5a8c0aebf48f3d5c78cd1935744d73f8f1f7141925f1": {
+      "kind": "prose",
+      "source": "大多数州遵循 ABA Model Rule 5.4，限制非律师持有律所股权、分享律师费。外部资本进入有两条路。Arizona ABS 允许直接成为律所股东，截至 2026 年 4 月已批准超过 150 家，KPMG Law US 就是这样开业的（[Washington Times](https://www.washingtontimes.com/news/2026/apr/27/arizona-model-allowing-non-lawyers-law-firms-shakes-legal-profession/)）。更主流的是投资律所背后的 MSO，Holland & Knight 一家律所 2026 年前 9 个月就经手了 35 单（[NYSBA](https://nysba.org/?p=309757)）。反方向上，Illinois、Colorado 已经立法收紧，MSO 也还没经过法院检验（[Yale Law Journal](https://yalelawjournal.org/index.php/forum/private-equitys-law-firm-workaround-msos-rule-54-and-the-governance-gap)）。",
+      "context": "美国的六类玩家",
+      "translation": "Most states follow ABA Model Rule 5.4, which restricts non-lawyers from holding equity in law firms or sharing in attorney fees. There are two ways for external capital to enter this sector. Arizona’s ABS framework allows individuals to become direct shareholders of law firms; as of April 2026, more than 150 such firms have been approved, and KPMG Law US was established in this manner ([Washington Times](https://www.washingtontimes.com/news/2026/apr/27/arizona-model-allowing-non-lawyers-law-firms-shakes-legal-profession/)). A more common approach is to invest in the MSOs that back law firms — Holland & Knight handled 35 such deals in the first nine months of 2026 alone ([NYSBA](https://nysba.org/?p=309757)). On the other hand, Illinois and Colorado have enacted laws to tighten regulations, and MSOs have yet to undergo judicial scrutiny ([Yale Law Journal](https://yalelawjournal.org/index.php/forum/private-equitys-law-firm-workaround-msos-rule-54-and-the-governance-gap))."
+    },
+    "0740d2d1dae991ef584655d2ac9c8dc2987bdbdf57080a1f08578f4f02e596a3": {
+      "kind": "prose",
+      "source": "EvenUp 服务人身伤害领域的原告律所，从病历和账单自动生成索赔函、估算赔偿额，服务 2,000 多家律所，估值超过 20 亿美元（[Dealroom](https://app.dealroom.co/news/feed/evenup-raises-385m-valued-over-2b)）。原告律所按赔偿比例收费，EvenUp 帮客户把赔偿额做高，就直接提高了客户收入，客户愿意为结果付钱，这是价格二里最好的位置。Solve Intelligence 做专利撰写和审查答复，Sacra 估计它的 ARR 一年里从约 100 万美元涨到约 1,200 万美元，已经盈利（[Sacra](https://sacra.com/c/solve-intelligence)）。",
+      "context": "美国的六类玩家",
+      "translation": "EvenUp is a law firm that assists plaintiffs in personal injury cases; it automatically generates claim letters and estimates compensation amounts based on medical records and bills. It serves over 2,000 law firms, with an estimated valuation of more than $2 billion ([Dealroom](https://app.dealroom.co/news/feed/evenup-raises-385m-valued-over-2b)). Law firms charge fees based on the percentage of compensation obtained, and by helping clients secure higher amounts of compensation, EvenUp increases their income. Since clients are willing to pay for better outcomes, this represents an optimal position in terms of pricing. Solve Intelligence handles patent drafting and responses to examination requests. Sacra estimates that its annual recurring revenue has risen from around $1 million to about $12 million, and the company is already profitable ([Sacra](https://sacra.com/c/solve-intelligence))."
+    },
+    "6b8d5d0ad3ed018b742fb44ed4df2170354061882e7ada92d9800be9671506a0": {
+      "kind": "prose",
+      "source": "^[相当于满足律师对于部分流程的特定需求。]",
+      "context": "美国的六类玩家",
+      "translation": "^[It is equivalent to meeting the lawyer’s specific requirements for certain procedures.]"
+    },
+    "d88d2ab08f425b14863a10ab5d8536496d260f1b2e921a3aba10a24117a5d6f8": {
+      "kind": "prose",
+      "source": "## AI 原生律所的账算得过来吗",
+      "context": "",
+      "translation": "## Is the accounting of AI-native law firms sound?"
+    },
+    "89c72c7b1000c9833836bba1bf822525bb04581e5ca7be2da30ab238e1e57d6d": {
+      "kind": "prose",
+      "source": "==brown|标准化业务和单边申报已经跑通单件经济，复杂商事谈判还没有，续约率没有一家公开。==",
+      "context": "AI 原生律所的账算得过来吗",
+      "translation": "==brown|Standardized services and unilateral filings have achieved a viable economics model per case, but complex business negotiations have not; no firm has disclosed its renewal rate.=="
+    },
+    "41de6b8faf6c02977be226c4888f6ded7aa399f4de104457e7187cf48ec339a7": {
+      "kind": "prose",
+      "source": "能省多少律师时间，取决于对面有没有讨价还价的对手。Manifest 的企业移民申请从 20 到 30 小时降到 20 分钟（CEO 播客，[First Round](https://review.firstround.com/podcast/why-the-ai-race-is-becoming-a-brand-race-dan-mishin-founder-ceo-of-manifest-os/)），Fearn 的专利申请从 30 到 40 小时降到最短 30 分钟（[GlobeNewswire](https://www.globenewswire.com/news-release/2026/09/23/3367529/0/en/ai-native-patent-firm-fearn-launches-to-take-on-the-billable-hour-in-a-14b-market.html)），单边申报大致降到原来的 1% 到 5%。商业合同要跟对方来回谈，降幅小得多。Crosby 在 30 份合同的受控试验里，把 NDA 审阅从 17.9 分钟压到 4.7 分钟，MSA 从 91 分钟压到 18 分钟，起点已经是 AI 辅助后的时间（[Crosby 博客](https://crosby.ai/blog/how-we-do-evals-at-crosby)）。General Legal 的 MSA 全流程含谈判，从 8 到 10 小时降到 2.2 小时（[Artificial Lawyer](https://www.artificiallawyer.com/2026/03/31/how-do-ai-native-law-firms-work/)）。",
+      "context": "AI 原生律所的账算得过来吗",
+      "translation": "The amount of time lawyers can save depends on whether there is a negotiating opponent on the other side. Manifest’s corporate immigration applications have been reduced from 20 to 30 hours to just 20 minutes (CEO Podcast, [First Round](https://review.firstround.com/podcast/why-the-ai-race-is-becoming-a-brand-race-dan-mishin-founder-ceo-of-manifest-os/)), while Fearn’s patent applications have been cut from 30 to 40 hours to as little as 30 minutes ([GlobeNewswire](https://www.globenewswire.com/news-release/2026/09/23/3367529/0/en/ai-native-patent-firm-fearn-launches-to-take-on-the-billable-hour-in-a-14b-market.html)). The time required for unilateral filings has been reduced by roughly 1% to 5% of the original amount. For business contracts, which require back-and-forth negotiations with the other party, the reduction is much smaller. In a controlled trial involving 30 contracts, Crosby reduced the time needed for NDA reviews from 17.9 minutes to 4.7 minutes, and MSA reviews from 91 minutes to 18 minutes — with those figures already reflecting times aided by AI ([Crosby Blog](https://crosby.ai/blog/how-we-do-evals-at-crosby)). For General Legal matters, the entire MSA process, including negotiations, was reduced from 8 to 10 hours to 2.2 hours ([Artificial Lawyer](https://www.artificiallawyer.com/2026/03/31/how-do-ai-native-law-firms-work/))."
+    },
+    "97519f17a2b19c90ad6fd173e166f11c7868f3852e4c29e8a22571c7d4cd0887": {
+      "kind": "prose",
+      "source": "固定收费下，省下的钱归律所，多轮拉锯的亏损也归律所。价格锚已经形成，审 NDA 约 250 美元，审标准合同约 500 美元，全流程谈判约 1,000 美元（[AI Native Map](https://ainativemap.com/flat-fee-startup-lawyers/)）。有业务口径的利润率只有 General Legal 一家，约 40% 到 50%。Eudia、Fearn 自称 80% 以上，未经审计，Fearn 上线三个月就提价，还取消了未获授权退款的保证。Crosby 的 CEO 也承认，有单子因为低估复杂度而亏本。",
+      "context": "AI 原生律所的账算得过来吗",
+      "translation": "Under a fixed-fee model, the money saved goes to the law firm, as do the losses incurred from multiple rounds of negotiation. A price benchmark has been established: reviewing an NDA costs around $250, reviewing a standard contract costs about $500, and handling the entire negotiation process costs around $1,000 ([AI Native Map](https://ainativemap.com/flat-fee-startup-lawyers/)). The only firm that provides a specific profit margin is General Legal, at around 40% to 50%. Eudia and Fearn claim profits of over 80%, though these figures are not audited; Fearn raised its prices just three months after launching and also removed the guarantee of unauthorized refunds. Crosby’s CEO also admitted that some cases resulted in losses due to an underestimation of their complexity."
+    },
+    "5cf92d20c7e9f6c7503cea1ebdaaaaf323d64ffb76f79231c1ebb17e2515b00e": {
+      "kind": "prose",
+      "source": "责任开始由保险兜底。Crosby 2026 年 11 月买到 500 万美元的 AI agent 责任险，由劳合社承保人 Testudo 出单，之后约 20% 的律师助理类任务取消了律师审核，每天省约 36 个律师小时。agent 与律师的配比现在是 1 比 1，目标是年底做到 15 比 1（[Crosby 博客](https://crosby.ai/blog/ai-agent-insurance)）。争议点在于，决定 AI 什么时候需要人工介入的变成了承保人，律协没有参与。",
+      "context": "AI 原生律所的账算得过来吗",
+      "translation": "Insurance takes over as the liability coverage. Crosby purchased $5 million in AI agent liability insurance in November 2026, issued by Testudo, a Lloyd’s underwriter; as a result, about 20% of lawyer-assistant tasks no longer require legal review, saving roughly 36 lawyer hours per day. The current ratio of agents to lawyers is 1 to 1, with the goal of reaching 15 to 1 by the end of the year ([Crosby Blog](https://crosby.ai/blog/ai-agent-insurance)). The issue at hand is that it is now the underwriter who decides when human intervention is needed for AI, with legal associations not being involved in this decision-making process."
+    },
+    "c6f79d2f28a79a61888087dff9f0fbba742ae386540ce350524cd760e261e508": {
+      "kind": "prose",
+      "source": "## Harvey 和 Legora 赢在多人协作",
+      "context": "",
+      "translation": "## Harvey and Legora Win in Multiplayer Collaboration"
+    },
+    "e107a7340c30c96661b82e2e056d75f57accd11ea8df379de4eb0d99828955f3": {
+      "kind": "prose",
+      "source": "Legora 底层就是 Claude，两家和模型厂商的区别落在两件事上。一是工作围绕一个事项组织，还是围绕一个人组织。二是律所的数据和权限归谁管。==red|对单个律师、小所和企业法务的通用工作，模型厂商的产品已经够用，而且便宜得多。需要多人协作、权限隔离和客户共享的大所事项，Harvey、Legora 仍有明显优势。==这也是 Legora 把企业法务做到新业务四成以上、Harvey 继续往记录层延伸的原因。",
+      "context": "Harvey 和 Legora 赢在多人协作",
+      "translation": "Legora is built on Claude, and the difference between the two companies and model providers lies in two aspects. First, whether work is organized around a specific task or around an individual. Second, who has control over the data and permissions in law firms. ==red|For general tasks involving individual lawyers, small firms, and corporate legal departments, the products of model providers are sufficient and much cheaper. For larger firm projects that require teamwork, separate permissions, and client sharing, Harvey and Legora still have clear advantages.== This is also why Legora accounts for over 40% of its new business in corporate legal services, while Harvey continues to expand into the documentation area."
+    },
+    "acacc6f72553e9bf9bad86ec85078f14cd46ccd7e3f12fb8144702fe1b3716a0": {
+      "kind": "prose",
+      "source": "四家之间既是供应关系也是竞争关系。OpenAI 明确说 Harvey、Legora 会作为 API 客户在 Astra for Law 上开发（[LawSites](https://lawnext.com/2026/09/openai-releases-astra-for-law-a-gpt-6-model-configured-for-legal-work.html)）。Legora 的助手、文档审阅和工作流都跑在 Claude 上（[Anthropic](https://www.anthropic.com/customers/legora)）。Harvey 是多模型平台，本身又是 Claude for Legal 的连接器之一，2026 年 8 月还发布了基于开源权重 Kimi K3 后训练的 Tenet，降低对单一模型厂商的依赖。",
+      "context": "Harvey 和 Legora 赢在多人协作",
+      "translation": "The four companies exist in both a supply relationship and a competitive one. OpenAI has explicitly stated that Harvey and Legora will develop applications on Astra for Law as API clients ([LawSites](https://lawnext.com/2026/09/openai-releases-astra-for-law-a-gpt-6-model-configured-for-legal-work.html)). Legora’s assistants, document reviews, and workflows are all run on Claude ([Anthropic](https://www.anthropic.com/customers/legora)). Harvey is a multi-model platform and also one of the connectors for Claude for Legal; in August 2026, it released Tenet, which was trained using the open-source weights of Kimi K3, thereby reducing reliance on any single model provider."
+    },
+    "722a7f74a9459c9fb7bca00c2a2148790c91965f7e159d94f2d563a43415796c": {
+      "kind": "prose",
+      "source": "大所采购买的是批量尽调和按事项组织的协作空间。Addleshaw Goddard 选 Harvey 的理由就是 matter spaces，Fieldfisher 试点 6 周后选了 Legora（[Artificial Lawyer](https://www.artificiallawyer.com/2026/11/09/addleshaw-goddard-picks-harvey-fieldfisher-opts-for-legora/)）。一线律师对起草文风、精细比对和引注准确性的评价偏负面。有律师用 Harvey 查一份 350 页融资协议的定义术语，漏掉了专用比对工具查出的约 30 处错误（[r/uklaw](https://www.reddit.com/r/uklaw/comments/1s7o4v6/ai_will_take_your_job_as_an_associate_okay_great/)）。Macfarlanes、Skadden、Hogan Lovells 等律所同时买两家来压续约价，Freshfields 则绕开两家，直接与 Anthropic 签了覆盖 5,700 人的多年期协议。",
+      "context": "Harvey 和 Legora 赢在多人协作",
+      "translation": "Large firms purchase collaborative platforms that offer bulk document review and organization by matter. Addleshaw Goddard chose Harvey due to its matter spaces, while Fieldfisher selected Legora after a 6-week trial ([Artificial Lawyer](https://www.artificiallawyer.com/2026/11/09/addleshaw-goddard-picks-harvey-fieldfisher-opts-for-legora/)). Frontline lawyers have generally negative opinions regarding the drafting style, precise comparison capabilities, and accuracy of citations. One lawyer used Harvey to review the definition terms in a 350-page financing agreement and missed around 30 errors that would have been detected by specialized comparison tools ([r/uklaw](https://www.reddit.com/r/uklaw/comments/1s7o4v6/ai_will_take_your_job_as_an_associate_okay_great/)). Firms such as Macfarlanes, Skadden, and Hogan Lovells purchased both platforms to negotiate lower renewal costs, whereas Freshfields bypassed them altogether and signed a multi-year agreement with Anthropic covering 5,700 people."
+    },
+    "8814291fd80c550bd2038abe2514f72f6d2ab2e1f32da6ecbeb13eacaa0be53b": {
+      "kind": "prose",
+      "source": "ILTA 2026 年 9 月调查了 500 多家律所。Claude 和 CoCounsel 的采用率各 44%，Harvey 43%，700 人以上大所里 Harvey 达到 84%，Legora 16%，大所里 47%（[LawSites](https://www.lawnext.com/2026/09/which-ai-product-is-most-popular-among-law-firms-findings-of-iltas-tech-survey-may-surprise-you.html)）。这组产品级数字来自媒体对完整报告的报道，ILTA 官方执行摘要只确认了 94% 的律所在用或探索生成式 AI。",
+      "context": "Harvey 和 Legora 赢在多人协作",
+      "translation": "ILTA’s survey in September 2026 covered more than 500 law firms. Claude and CoCounsel had an adoption rate of 44% each, while Harvey had a rate of 43%. Among large firms with 700 or more employees, Harvey’s adoption rate reached 84%, compared to 16% for Legora; overall, 47% of large firms were using or exploring generative AI ([LawSites](https://www.lawnext.com/2026/09/which-ai-product-is-most-popular-among-law-firms-findings-of-iltas-tech-survey-may-surprise-you.html)). These product-level figures come from media reports on the full report, while ILTA’s official executive summary only confirmed that 94% of law firms were using or exploring generative AI."
+    },
+    "02ed31aadf24fce025a5eaa181885f5ab673b553cdcfef992df766990550b5ed": {
+      "kind": "prose",
+      "source": "## 瓶颈落在不同的层",
+      "context": "",
+      "translation": "## The bottleneck lies at different levels"
+    },
+    "22d1e3856b9ab6e106b13ada9ec3559b1e29039593912aa918455733781acd61": {
+      "kind": "prose",
+      "source": "==red|Harness 层主要受计费方式、数据锁定和大所自建挤压，服务层主要受所有权、保险和单位经济约束。==准确性是每一层都绕不开的约束。",
+      "context": "瓶颈落在不同的层",
+      "translation": "==red|The Harness layer is primarily constrained by billing methods, data locking, and pressure from large organizations building their own solutions, while the service layer is mainly limited by ownership issues, insurance requirements, and unit economic constraints.== Accuracy is a constraint that all layers must address."
+    },
+    "483a328e843969fc55c01256c118dc3367f427a38542c096f00254294fd71289": {
+      "kind": "prose",
+      "source": "Harness 层第一个问题是按小时计费拖住了变现。小所和独立律师有 71% 到 75% 在用 AI，只有约三分之一收入增长，86% 的独立律师和 78% 的小所用了 AI 也没调价（[ABA](https://www.americanbar.org/groups/law_practice/resources/law-technology-today/2026/closing-the-ai-revenue-gap-at-solo-small-firms/)）。Clio 预计 2026 年律师每天可计费时间的占比会从 39% 升到 42%（[Clio](https://www.clio.com/about/press/2026-legal-trends-report/)），按小时计费短期打不破。转变的压力来自客户，71% 的客户偏好固定收费，英国和爱尔兰的固定收费已经占到 53% 的事项（[Legal Futures](https://www.legalfutures.co.uk/associate-news/inside-the-uk-ireland-legal-insights-report-2026-ai-integration-and-the-firms-pulling-ahead)）。",
+      "context": "瓶颈落在不同的层",
+      "translation": "The first issue at the Harness level is that hourly billing hinders revenue generation. 71% to 75% of small firms and solo lawyers use AI, yet only about one-third of them see an increase in income; 86% of solo lawyers and 78% of small firms use AI without adjusting their fees ([ABA](https://www.americanbar.org/groups/law_practice/resources/law-technology-today/2026/closing-the-ai-revenue-gap-at-solo-small-firms/)). Clio predicts that the proportion of time lawyers can bill per day will rise from 39% to 42% by 2026 ([Clio](https://www.clio.com/about/press/2026-legal-trends-report/)), so hourly billing is unlikely to be overcome in the short term. The pressure for change comes from clients, with 71% preferring fixed fees — fixed fees already account for 53% of cases in the UK and Ireland ([Legal Futures](https://www.legalfutures.co.uk/associate-news/inside-the-uk-ireland-legal-insights-report-2026-ai-integration-and-the-firms-pulling-ahead))."
+    },
+    "7c2c295c87a53070aa4ff0fd7000a76318cf61be48d252a1b37651e640d9405c": {
+      "kind": "prose",
+      "source": "第二个问题是数据锁在记录系统里。Relativity、Everlaw 把 AI 内置进平台价格，Harvey 只能用 Vault 和 MCP 连接器补位，Everlaw 选择了与 Harvey 合作。第三个问题是大所自建，Kirkland 承诺投入 5 亿美元自建平台，Latham 自购 GPU。不过只有收入最高的这两家有这个能力，它们也仍在采购 Harvey、Legora。",
+      "context": "瓶颈落在不同的层",
+      "translation": "The second issue is that data is locked within record-keeping systems. Relativity and Everlaw integrate AI into their platform pricing, while Harvey has to rely on Vault and MCP connectors as alternatives; Everlaw chose to cooperate with Harvey. The third issue relates to firms building their own platforms — Kirkland has committed $500 million to developing its own platform, and Latham purchases GPUs on its own. However, only these two top-earning firms have the capability to do so, and they still purchase services from Harvey and Legora as well."
+    },
+    "bed9eca2865cda3113ef37656e189828d0de82fa57a8b255fde99c52fee3ca9f": {
+      "kind": "prose",
+      "source": "服务层这边，所有权上大多数州执行 Rule 5.4，还有 4 个州限制与外州 ABS 合作。保险上，ISO 自 2026 年 1 月起提供生成式 AI 除外条款（[Insurance Business](https://www.insurancebusinessmag.com/us/news/professional-liability/why-your-clients-probably-arent-covered-for-ai-597354.aspx)），Crosby 那样的专项保单还是少数。单件经济至今只有公司口径。",
+      "context": "瓶颈落在不同的层",
+      "translation": "At the service level, most states follow Rule 5.4 regarding ownership, while 4 states restrict cooperation with ABS from other states. In terms of insurance, ISO has been offering exclusions for generative AI since January 2026 ([Insurance Business](https://www.insurancebusinessmag.com/us/news/professional-liability/why-your-clients-probably-arent-covered-for-ai-597354.aspx)), but specialized policies like those from Crosby remain rare. The concept of a per-policy economy still exists only at the corporate level."
+    },
+    "d614cb4660e9b2379f33fa1d33bfbe79c1732d239e77078465469e7498616d74": {
+      "kind": "prose",
+      "source": "准确性和核验成本省不掉。记录在案的 AI 编造引用的法院案例，到 2026 年 10 月 10 日已有 2,184 件（[AI Law Blog](https://www.ailawblog.ai/post/the-last-independent-number)），俄勒冈一案的制裁和费用达到 109,700 美元（[OPB](https://www.opb.org/article/2026/04/03/penalties-stack-up-as-ai-spreads-through-the-legal-system/)）。接入权威内容源以后，凭空捏造少了，引用真实判例却曲解要旨、标错页码成了头号风险。",
+      "context": "瓶颈落在不同的层",
+      "translation": "Accuracy and verification costs are inevitable. As of October 10, 2026, there were 2,184 court cases cited by AI systems that had been documented ([AI Law Blog](https://www.ailawblog.ai/post/the-last-independent-number)). In the Oregon case, the penalties and costs amounted to $109,700 ([OPB](https://www.opb.org/article/2026/04/03/penalties-stack-up-as-ai-spreads-through-the-legal-system/)). With access to authoritative sources, outright fabrication has decreased, but the primary risk now is misrepresenting the essence of real court decisions and citing incorrect page numbers."
+    },
+    "008eba0d444bacd6273756a6410294d8ca57d826a24da3cd142617024271192d": {
+      "kind": "prose",
+      "source": "## 中国的钱在企业和法院",
+      "context": "",
+      "translation": "## Money in China: Companies and Courts"
+    },
+    "ac948acf8110d740e59be2f090a109b96cd1f5445abf95aa0977faf7ce4f674d": {
+      "kind": "prose",
+      "source": "按现行全国性法律，中国律所只能由律师合伙、律师个人或国家出资设立（[国务院公报](https://www.gov.cn/gongbao/content/2009/content_1205384.htm)），法律科技公司可以卖工具，不能代理案件。==red|美国有 Arizona ABS 和 MSO 两条资本通道，中国都没有。==上海 2026 年 5 月的征求意见稿允许人工智能专业技术人员等五类人员成为特别合伙人，但人数和份额都不超过 10%，并明文禁止通过出资、代持、协议控制等方式实际控制律所（[新浪财经](https://cj.sina.com.cn/articles/view/1733360754/6750fc7202001fowo)），更像大所吸纳技术人才的激励工具。被非律师实际控制、把大部分律师费转给推广公司的网推所，已经被多地吊销执业许可。",
+      "context": "中国的钱在企业和法院",
+      "translation": "Under current national laws, law firms in China can only be established by lawyer partnerships, individual lawyers, or with state funding ([State Council Gazette](https://www.gov.cn/gongbao/content/2009/content_1205384.htm)). Legal technology companies can sell tools but cannot represent clients in cases. ==red|The United States has two capital channels: Arizona ABS and MSO, neither of which exists in China.== A draft proposal released in Shanghai in May 2026 allowed five categories of professionals, including those in artificial intelligence, to become special partners, but their numbers and shareholding could not exceed 10%. It also explicitly prohibited actual control over law firms through methods such as funding, nominee ownership, or contractual control ([Sina Finance](https://cj.sina.com.cn/articles/view/1733360754/6750fc7202001fowo)), making it more of an incentive mechanism for large firms to attract technical talent. Online marketing law firms that are actually controlled by non-lawyers and transfer most of their attorney fees to marketing companies have had their practice licenses revoked in various regions."
+    },
+    "d02933ddc2a1f09b54329f8d6c50b0022f957915aac5d24e23aced9b787e5aac": {
+      "kind": "prose",
+      "source": "艾瑞把中国法律科技分成四个付费端，下面是 2025 年规模和 2030 年预计（[艾瑞白皮书](https://pdf.dfcfw.com/pdf/H3_AP202611261832065636_1.pdf)）。",
+      "context": "中国的钱在企业和法院",
+      "translation": "iResearch divides China’s legal technology sector into four paid segments; the following shows the scale in 2025 and the estimated figures for 2030 ([iResearch White Paper](https://pdf.dfcfw.com/pdf/H3_AP202611261832065636_1.pdf))."
+    },
+    "916e64c39b513a04ac21775fb102953c6ba1a145678e31c6444ae7bb53bbf47e": {
+      "kind": "prose",
+      "source": "- **企业端**从 38.7 亿元到 156.5 亿元。一半是对外纠纷处置，从 18.3 亿元到 83.1 亿元，另一半是合同、合规 SaaS 和电子签。\n- **司法端**从 20.1 亿元到 52.6 亿元。华宇、通达海集中度最高，等保、密评和驻场构成门槛。\n- **律所端**从 6.7 亿元到 26.6 亿元。按席位付费，决策分散，价格敏感。\n- **个人端**从 1.1 亿元到 5.7 亿元。被通用大模型和免费公共法律服务分流。",
+      "context": "中国的钱在企业和法院",
+      "translation": "- **In the corporate sector**, the amount increased from 3.87 billion yuan to 15.65 billion yuan. Half of this was spent on resolving external disputes, rising from 1.83 billion yuan to 8.31 billion yuan, while the other half was used for contracts, compliance SaaS services, and electronic signing.\n- **In the judicial sector**, the amount rose from 2.01 billion yuan to 5.26 billion yuan. Huayu and Tongdahai held the highest market share, while requirements such as security certification, confidentiality assessment, and on-site support posed barriers to entry.\n- **In law firms**, the amount increased from 0.67 billion yuan to 2.66 billion yuan. Fees are charged based on the number of seats available, decision-making is decentralized, and clients are price-sensitive.\n- **For individuals**, the amount rose from 0.11 billion yuan to 0.57 billion yuan. This area has seen competition from general-purpose large models and free public legal services."
+    },
+    "68b017fccc19943f56f8ea18dfa7034fad9aa9b8be6ff26eb74dcd70057607f6": {
+      "kind": "prose",
+      "source": "## 中国玩家分三类",
+      "context": "",
+      "translation": "## Chinese players are divided into three categories"
+    },
+    "5f169e106fb21495be099255f42b120fba76cc3cfa8b52cc0920c6203487ab0a": {
+      "kind": "prose",
+      "source": "按卖什么分，中国玩家可以分成卖工具、卖结果、卖数据和入口三类，正好对应前面的三方两价。卖工具按席位或项目收费，收入有上限。卖结果按件或按回款收费，能分到省下的钱。卖数据和入口对应内容层。",
+      "context": "中国玩家分三类",
+      "translation": "Classified by what they offer, Chinese players can be divided into three categories: those who sell tools, those who sell results, and those who sell data and access points. This corresponds exactly to the previous model of three parties and two pricing models. Those who sell tools charge based on seats or projects, with income limits. Those who sell results charge per item or per payment received, allowing them to keep a share of the savings. Those who sell data and access points are related to the content layer."
+    },
+    "fc3e973e61a1a404ed257c43d73e1825453ccd2981f090e2d35cc824d59acb9b": {
+      "kind": "prose",
+      "source": "卖工具的公司最多，买家分散在律所、企业、政府和法院。智合 AI 做律所，2026 年 8 月 A 轮融资数千万元，近百家律所整体采购，30 日和 90 日留存率分别是 58% 和 55%（[同花顺财经](https://stock.10jqka.com.cn/20260821/c679172856.shtml)）。幂律智能做企业法务，大企业项目占收入 90% 以上，客单价 80 万到 100 万元（[虎嗅](https://www.huxiu.com/article/4850995.html)）。阿里的通义法睿公开了按量价，合同审查 4 元一页，法规检索 0.3 元一次，给行业定了成本锚（[阿里云文档](https://help.aliyun.com/zh/model-studio/billing-for-tongyi-farui-1)）。律师个人普遍在用 DeepSeek、豆包，这些通用模型缺少可核验的法律数据库。",
+      "context": "中国玩家分三类",
+      "translation": "There are the most companies selling tools, while buyers can be found in law firms, enterprises, governments, and courts. Zhihe AI focuses on serving law firms; it raised tens of millions in Series A financing in August 2026, with nearly a hundred law firms making bulk purchases. Its 30-day and 90-day retention rates were 58% and 55% respectively ([Tonghuashun Finance](https://stock.10jqka.com.cn/20260821/c679172856.shtml)). PowerLaw Intelligence deals in corporate legal services, with large enterprise projects accounting for over 90% of its revenue, and the average order value ranging from 800,000 to 1 million yuan ([Huxiu](https://www.huxiu.com/article/4850995.html)). Alibaba’s Tongyi Farui offers pricing based on usage: 4 yuan per page for contract review and 0.3 yuan per query for regulatory searches, thus setting a cost benchmark for the industry ([Alibaba Cloud Documentation](https://help.aliyun.com/zh/model-studio/billing-for-tongyi-farui-1)). Individual lawyers generally use DeepSeek and DouBao; however, these general-purpose models lack verifiable legal databases."
+    },
+    "1e61ded3dec9d0000e6b07cff3ed1f8b404805edc640fa0573c0b8ead886d55d": {
+      "kind": "prose",
+      "source": "==red|卖结果的只有企业对外纠纷处置，却是增长最快的细分。==汉资累计处理 190 万件以上，涉及金额 600 亿元以上，覆盖 160 多家金融机构。",
+      "context": "中国玩家分三类",
+      "translation": "==red|Only corporate external dispute resolution involves selling outcomes, yet it is the fastest-growing segment.== Chinese-funded firms have handled over 1.9 million cases, involving more than 60 billion yuan, and serving more than 160 financial institutions."
+    },
+    "7f7b03e75d189419859847c996783273c89122cd8477f60507b2ec6ff301f406": {
+      "kind": "prose",
+      "source": "^[汉资更偏向于 workflow 的形式。]",
+      "context": "中国玩家分三类",
+      "translation": "^[Chinese-funded companies tend to adopt a workflow approach.]"
+    },
+    "a08e3731599c2da0ea6d554cab2ef1699e347e57607890bf4e0b9b5d4393fe5c": {
+      "kind": "prose",
+      "source": "共道是杭州城投与阿里的合资公司，收入和案件量都没有公开。",
+      "context": "中国玩家分三类",
+      "translation": "Gongdao is a joint venture between Hangzhou Urban Investment and Alibaba, and neither its revenue nor the number of cases it handles has been made public."
+    },
+    "6646f3a9ec2ae9696c301be40b31fcdbb6993e59037645e7a1d5af7b028fad56": {
+      "kind": "prose",
+      "source": "^[共道更 AI native，有法鼎大模型和 AI 数字调解员等功能。]",
+      "context": "中国玩家分三类",
+      "translation": "^[Gongdao is more AI-native, featuring functions such as the Fading Large Model and AI digital mediators.]"
+    },
+    "9bac08b8a4e0a375655396d00fcde99c5e9141ba21d5094836fd99fb41bd4153": {
+      "kind": "prose",
+      "source": "卖数据和入口的一类正在把法律数据接进通用大模型。华宇元典是唯一有审计数据的主体，2025 年营收 2,390.60 万元，亏损 1,289.17 万元，净资产为负，母公司增资 5,500 万元。它的法律数据 MCP 接口已经接入 Kimi 等 12 家平台，2026 年 9 月调用约 450 万次（[华宇软件公告](http://static.cninfo.com.cn/finalpage/2026-11-13/1225671947.PDF)）。北大法宝也把法律数据做成 MCP 接口接进了千问。律所端工具因此除了要和通用模型比效果，入口还可能被通用助手加法律数据接口拿走。",
+      "context": "中国玩家分三类",
+      "translation": "The category that sells data and access points is integrating legal data into general-purpose large models. Huayu Yuandian is the only entity with audited financial data; its revenue in 2025 was 23.906 million yuan, with a loss of 12.8917 million yuan, resulting in negative net assets. Its parent company increased its investment by 55 million yuan. Its legal data MCP interface has been integrated into 12 platforms including Kimi, with approximately 4.5 million calls made in September 2026 ([Huayu Software Announcement](http://static.cninfo.com.cn/finalpage/2026-11-13/1225671947.PDF)). Peking University Law Database also converted its legal data into an MCP interface and integrated it into Qianwen. As a result, law firm tools not only need to compete with general-purpose models in terms of performance but may also have their access points taken over by general assistants equipped with legal data interfaces."
+    },
+    "8aaeb98d07143e6e5666069d9a9434157e66adc5c0ea201c984a58caa87da761": {
+      "kind": "prose",
+      "source": "## 美国模式哪些能搬到中国",
+      "context": "",
+      "translation": "## Which aspects of the American model can be adapted to China"
+    },
+    "99e73c155a7957c6a2f255b9bdc5d50721680d026dcf790dc9dfdaffbab76d78": {
+      "kind": "prose",
+      "source": "能不能搬，看两件事。第一件，要不要自己当律所，或者让投资人持有律所股份。中国律所只能由律师持有，所以 AI 原生律所和资本收购律所基本走不通。第二件，只卖技术时，客户为工具付钱还是为结果付钱。==red|为结果付钱的批量纠纷处置最可行，按席位卖给律所的工具天花板低。==",
+      "context": "美国模式哪些能搬到中国",
+      "translation": "Whether it can be implemented depends on two factors. First, whether to run the law firm independently or have investors hold shares in it. In China, law firms can only be owned by lawyers, so AI-based law firms or those acquired through capital investment are essentially not feasible. Second, when only technology is sold, do clients pay for the tool itself or for the results achieved. ==red|Paying for results in bulk dispute resolution is the most viable approach, as there is a lower ceiling on the fees charged to law firms for such tools.=="
+    },
+    "4328c8744fe4fddad720312fecb4b3814f0c2365e527820f479b0838b422bb09": {
+      "kind": "prose",
+      "source": "## 最值得看的是批量纠纷处置",
+      "context": "",
+      "translation": "## The most noteworthy part is the bulk dispute resolution"
+    },
+    "c9a41ca209bd083e9d78415ba451cd57aaceccc897ef2652cecb948cde983ea7": {
+      "kind": "prose",
+      "source": "批量纠纷处置的结构像美国 MSO。持牌调解组织担责、收调解费，科技公司不碰持牌业务、收技术服务费，可以接受外部投资。2026 年 5 月 1 日《商事调解条例》施行后，这个分工被确立下来，持牌资源加科技运营能力成了核心竞争标准（艾瑞白皮书）。区别在于美国 MSO 背后是律所，这里背后是调解组织，不涉及律师执业。",
+      "context": "最值得看的是批量纠纷处置",
+      "translation": "The structure for handling batch disputes is similar to that of MSOs in the United States. Licensed mediation organizations are responsible for carrying out the mediation and collecting fees, while technology companies do not get involved in licensed services but instead charge for technical services; they can also accept external investment. After the implementation of the Commercial Mediation Regulations on May 1, 2026, this division of roles was established, with licensed resources combined with technological capabilities becoming the key criteria for competition (iResearch white paper). The difference lies in the fact that behind MSOs in the U.S. are law firms, whereas here it is mediation organizations, without any involvement of lawyers in their work."
+    },
+    "c0dec55fc42b10ffc4ce7697457b98db30f48219fa67a03b86efd50825ceb02a": {
+      "kind": "prose",
+      "source": "它最先跑通的原因和美国 AI 原生律所一样。金融批量纠纷标准化程度高，单件差异小，越少讨价还价，能省的人工越多。它还天然带着结果标签，是否回款、追回多少都有记录，按知识捕获的标准，比律所端工具更容易转起数据飞轮。要留意的是，它沉淀的主要是大量标准化案件的处置经验，未必包含疑难案件和资深律师的处理轨迹。",
+      "context": "最值得看的是批量纠纷处置",
+      "translation": "The reason it was able to function effectively first is the same as that of AI-based law firms in the United States. Financial disputes are highly standardized, with little variation per case; the less bargaining there is, the more labor can be saved. It also comes with built-in outcome tags, recording whether payment was received and how much was recovered. According to the standards for knowledge extraction, it is easier to create a data-driven cycle using this approach than with tools provided by law firms. It should be noted that what is accumulated here are mainly experiences in handling large numbers of standardized cases, and it may not include insights from dealing with complex cases or from experienced lawyers."
+    },
+    "d2eba18618281d3f0c90a1807242affbc666d2517019894671ceb6fae7f5526c": {
+      "kind": "prose",
+      "source": "律师在合同上改掉的一处红线，原本只是这一单交付的一部分，改完就归档进记录系统。放进飞轮以后，这处修改连同修改理由和最后谈成的结果，会成为下一单的起点。Harvey 的工作台和汉资处理过的 190 万件案子，比到最后都是同一件事，谁能把这些修改留下来，并且让下一单真的更快、更准。",
+      "context": "最值得看的是批量纠纷处置",
+      "translation": "The single change made by the lawyer to the contract – which was originally just part of that particular delivery – would be filed in the record system after the modification was done. Once it’s stored in the system, this modification, along with the reasons for it and the final outcome reached, becomes the starting point for the next order. Harvey’s workbench, along with the 1.9 million cases handled by Hanzi, all boil down to the same thing: figuring out who can keep track of these modifications and enable the next order to be processed more quickly and accurately."
+    },
+    "cd03800f944b5ffa6f417f4796f235b48f423640f78ddf0a75f97a73f7fc2e34": {
+      "kind": "prose",
+      "source": "## 关键来源",
+      "context": "",
+      "translation": "## Key Sources"
+    },
+    "daaf3f2140c2d749965b187d5119a406b140273f6e041158ff159056f9dcef6c": {
+      "kind": "prose",
+      "source": "1. [艾瑞咨询《中国法律科技行业白皮书》](https://pdf.dfcfw.com/pdf/H3_AP202611261832065636_1.pdf)，中国市场规模与付费结构。\n1. [华宇软件关于华宇元典的公告，2026-11-13](http://static.cninfo.com.cn/finalpage/2026-11-13/1225671947.PDF)，中国唯一经审计的 Legal AI 收入数据。\n1. [Artificial Lawyer，The Crosby Story，2026-06-18](https://www.artificiallawyer.com/2026/06/18/the-crosby-story-with-co-founder-ryan-daniels/)，Crosby 的双实体结构与亏本单。\n1. [OrcaRouter 关于 Astra for Law 6.2 的 Vals 评测](https://www.orcarouter.ai/blog/astra-for-law-6-2-legal-intelligence)，法律专用配置与通用模型的对比。\n1. [Beri 关于 Harvey 毛利与转向开源权重模型的报道](https://www.beri.net/article/harvey-negative-gross-margin-open-weight-pivot-agentic-ai-seat-pricing-renewal)，媒体报道，非公司披露。\n1. [Crosby 博客，How we do evals](https://crosby.ai/blog/how-we-do-evals-at-crosby)，30 份合同的受控试验，公司口径。\n1. [Crosby 博客，AI agent insurance](https://crosby.ai/blog/ai-agent-insurance)，AI agent 责任险与审核比例。\n1. [LawSites 关于 ILTA 2026 技术调查的报道](https://www.lawnext.com/2026/09/which-ai-product-is-most-popular-among-law-firms-findings-of-iltas-tech-survey-may-surprise-you.html)，律所 AI 产品采用率。\n1. [Artificial Lawyer，Addleshaw Goddard 与 Fieldfisher 的选型，2026-11-09](https://www.artificiallawyer.com/2026/11/09/addleshaw-goddard-picks-harvey-fieldfisher-opts-for-legora/)，大所采购理由。\n1. [Yale Law Journal，Private Equity's Law Firm Workaround](https://yalelawjournal.org/index.php/forum/private-equitys-law-firm-workaround-msos-rule-54-and-the-governance-gap)，MSO 与 Rule 5.4 的治理缺口。\n1. [ABA，Closing the AI Revenue Gap at Solo and Small Firms](https://www.americanbar.org/groups/law_practice/resources/law-technology-today/2026/closing-the-ai-revenue-gap-at-solo-small-firms/)，小所用 AI 后的收入与定价。",
+      "context": "关键来源",
+      "translation": "1. [iResearch’s “White Paper on China’s Legal Technology Industry”](https://pdf.dfcfw.com/pdf/H3_AP202611261832065636_1.pdf), covering China’s market size and payment structures.\n1. [Huayu Software’s announcement regarding Huayu Yuandian, November 13, 2026](http://static.cninfo.com.cn/finalpage/2026-11-13/1225671947.PDF), the only audited data on Legal AI revenue in China.\n1. [Artificial Lawyer, “The Crosby Story”, June 18, 2026](https://www.artificiallawyer.com/2026/06/18/the-crosby-story-with-co-founder-ryan-daniels/), detailing Crosby’s dual-entity structure and loss-making deals.\n1. [OrcaRouter’s review of Astra for Law 6.2’s Vals](https://www.orcarouter.ai/blog/astra-for-law-6-2-legal-intelligence), comparing legal-specific configurations with general-purpose models.\n1. [Beri’s report on Harvey’s negative gross margin and shift to open-weight models](https://www.beri.net/article/harvey-negative-gross-margin-open-weight-pivot-agentic-ai-seat-pricing-renewal), a media report, not an official company disclosure.\n1. [Crosby Blog, “How we do evals”](https://crosby.ai/blog/how-we-do-evals-at-crosby), describing controlled tests using 30 contracts, according to the company’s perspective.\n1. [Crosby Blog, “AI agent insurance”](https://crosby.ai/blog/ai-agent-insurance), covering AI agent liability insurance and approval rates.\n1. [LawSites’ report on the ILTA 2026 technology survey](https://www.lawnext.com/2026/09/which-ai-product-is-most-popular-among-law-firms-findings-of-iltas-tech-survey-may-surprise-you.html), focusing on the adoption rates of AI products among law firms.\n1. [Artificial Lawyer, “Addleshaw Goddard and Fieldfisher’s choices”, November 9, 2026](https://www.artificiallawyer.com/2026/11/09/addleshaw-goddard-picks-harvey-fieldfisher-opts-for-legora/), explaining why large law firms made these selections.\n1. [Yale Law Journal, “Private Equity’s Law Firm Workaround”](https://yalelawjournal.org/index.php/forum/private-equitys-law-firm-workaround-msos-rule-54-and-the-governance-gap), discussing the governance gaps related to MSO and Rule 5.4.\n1. [ABA, “Closing the AI Revenue Gap at Solo and Small Firms”](https://www.americanbar.org/groups/law_practice/resources/law-technology-today/2026/closing-the-ai-revenue-gap-at-solo-small-firms/), addressing revenue and pricing trends for solo and small firms using AI."
+    },
+    "a4b029652f0f8fad910eccc1d7aea482a34f445c1d8cf4416acca8b6d0924ace": {
+      "kind": "prose",
+      "source": "*文中公司的工时、利润率和收入数字大多是公司口径或媒体报道，未经审计。本文不构成投资建议。*",
+      "context": "关键来源",
+      "translation": "*The figures regarding working hours, profit margins, and revenue of the companies mentioned in this text are mostly provided by the companies themselves or reported by the media, and have not been audited. This article does not constitute investment advice.*"
+    }
+  }
+}

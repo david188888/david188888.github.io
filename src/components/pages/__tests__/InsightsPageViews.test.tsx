@@ -43,7 +43,7 @@ describe("Insights section builders", () => {
     expect(html).toContain("A published note");
     expect(html).toContain("Short summary.");
     expect(html).toContain('class="aligned-article-prose');
-    expect(html).toContain("<h2>Section</h2>");
+    expect(html).toContain('<h2 id="section-1">Section</h2>');
   });
 
   it("keeps a localized return link above the article", () => {

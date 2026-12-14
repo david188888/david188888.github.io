@@ -12,6 +12,20 @@ interface InsightsPageViewProps {
   locale?: Locale;
 }
 
+/**
+ * Rough reading time: ~500 CJK characters or ~220 Latin words a minute.
+ * Embedded HTML (diagrams, tables) only counts for its visible text, and link
+ * targets are dropped so long URLs do not inflate the estimate.
+ */
+export function estimateReadingMinutes(body: string): number {
+  const text = body
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\]\([^)]*\)/g, "]");
+  const cjk = text.match(/[\u3400-\u9fff]/g)?.length ?? 0;
+  const words = text.replace(/[\u3400-\u9fff]/g, " ").match(/[A-Za-z0-9]+/g)?.length ?? 0;
+  return Math.max(1, Math.round(cjk / 500 + words / 220));
+}
+
 export function buildInsightsSections(
   locale: Locale,
   posts: readonly LocalizedPost[]
@@ -52,6 +66,23 @@ export function buildInsightsSections(
                   <div className="insight-index-copy">
                     <h3 className="insight-index-title">{post.title}</h3>
                     {post.excerpt ? <p className="insight-index-excerpt">{post.excerpt}</p> : null}
+                    <p className="insight-index-meta">
+                      {post.tags.length > 0 ? (
+                        <span className="insight-index-tags">
+                          {post.tags.map((tag) => (
+                            <span key={tag}>{tag}</span>
+                          ))}
+                        </span>
+                      ) : null}
+                      <span className="insight-index-time">
+                        {locale === "zh"
+                          ? `约 ${estimateReadingMinutes(post.body)} 分钟`
+                          : `${estimateReadingMinutes(post.body)} min read`}
+                      </span>
+                      <span className="insight-index-more" aria-hidden="true">
+                        {locale === "zh" ? "阅读全文 →" : "Read →"}
+                      </span>
+                    </p>
                   </div>
                 </Link>
               ))
@@ -71,6 +102,7 @@ export function InsightsPageView({ locale = defaultLocale }: InsightsPageViewPro
   return (
     <AlignedPageShell
       locale={locale}
+      mastheadCurrent="insights"
       className="aligned-page-shell--insights-list"
       sections={buildInsightsSections(locale, getPublishedPosts(locale))}
     />

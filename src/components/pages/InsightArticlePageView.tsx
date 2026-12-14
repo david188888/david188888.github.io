@@ -9,7 +9,8 @@ import { getMessages } from "@/i18n/messages";
 import { AnnotationControls } from "@/components/insights/AnnotationControls";
 import { CitationNavigator } from "@/components/insights/CitationNavigator";
 import { InsightBody } from "@/components/insights/InsightBody";
-import type { LocalizedPost } from "@/lib/content/posts";
+import { InsightToc } from "@/components/insights/InsightToc";
+import { getPostHeadings, type LocalizedPost } from "@/lib/content/posts";
 
 interface InsightArticlePageViewProps {
   locale?: Locale;
@@ -59,6 +60,10 @@ export function buildInsightArticleSections(
               },
             }}
           />
+          <InsightToc
+            headings={getPostHeadings(post.body)}
+            label={locale === "zh" ? "目录" : "Contents"}
+          />
           <article className="aligned-article-prose prose max-w-none prose-headings:font-serif">
             <h2 className="sr-only">{insights.readingLabel}</h2>
             <InsightBody body={post.body} citationBackLabel={insights.backToCitation} />
@@ -77,6 +82,7 @@ export function InsightArticlePageView({
   return (
     <AlignedPageShell
       locale={locale}
+      mastheadCurrent="insights"
       className="aligned-page-shell--article"
       readingProgress
       sections={buildInsightArticleSections(locale, post)}

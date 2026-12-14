@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -12,7 +13,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": new URL("./src", import.meta.url).pathname,
+      // fileURLToPath decodes the URL; `.pathname` keeps non-ASCII directory
+      // names percent-encoded, so `@/` imports failed under this repo's path.
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
 });
