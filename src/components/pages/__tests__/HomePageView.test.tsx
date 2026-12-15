@@ -147,6 +147,11 @@ describe("HomePageView", () => {
     const profile = html.split("</aside>")[0];
     const name = locale === "zh" ? "刘泓宇" : "David Liu";
     expect(profile).toContain('<h1 id="profile-name">' + name + "</h1>");
+    const focus = locale === "zh"
+      ? "企业战略、战略投资与 AI 商业化"
+      : "Corporate strategy, investing and AI commercialization";
+    expect(profile.indexOf(focus)).toBeGreaterThan(profile.indexOf('class="study"'));
+    expect(profile.indexOf(focus)).toBeLessThan(profile.indexOf("IOSF Ventures"));
     expect(html).not.toMatch(/Hongyu Liu/i);
     if (locale === "zh") expect(html).not.toContain("David Liu");
     for (const key of ["IOSF Ventures", "Insta360", "ICLR 2026", "IEEE/ACM TASLP", "TradingAgents"]) {

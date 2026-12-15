@@ -131,6 +131,10 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
                     <p className="study">{copy.study}</p>
                   </div>
                 </div>
+                <div className="target">
+                  <span>{copy.focus}</span>
+                  <p>{copy.interests}</p>
+                </div>
                 <dl className="focus-areas">
                   {highlights.map(({ id, label, detail, icon }) => {
                     const item = internships.find((record) => record.id === id);
@@ -175,10 +179,6 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
                   </div>
                 </div>
                 <div className="profile-footer">
-                  <div className="target">
-                    <span>{copy.focus}</span>
-                    <p>{copy.interests}</p>
-                  </div>
                   <nav className="contact" aria-label={zh ? "个人链接" : "Profile links"}>
                     <a
                       className="contact-primary"

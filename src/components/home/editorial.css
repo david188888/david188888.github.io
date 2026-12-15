@@ -1109,18 +1109,51 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
   .ed-root .relief { transition: transform .46s cubic-bezier(.2,.7,.2,1); }
   .ed-root .portrait:hover .relief { transform: rotateX(calc(-5deg * var(--py,0))) rotateY(calc(7deg * var(--px,0))) translateZ(16px) translateY(-2px); }
 }
-.ed-root .focus-areas { margin: 22px 0 0; display: grid; gap: 17px; }
+.ed-root .focus-areas { margin: 16px 0 0; display: grid; gap: 17px; }
 .ed-root :is(.focus-areas > div, .bench-list, .project-list, .target) {
   display: grid; grid-template-columns: var(--rail) minmax(0,1fr); gap: var(--gutter); align-items: baseline;
 }
 .ed-root .focus-areas > div { align-items: center; }
 .ed-root .focus-areas dt { color: var(--ed-accent-text); display: flex; align-items: center; justify-self: start; flex-direction: column; gap: 5px; }
 .ed-root .focus-areas svg { width: 29px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
-.ed-root .focus-areas dd, .ed-root .target { font-size: 13.5px; line-height: 1.6; text-wrap: pretty; color: var(--ed-body-ink); }
+.ed-root .target { container-type: inline-size; padding: 8px 0 12px; border-bottom: 1px solid var(--ed-line); }
+.ed-root .target span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ed-accent-text);
+}
+.ed-root .target span::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.ed-root .target p {
+  font: 500 18px/1.4 Georgia, var(--ed-serif);
+  font-size: clamp(14px, 5cqi, 19px);
+  letter-spacing: .025em;
+  text-wrap: balance;
+}
+.ed-root .target:lang(en) span { font-size: 10px; }
+.ed-root .target:lang(en) p {
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(14px, 5cqi, 18px);
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+.ed-root .focus-areas dd { font-size: 13.5px; line-height: 1.6; text-wrap: pretty; color: var(--ed-body-ink); }
 .ed-root .focus-areas a { font-size: 15px; font-weight: 600; color: var(--ed-ink); display: block; width: fit-content; margin-bottom: 1px; }
 .ed-root .work-index { border-block: 1px solid var(--ed-line); margin-top: 19px; }
 .ed-root .work-index .label { color: var(--ed-muted); }
-.ed-root .work-index .label, .ed-root .focus-areas dt, .ed-root .target span { font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+.ed-root .work-index .label, .ed-root .focus-areas dt { font-size: 12px; font-weight: 500; letter-spacing: .02em; }
 .ed-root .work-index .project-list { border-top: 1px solid var(--ed-line); }
 .ed-root .work-index a { display: grid; grid-template-columns: minmax(0,1fr) auto 13px; align-items: baseline; gap: 12px; padding: 10px 0; font-size: 13.5px; line-height: 1.55; }
 .ed-root .bench-list a + a { border-top: 1px solid color-mix(in srgb,var(--ed-line) 52%,transparent); }
@@ -1128,10 +1161,9 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
 .ed-root .work-index a span { font-size: 12.5px; color: var(--ed-muted); }
 .ed-root .work-index a i { font: 400 14px var(--ed-sans); color: var(--ed-accent-text); transition: transform .24s; }
 .ed-root .work-index a:hover i { transform: translateY(2px); }
-.ed-root :is(.focus-areas a:hover,.work-index a:hover,.work-index a:hover span,.target span,.ed-home #reading h2 a:hover) { color: var(--ed-accent-text); }
-.ed-root .profile-footer { display: flex; flex-direction: column; flex: 1; margin: 0; }
-.ed-root .target { padding: 15px 0 20px; }
-.ed-root .profile .contact { margin-top: auto; gap: 10px 20px; font-size: 13px; }
+.ed-root :is(.focus-areas a:hover,.work-index a:hover,.work-index a:hover span,.ed-home #reading h2 a:hover) { color: var(--ed-accent-text); }
+.ed-root .profile-footer { margin-top: auto; padding-top: 16px; }
+.ed-root .profile .contact { gap: 10px 20px; font-size: 13px; }
 .ed-root .contact a.contact-primary { padding: 8px 15px; font-size: 13px; }
 .ed-root .experience-row, .ed-root .research-row { scroll-margin-top: 30px; }
 .ed-root .experience-row:target .record-org, .ed-root .research-row:target .paper-title { color: var(--ed-accent-text); }
@@ -1234,15 +1266,22 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
   .ed-root .caption h1 { font-size: 30px; margin-bottom: 8px; }
   .ed-root .caption p { font-size: 13px; }
   .ed-root .caption .study { font-size: 12px; }
-  .ed-root .focus-areas { margin-top: 16px; gap: 13px; }
+  .ed-root .focus-areas { margin-top: 10px; gap: 12px; }
   .ed-root .focus-areas a { font-size: 14px; }
   .ed-root .work-index { margin-top: 14px; }
   .ed-root .work-index a { gap: 6px; padding-block: 8px; }
-  .ed-root .work-index a,.ed-root .target,.ed-root .focus-areas dd { font-size: 12.5px; }
-  .ed-root .work-index a span,.ed-root .work-index .label,.ed-root .target span,.ed-root .focus-areas dt { font-size: 11.5px; }
+  .ed-root .work-index a,.ed-root .focus-areas dd { font-size: 12.5px; }
+  .ed-root .work-index a span,.ed-root .work-index .label,.ed-root .focus-areas dt { font-size: 11.5px; }
   .ed-root .profile .contact { font-size: 11.5px; gap: 8px; justify-content: space-between; }
   .ed-root .contact a.contact-primary { padding: 7px 9px; font-size: 12px; }
-  .ed-root .target { padding: 12px 0; }
+  .ed-root .target { padding: 6px 0 9px; }
+  .ed-root .target span:lang(zh) { font-size: 10.5px; letter-spacing: .1em; }
+  .ed-root .profile-footer { padding-top: 12px; }
+}
+@media (min-width: 1201px) and (max-height: 750px) {
+  .ed-root .profile { padding-block: 22px; }
+  .ed-root .focus-areas { margin-top: 12px; gap: 13px; }
+  .ed-root .work-index { margin-top: 14px; }
 }
 @media (max-width: 650px) {
   .ed-root.ed-home .record-description { text-wrap: balance; }
@@ -1285,6 +1324,7 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
   .ed-root.ed-home:lang(en) .modes button { font-size: 10.5px; }
   .ed-root.ed-home:lang(en) .carousel-head .section-label { letter-spacing: 0; }
   .ed-root.ed-home { --rail: 50px; --gutter: 6px; }
+  .ed-root .target span:lang(zh) { letter-spacing: .04em; }
   .ed-root .identity { gap: 14px; }
   .ed-root .work-index a { gap: 4px; }
   .ed-root.ed-home:lang(en) .work-index a span { font-size: 10px; }
