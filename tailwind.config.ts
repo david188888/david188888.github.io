@@ -15,8 +15,8 @@ export default {
         xl: "1280px",
       },
       fontFamily: {
-        serif: ["Newsreader", "Cormorant Garamond", "serif"],
-        sans: ["Space Grotesk", "Avenir Next", "Segoe UI", "sans-serif"],
+        serif: ["var(--font-reading)"],
+        sans: ["var(--font-ui)"],
         mono: ["Monaco", "Consolas", "Lucida Console", "monospace"],
       },
     },

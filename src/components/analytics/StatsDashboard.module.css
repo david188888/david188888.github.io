@@ -24,7 +24,7 @@
   background: var(--stats-bg);
   color: var(--stats-text);
   padding: 1.5rem 1.25rem 3.5rem;
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Segoe UI", sans-serif;
+  font-family: var(--font-ui);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -538,7 +538,7 @@
 }
 
 .barSub {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
   font-size: 0.7rem;
   color: var(--stats-muted);
   white-space: nowrap;
