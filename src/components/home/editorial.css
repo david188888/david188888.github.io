@@ -72,6 +72,15 @@ html:has(.ed-root) { scroll-behavior: smooth; scroll-padding-top: 30px; }
 
 .ed-root button { font: inherit; color: inherit; cursor: pointer; }
 
+/* Chinese reading text uses the system Song face. Keep controls and navigation sans. */
+.ed-root main:lang(zh) {
+  --ed-serif: var(--zh-serif);
+  font-family: Georgia, var(--ed-serif);
+}
+.ed-root main:lang(zh) :where(nav, button, .carousel-foot, .paper-actions, .project-actions, .insight-article-back) {
+  font-family: var(--ed-sans);
+}
+
 .ed-root a:focus-visible,
 .ed-root button:focus-visible { outline: 2px solid var(--ed-accent-text); outline-offset: 6px; }
 
@@ -853,6 +862,9 @@ html:has(.ed-root) { scroll-behavior: smooth; scroll-padding-top: 30px; }
 .ed-root .aligned-page-shell--insights-list,
 .ed-root .aligned-page-shell--article {
   --insight-serif: "Spectral", "Noto Serif SC", "Songti SC", STSong, Georgia, serif;
+}
+.ed-root .aligned-page-shell[data-locale="zh"] {
+  --insight-serif: "Spectral", Georgia, var(--zh-serif);
 }
 .ed-root .aligned-page-shell--article {
   --insight-reading-width: 880px;
