@@ -5,7 +5,7 @@ import { defaultLocale, type Locale } from "@/i18n/locales";
 import { EditorialThemeToggle } from "./EditorialThemeToggle";
 
 const sectionLinks = [
-  { id: "insights", href: "/insights/", label: { en: "Analysis", zh: "深度研究" } },
+  { id: "insights", href: "/insights/", label: { en: "Blog", zh: "观察和思考" } },
   { id: "experience", href: "#experience", label: { en: "Experience", zh: "实习" } },
   { id: "projects", href: "#projects", label: { en: "Projects", zh: "项目与开源" } },
   { id: "research", href: "#research", label: { en: "Papers", zh: "论文" } },

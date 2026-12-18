@@ -65,7 +65,7 @@ export function LatestInsightCarousel({ locale, posts }: Props) {
   const [active, setActive] = useState(0);
   const zh = locale === "zh";
   const allHref = localizedHref("/insights/", locale);
-  const label = zh ? "深度研究" : "In-depth research";
+  const label = zh ? "观察和思考" : "Blog";
   const cards = featuredResearch.filter((card) => posts.some((post) => post.slug === card.slug));
   const count = cards.length;
   const container = useRef<HTMLElement>(null);
@@ -205,7 +205,7 @@ export function LatestInsightCarousel({ locale, posts }: Props) {
           {date && <time dateTime={date}>{date.replaceAll("-", ".")}</time>}
         </div>
         <Link className="read-all" href={allHref}>
-          {zh ? "全部深度研究" : "All research"} ↗
+          {zh ? "全部观察和思考" : "All posts"} ↗
         </Link>
       </div>
     </section>

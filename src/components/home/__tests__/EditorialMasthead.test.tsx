@@ -16,8 +16,8 @@ import { EditorialMasthead } from "../EditorialMasthead";
 
 describe("EditorialMasthead", () => {
   it.each([
-    ["zh", "/insights/", "深度研究"],
-    ["en", "/en/insights/", "Analysis"],
+    ["zh", "/insights/", "观察和思考"],
+    ["en", "/en/insights/", "Blog"],
   ] as const)("links the %s home navigation to the insights page", (locale, href, label) => {
     const html = renderToStaticMarkup(<EditorialMasthead locale={locale} />);
 
@@ -27,7 +27,7 @@ describe("EditorialMasthead", () => {
   it("marks the insights link as the current page only when asked", () => {
     expect(renderToStaticMarkup(<EditorialMasthead locale="zh" />)).not.toContain("aria-current");
     expect(renderToStaticMarkup(<EditorialMasthead locale="zh" variant="page" current="insights" />)).toContain(
-      '<a href="/insights/" class="masthead-nav-feature" aria-current="page">深度研究</a>'
+      '<a href="/insights/" class="masthead-nav-feature" aria-current="page">观察和思考</a>'
     );
   });
 
@@ -39,7 +39,7 @@ describe("EditorialMasthead", () => {
     expect(html).toContain('class="masthead-tools"');
     expect(html.indexOf('class="wordmark"')).toBeLessThan(html.indexOf('class="masthead-nav"'));
     expect(html.indexOf('class="masthead-nav"')).toBeLessThan(html.indexOf('class="masthead-tools"'));
-    expect(html).toContain("深度研究");
+    expect(html).toContain("观察和思考");
     expect(html).toContain("论文");
     expect(html).toContain("项目与开源");
     expect(html).toContain("联系");

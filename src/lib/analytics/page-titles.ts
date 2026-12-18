@@ -40,7 +40,7 @@ export function getCanonicalPath(normalizedPath: string): { canonicalPath: strin
 
 const staticFallbackTitles: Record<string, { zh: string; en: string }> = {
   "/": { zh: "个人主页", en: "Homepage" },
-  "/insights/": { zh: "行业观察 · 全部文章", en: "Industry Memos" },
+  "/insights/": { zh: "观察和思考 · 全部文章", en: "Blog" },
   "/projects/tradingagents/": { zh: "TradingAgents 项目", en: "TradingAgents Project" },
   "/cv/": { zh: "个人简历 (CV)", en: "Curriculum Vitae" },
   "/publications/": { zh: "学术论文", en: "Publications" },

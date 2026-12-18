@@ -120,7 +120,7 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
           <div className="home-hero">
             <section
               className="home-hero-frame"
-              aria-label={zh ? "个人介绍与深度研究" : "Profile and featured analysis"}
+              aria-label={zh ? "个人介绍与观察和思考" : "Profile and featured analysis"}
             >
               <aside className="profile" aria-labelledby="profile-name">
                 <div className="identity">

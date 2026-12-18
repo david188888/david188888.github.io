@@ -37,7 +37,7 @@ const copy = {
     attributionSuffix: "。",
     note: "项目仅用于研究，不构成投资建议。",
     backToProjects: "← 返回项目与开源",
-    footerNote: "行业分析和洞察与个人网站 · © 2026",
+    footerNote: "观察和思考 · 个人网站 · © 2026",
   },
   en: {
     kicker: "Open source / Chinese A-shares",
@@ -65,7 +65,7 @@ const copy = {
     attributionSuffix: ".",
     note: "For research only. The report is not investment advice.",
     backToProjects: "← Back to projects",
-    footerNote: "Industry analysis, insights and personal website · © 2026",
+    footerNote: "Blog and personal website · © 2026",
   },
 };
 

@@ -150,7 +150,7 @@ export const messages: Record<Locale, Messages> = {
   en: {
     nav: {
       publications: "Publications",
-      insights: "Memos",
+      insights: "Blog",
       internships: "Internships",
       cv: "CV",
       contact: "Contact",
@@ -175,7 +175,7 @@ export const messages: Record<Locale, Messages> = {
           "David Liu’s investment analysis, speech AI research and open-source projects.",
         lead: "I build trustworthy speech and language systems, with research spanning proactive interaction, privacy evaluation, and end-to-end spoken dialogue intelligence.",
         currentFocusLabel: "Current Focus:",
-        readInsights: "Read Memos",
+        readInsights: "Read the Blog",
         downloadCv: "Download CV",
         roles: [
           "SLM Trustworthiness",
@@ -183,25 +183,25 @@ export const messages: Record<Locale, Messages> = {
           "Agentic Speech Intelligence",
           "End-to-End Spoken Dialogue Systems",
         ],
-        insightsTitle: "In-depth Research",
-        insightsCta: "Open In-depth Research",
+        insightsTitle: "Blog",
+        insightsCta: "Open the Blog",
         educationTitle: "Education",
         internshipTitle: "Internship",
         researchTitle: "Research",
       },
       insights: {
-        metadataTitle: "In-depth Research",
+        metadataTitle: "Blog",
         metadataDescription:
           "Memos by David Liu on industries, companies, and notable reporting.",
-        eyebrow: "In-depth Research",
-        title: "In-depth Research",
+        eyebrow: "Blog",
+        title: "Blog",
         subtitle: "This is where I regularly write analysis and judgment pieces about industries.",
         publishedEyebrow: "Published memos",
         publishedTitle: "Recent memos.",
         futureNote:
           "Future published essays can be wired to MDX without changing this page structure.",
         backHome: "Back to homepage",
-        footerLabel: "In-depth Research",
+        footerLabel: "Blog",
         articleLabel: "Article",
         readingLabel: "Reading",
         annotations: {
@@ -226,7 +226,7 @@ export const messages: Record<Locale, Messages> = {
           hiddenPlaceholder: "Hidden note · click to restore",
           unlock: "Sign in to annotate",
         },
-        backToInsights: "Back to memos",
+        backToInsights: "Back to Blog",
         backToCitation: "Back to the citation in the text",
       },
       cv: {
@@ -248,15 +248,15 @@ export const messages: Record<Locale, Messages> = {
       posts: {
         title: "Posts",
         description:
-          "The older sample post archive has been retired. New essays, company notes, and reporting commentary now live in the In-depth Research section.",
-        insightsLink: "Go to In-depth Research",
+          "The older sample post archive has been retired. New essays, company notes, and reporting commentary now live on the Blog.",
+        insightsLink: "Go to the Blog",
       },
       sitemap: {
         title: "Sitemap",
         pages: {
           home: "Home",
           publications: "Publications",
-          insights: "Memos",
+          insights: "Blog",
           cv: "CV",
           teaching: "Teaching",
           talks: "Talks",
@@ -326,7 +326,7 @@ export const messages: Record<Locale, Messages> = {
   zh: {
     nav: {
       publications: "论文发表",
-      insights: "深度研究",
+      insights: "观察和思考",
       internships: "实习经历",
       cv: "简历",
       contact: "联系",
@@ -351,7 +351,7 @@ export const messages: Record<Locale, Messages> = {
           "刘泓宇的个人主页，收录 AI 投资与商业分析、语音模型研究和开源项目。",
         lead: "我专注于构建可信的语音与语言系统，研究方向涵盖主动交互、隐私评估，以及端到端语音对话智能。",
         currentFocusLabel: "当前关注：",
-        readInsights: "阅读深度研究",
+        readInsights: "阅读观察和思考",
         downloadCv: "下载简历",
         roles: [
           "语音语言模型可信性",
@@ -359,24 +359,24 @@ export const messages: Record<Locale, Messages> = {
           "智能体语音智能",
           "端到端语音对话系统",
         ],
-        insightsTitle: "深度研究",
-        insightsCta: "打开深度研究",
+        insightsTitle: "观察和思考",
+        insightsCta: "打开观察和思考",
         educationTitle: "教育经历",
         internshipTitle: "实习经历",
         researchTitle: "研究成果",
       },
       insights: {
-        metadataTitle: "深度研究",
+        metadataTitle: "观察和思考",
         metadataDescription:
           "刘泓宇 关于行业、公司和重要报道的思考与观察。",
-        eyebrow: "深度研究",
-        title: "深度研究",
+        eyebrow: "观察和思考",
+        title: "观察和思考",
         subtitle: "这里平常会写一些对行业的分析与判断。",
         publishedEyebrow: "已发布文章",
         publishedTitle: "近期思考与长文。",
         futureNote: "未来发布的文章可以接入 MDX，而无需改变这个页面结构。",
         backHome: "返回首页",
-        footerLabel: "深度研究",
+        footerLabel: "观察和思考",
         articleLabel: "文章",
         readingLabel: "正文",
         annotations: {
@@ -401,7 +401,7 @@ export const messages: Record<Locale, Messages> = {
           hiddenPlaceholder: "已隐藏的批注 · 点击恢复",
           unlock: "登录后启用批注",
         },
-        backToInsights: "返回深度研究",
+        backToInsights: "返回观察和思考",
         backToCitation: "返回正文中的引用位置",
       },
       cv: {
@@ -423,15 +423,15 @@ export const messages: Record<Locale, Messages> = {
       posts: {
         title: "文章归档",
         description:
-          "旧的示例文章归档已经移除。新的长文、公司笔记和报道评论现在放在深度研究页面。",
-        insightsLink: "前往深度研究",
+          "旧的示例文章归档已经移除。新的长文、公司笔记和报道评论现在放在观察和思考页面。",
+        insightsLink: "前往观察和思考",
       },
       sitemap: {
         title: "站点地图",
         pages: {
           home: "首页",
           publications: "论文发表",
-          insights: "深度研究",
+          insights: "观察和思考",
           cv: "简历",
           teaching: "教学经历",
           talks: "演讲报告",

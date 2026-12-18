@@ -18,8 +18,8 @@ interface AlignedPageShellProps {
 }
 
 const footerNote: Record<Locale, string> = {
-  en: "Industry analysis, insights and personal website · © 2026",
-  zh: "行业分析和洞察与个人网站 · © 2026",
+  en: "Blog and personal website · © 2026",
+  zh: "观察和思考 · 个人网站 · © 2026",
 };
 
 export function AlignedPageShell({

@@ -10,8 +10,8 @@ export function buildPageTitleDirectory(): PageTitleDirectory {
   const directory: PageTitleDirectory = {
     "/": { title: "个人主页", locale: "zh", canonicalPath: "/" },
     "/en/": { title: "Homepage", locale: "en", canonicalPath: "/" },
-    "/insights/": { title: "行业观察 · 全部文章", locale: "zh", canonicalPath: "/insights/" },
-    "/en/insights/": { title: "Industry Memos", locale: "en", canonicalPath: "/insights/" },
+    "/insights/": { title: "观察和思考 · 全部文章", locale: "zh", canonicalPath: "/insights/" },
+    "/en/insights/": { title: "Blog", locale: "en", canonicalPath: "/insights/" },
     "/projects/tradingagents/": {
       title: "TradingAgents 项目",
       locale: "zh",
