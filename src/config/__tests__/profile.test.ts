@@ -116,9 +116,23 @@ const selectorFixtures = {
             summary:
               "Chinese long-form piece on a16z's conversation with OpenAI's product lead about Computer Use, published on Z Potentials' WeChat account.",
             reads: {
-              value: "18,000",
+              value: "19,000",
               unit: "reads",
-              asOf: "as of 2026-11-08",
+              asOf: "as of 2026-12-22",
+            },
+          },
+          {
+            id: "zp-cathie-wood-ai-growth",
+            title: "喝点VC｜木头姐：AI不会以泡沫收场，预计未来五年全球实际GDP增速将升至7%至8%",
+            url: "https://mp.weixin.qq.com/s/amHxzuaZ9wl4SVRPpAdJvA",
+            byline: "Byline",
+            meta: "Z Potentials WeChat · 2026-12-22",
+            summary:
+              "Cathie Wood argues that the AI boom won’t end in a bubble and predicts that global real GDP growth will rise to 7%–8% within five years.",
+            reads: {
+              value: "15,000",
+              unit: "reads",
+              asOf: "as of 2026-12-22",
             },
           },
         ],
@@ -384,9 +398,21 @@ const selectorFixtures = {
             byline: "主编",
             meta: "Z Potentials 公众号 · 2026-11-08",
             reads: {
-              value: "1.8 万",
+              value: "1.9 万",
               unit: "阅读",
-              asOf: "截至 2026-11-08",
+              asOf: "截至 2026-12-22",
+            },
+          },
+          {
+            id: "zp-cathie-wood-ai-growth",
+            title: "喝点VC｜木头姐：AI不会以泡沫收场，预计未来五年全球实际GDP增速将升至7%至8%",
+            url: "https://mp.weixin.qq.com/s/amHxzuaZ9wl4SVRPpAdJvA",
+            byline: "主编",
+            meta: "Z Potentials 公众号 · 2026-12-22",
+            reads: {
+              value: "1.5 万",
+              unit: "阅读",
+              asOf: "截至 2026-12-22",
             },
           },
         ],

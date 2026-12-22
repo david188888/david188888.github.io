@@ -141,7 +141,17 @@ export const internshipRecords: readonly InternshipRecord[] = [
         date: "2026-11-08",
         englishSummary:
           "Chinese long-form piece on a16z's conversation with OpenAI's product lead about Computer Use, published on Z Potentials' WeChat account.",
-        reads: { count: 18000, asOf: "2026-11-08" },
+        reads: { count: 19000, asOf: "2026-12-22" },
+      },
+      {
+        id: "zp-cathie-wood-ai-growth",
+        title: "喝点VC｜木头姐：AI不会以泡沫收场，预计未来五年全球实际GDP增速将升至7%至8%",
+        url: "https://mp.weixin.qq.com/s/amHxzuaZ9wl4SVRPpAdJvA",
+        publisher: { en: "Z Potentials WeChat", zh: "Z Potentials 公众号" },
+        date: "2026-12-22",
+        englishSummary:
+          "Cathie Wood argues that the AI boom won’t end in a bubble and predicts that global real GDP growth will rise to 7%–8% within five years.",
+        reads: { count: 15000, asOf: "2026-12-22" },
       },
     ],
   },
