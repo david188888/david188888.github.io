@@ -43,7 +43,7 @@ export function AuthorProfile({ locale = defaultLocale }: AuthorProfileProps) {
             </a>
           )}
           <a
-            href={`mailto:${authorConfig.email}`}
+            href={`mailto:${authorConfig.email[locale]}`}
             className="text-[var(--global-text-color-light)] hover:text-[var(--global-link-color-hover)] transition-colors"
             aria-label="Email"
           >

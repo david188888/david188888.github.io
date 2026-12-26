@@ -151,7 +151,7 @@ export const internshipRecords: readonly InternshipRecord[] = [
         date: "2026-12-22",
         englishSummary:
           "Cathie Wood argues that the AI boom won’t end in a bubble and predicts that global real GDP growth will rise to 7%–8% within five years.",
-        reads: { count: 15000, asOf: "2026-12-22" },
+        reads: { count: 18000, asOf: "2026-12-26" },
       },
     ],
   },

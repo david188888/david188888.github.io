@@ -414,8 +414,8 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
               {copy.email}
             </h2>
             <div className="closing-links">
-              <a href={`mailto:${authorConfig.email}`}>
-                {authorConfig.email} <span aria-hidden="true">↗</span>
+              <a href={`mailto:${authorConfig.email[locale]}`}>
+                {authorConfig.email[locale]} <span aria-hidden="true">↗</span>
               </a>
             </div>
           </section>

@@ -130,9 +130,9 @@ const selectorFixtures = {
             summary:
               "Cathie Wood argues that the AI boom won’t end in a bubble and predicts that global real GDP growth will rise to 7%–8% within five years.",
             reads: {
-              value: "15,000",
+              value: "18,000",
               unit: "reads",
-              asOf: "as of 2026-12-22",
+              asOf: "as of 2026-12-26",
             },
           },
         ],
@@ -410,9 +410,9 @@ const selectorFixtures = {
             byline: "主编",
             meta: "Z Potentials 公众号 · 2026-12-22",
             reads: {
-              value: "1.5 万",
+              value: "1.8 万",
               unit: "阅读",
-              asOf: "截至 2026-12-22",
+              asOf: "截至 2026-12-26",
             },
           },
         ],

@@ -37,6 +37,18 @@ describe("HomePageView", () => {
     expect(html).toBe(renderToStaticMarkup(<HomePageView locale="zh" />));
     educationRecords.forEach((record) => expect(html).toContain(record.institution.zh));
     expect(html).not.toContain("South China Normal University");
+    expect(html).toContain('href="mailto:1697252093@qq.com"');
+    expect(html).toContain("1697252093@qq.com");
+    expect(html).toContain("1.8 万");
+  });
+
+  it("keeps the Gmail contact on the English homepage", () => {
+    const html = renderToStaticMarkup(<HomePageView locale="en" />);
+
+    expect(html).toContain(`href="mailto:${authorConfig.email.en}"`);
+    expect(html).toContain(authorConfig.email.en);
+    expect(html).not.toContain("1697252093@qq.com");
+    expect(html).toContain("18,000");
   });
 
   it("renders the approved reading order and opens on the featured analysis", () => {
