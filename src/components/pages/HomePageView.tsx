@@ -1,5 +1,6 @@
 import Link from "next/link";
 import "@/components/home/editorial.css";
+import { InternshipIllustration } from "@/components/home/InternshipIllustration";
 import { EditorialMasthead } from "@/components/home/EditorialMasthead";
 import { EditorialPaletteNote } from "@/components/home/EditorialPaletteNote";
 import { LatestInsightCarousel } from "@/components/home/LatestInsightCarousel";
@@ -7,7 +8,7 @@ import { editorialThemeScript } from "@/components/home/editorialTheme";
 import { authorConfig } from "@/config/author";
 import { ProfilePortrait } from "@/components/home/ProfilePortrait";
 import { getOpenSourceProjects, tradingAgentsProject } from "@/config/projects";
-import { getHomeEducation, getHomeInternships, getHomePublications } from "@/config/profile";
+import { getHomeEducation, getHomeInternships, getHomePublications, getInternshipNotes } from "@/config/profile";
 import { localizedHref } from "@/i18n/links";
 import { defaultLocale, type Locale } from "@/i18n/locales";
 import { getPublishedPosts } from "@/lib/content/posts";
@@ -85,6 +86,8 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
   const zh = locale === "zh";
   const education = getHomeEducation(locale);
   const internships = getHomeInternships(locale);
+  const notes = getInternshipNotes(locale);
+  const otherInternships = internships.filter((item) => !notes.some((note) => note.id === item.id));
   const papers = getHomePublications(locale);
   const openSource = getOpenSourceProjects(locale);
   const posts = getPublishedPosts(locale).map(({ slug, date }) => ({ slug, date }));
@@ -146,7 +149,7 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
                             {label}
                           </dt>
                           <dd>
-                            <a href={"#" + id}>{item.company}</a>
+                            <Link href={"#" + id}>{item.company}</Link>
                             {detail}
                           </dd>
                         </div>
@@ -161,21 +164,21 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
                       {papers
                         .filter((p) => p.id === "voxprivacy" || p.id === "voxsafebench")
                         .map((paper) => (
-                          <a key={paper.id} href={"#" + paper.id}>
+                          <Link key={paper.id} href={"#" + paper.id}>
                             <strong>{paper.id === "voxprivacy" ? "VoxPrivacy" : "VoxSafeBench"}</strong>
                             <span>{paper.venue}</span>
                             <i aria-hidden="true">↓</i>
-                          </a>
+                          </Link>
                         ))}
                     </div>
                   </div>
                   <div className="project-list">
                     <span className="label">{copy.project}</span>
-                    <a href="#projects">
+                    <Link href="#projects">
                       <strong>{tradingAgentsProject.name}</strong>
                       <span>{copy.reports}</span>
                       <i aria-hidden="true">↓</i>
-                    </a>
+                    </Link>
                   </div>
                 </div>
                 <div className="profile-footer">
@@ -188,7 +191,7 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
                     >
                       {copy.cv} ↗
                     </a>
-                    <a href="#contact">{copy.email} ↓</a>
+                    <Link href="#contact">{copy.email} ↓</Link>
                     <a href={"https://github.com/" + authorConfig.github} target="_blank" rel="noopener">
                       GitHub ↗
                     </a>
@@ -208,11 +211,35 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
           </div>
           <section id="experience" className="chapter" aria-labelledby="experience-title">
             <header className="chapter-head">
-              <span className="chapter-label">EXPERIENCE</span>
+              {zh && <span className="chapter-label">EXPERIENCE</span>}
               <h2 id="experience-title">{copy.experienceTitle}</h2>
             </header>
             <div className="record-list">
-              {internships.map((item) => {
+              <div className="internship-notes">
+                {notes.map((note) => (
+                  <article className="internship-card" id={note.id} key={note.id}>
+                    <Link
+                      href={localizedHref(`/experience/${note.slug}/`, locale)}
+                      aria-labelledby={`${note.id}-company ${note.id}-title ${note.id}-open`}
+                    >
+                      <header>
+                        <div>
+                          <h3 id={`${note.id}-company`}>{note.company}</h3>
+                          <p>{note.role}</p>
+                        </div>
+                        <InternshipIllustration slug={note.slug} />
+                      </header>
+                      <p className="note-period">{note.time} · {note.meta}</p>
+                      <p className="note-title" id={`${note.id}-title`}>{note.title}</p>
+                      <p className="note-summary">{note.summary}</p>
+                      <span className="note-open" id={`${note.id}-open`}>
+                        {zh ? "阅读实习手记" : "Read my notes"} <span aria-hidden="true">→</span>
+                      </span>
+                    </Link>
+                  </article>
+                ))}
+              </div>
+              {otherInternships.map((item) => {
                 const isCurrent = item.time.includes("至今") || item.time.includes("Present");
                 return (
                   <article className="experience-row" key={item.id} id={item.id}>

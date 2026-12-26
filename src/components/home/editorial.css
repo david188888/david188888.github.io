@@ -1342,12 +1342,9 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
   .ed-root.ed-home #reading article:not([hidden]) { animation: none; }
 }
 
-/* ── Insights navigation ──────────────────────────────────────────────────
-   Insights is the only masthead section that is a page of its own, so its
-   link keeps the accent colour on every page and is underlined while the
-   reader is inside it (aria-current="page" comes from AlignedPageShell). */
+/* Highlight the current section, defaulting to Insights on the homepage. */
 .ed-root .masthead-nav a.masthead-nav-feature { color: var(--ed-accent-text); }
-.ed-root .masthead-nav a[aria-current="page"] {
+.ed-root .masthead-nav a:is([aria-current="page"],[aria-current="location"]) {
   color: var(--ed-accent-text);
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -1519,4 +1516,130 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
 @media (max-width: 650px) {
   .ed-root .aligned-page-shell--insights-list .home-latest-insight::before { left: -10px; top: 23px; bottom: 26px; }
   .ed-root .insight-index-more { margin-left: 0; }
+}
+
+/* Two linked internship notes, followed by the remaining résumé entries. */
+.ed-root.ed-home #experience { scroll-margin-top: 0; }
+.ed-root .internship-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+  margin-bottom: 28px;
+}
+.ed-root .internship-card > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(20px, 2vw, 30px);
+  border: 1px solid var(--ed-line);
+  border-top: 2px solid var(--ed-accent-text);
+  background: color-mix(in srgb, var(--ed-bg), var(--ed-wash) 24%);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 711px) {
+    /* Share the five content rows even when a job title wraps. */
+    .ed-root .internship-notes { row-gap: 0; }
+    .ed-root .internship-card, .ed-root .internship-card > a {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+    }
+  }
+}
+.ed-root .internship-card header { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.ed-root .internship-card h3 { font: 500 clamp(22px, 1.9vw, 26px)/1.3 Georgia, var(--ed-serif); }
+.ed-root .internship-card header p, .ed-root .note-role { margin-top: 6px; font-size: 13px; line-height: 1.6; font-weight: 500; }
+.ed-root .internship-illustration { width: 29%; max-width: 118px; color: var(--ed-accent-text); flex: none; }
+.ed-root .note-period { color: var(--ed-muted); margin-top: 6px; font-size: 12px; line-height: 1.65; font-variant-numeric: tabular-nums; }
+.ed-root .note-title {
+  margin-top: 20px;
+  border-top: 1px solid var(--ed-line);
+  padding-top: 20px;
+  font: 500 clamp(21px, 1.82vw, 26px)/1.45 Georgia, var(--ed-serif);
+  text-wrap: balance;
+}
+.ed-root .note-summary { margin: 10px 0 22px; font-size: 14px; line-height: 1.8; text-wrap: pretty; color: var(--ed-body-ink); }
+.ed-root:lang(zh) .note-summary, .ed-root .note-hero h1, .ed-root .note-section h2 { text-wrap: balance; }
+.ed-root .note-open { display: flex; align-items: center; gap: 12px; margin-top: auto; color: var(--ed-accent-text); font-size: 13px; font-weight: 600; }
+.ed-root .note-open span { font: 20px/1 Georgia, serif; transition: transform 180ms ease; }
+.ed-root .internship-card:target > a,
+.ed-root .internship-card > a:is(:hover,:focus-visible) { border-color: var(--ed-accent-text); background: var(--ed-wash); }
+@media (prefers-reduced-motion: no-preference) {
+  .ed-root .internship-card > a:is(:hover,:focus-visible) .note-open span { transform: translateX(5px); }
+}
+
+/* Internship reading pages */
+.ed-root.ed-note main { border-top: 2px solid var(--ed-accent); }
+.ed-root .note-hero, .ed-root .note-section, .ed-root .note-navigation {
+  display: grid;
+  grid-template-columns: minmax(194px, 265px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 90px);
+  max-width: 1070px;
+  margin: 0 auto;
+  padding-block: clamp(28px, 3vw, 44px);
+}
+.ed-root .note-hero { padding-block: clamp(40px, 4.6vw, 70px); }
+.ed-root .note-identity .record-org { margin-top: 20px; font-size: 28px; }
+.ed-root .note-identity .internship-illustration { margin-top: 20px; width: 130px; max-width: 100%; }
+.ed-root .note-hero h1 { font: 500 clamp(36px, 3.7vw, 54px)/1.3 Georgia, var(--ed-serif); letter-spacing: -.02em; }
+.ed-root .note-lead { margin-top: 22px; color: var(--ed-body-ink); font: 500 20px/1.85 Georgia, var(--ed-serif); text-wrap: pretty; }
+.ed-root .note-credit { margin-top: 18px; font-size: 13px; color: var(--ed-accent-text); font-weight: 600; }
+.ed-root .note-section, .ed-root .note-navigation { border-top: 1px solid var(--ed-line); }
+.ed-root .note-section h2 { font: 500 23px/1.5 Georgia, var(--ed-serif); color: var(--ed-accent-text); }
+.ed-root .note-section p { font-size: 16.5px; line-height: 2; color: var(--ed-body-ink); text-wrap: pretty; }
+.ed-root .note-section p + p { margin-top: 1em; }
+.ed-root .note-reading {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 0;
+  color: var(--ed-accent-text);
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--ed-line);
+}
+.ed-root .note-reading:hover { border-color: currentColor; }
+.ed-root .note-example {
+  margin-block: 22px;
+  padding-inline: clamp(16px, 2vw, 26px);
+  background: var(--ed-wash);
+}
+.ed-root .note-example > div {
+  display: grid;
+  grid-template-columns: minmax(112px, 30%) minmax(0, 1fr);
+  gap: 4px 22px;
+  align-items: baseline;
+  padding-block: 16px;
+}
+.ed-root .note-example > div + div { border-top: 1px solid var(--ed-line); }
+.ed-root .note-example dt { color: var(--ed-accent-text); font: 500 18px/1.5 Georgia, var(--ed-serif); }
+.ed-root .note-example dd { margin: 0; font-size: 15px; line-height: 1.8; color: var(--ed-body-ink); }
+@media (max-width: 580px) {
+  .ed-root .note-example > div { grid-template-columns: minmax(0, 1fr); }
+  .ed-root .note-example dt { font-size: 17px; }
+}
+.ed-root .note-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; color: var(--ed-accent-text); }
+.ed-root .note-navigation a { font-size: 14px; padding-block: 10px; }
+.ed-root .note-navigation a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ed-root:lang(en) .note-title, .ed-root:lang(en) .note-hero h1 { line-height: 1.2; }
+.ed-root:lang(en) .note-section p { line-height: 1.8; }
+@media (max-width: 850px) {
+  .ed-root .note-hero, .ed-root .note-section { grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 680px; }
+  .ed-root .note-identity { position: relative; padding-right: 24%; }
+  .ed-root .note-identity .internship-illustration { position: absolute; right: 0; top: 16px; width: 24%; }
+  .ed-root .note-identity .record-org { margin-top: 10px; font-size: 23px; }
+  .ed-root .note-hero { padding-block: 28px; gap: 26px; }
+  .ed-root .note-hero h1 { font-size: clamp(29px, 6vw, 38px); }
+  .ed-root .note-lead { font-size: 18px; margin-top: 14px; }
+  .ed-root .note-section h2 { font-size: 21px; }
+  .ed-root .note-section p { font-size: 16px; line-height: 1.9; }
+}
+@media (max-width: 710px) {
+  .ed-root .internship-notes { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 22px; }
+  .ed-root .internship-card > a { padding: 19px 20px; }
+  .ed-root .note-title { padding-top: 14px; margin-top: 14px; }
+  .ed-root .note-summary { margin: 8px 0 16px; }
+  .ed-root.ed-note .masthead { padding-block: 13px; gap: 12px; }
+  .ed-root.ed-note .masthead-nav { justify-content: space-between; gap: 7px; }
+  .ed-root.ed-note:lang(en) .masthead-nav { font-size: clamp(10px, 2.8vw, 12px); gap: 4px; }
 }

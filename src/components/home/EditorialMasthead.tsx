@@ -24,7 +24,7 @@ interface EditorialMastheadProps {
   locale?: Locale;
   variant?: EditorialMastheadVariant;
   /** Section the current page belongs to; its link is marked `aria-current`. */
-  current?: "insights";
+  current?: "insights" | "experience";
 }
 
 function sectionHref(href: string, variant: EditorialMastheadVariant, locale: Locale) {
@@ -38,6 +38,7 @@ export function EditorialMasthead({
   current,
 }: EditorialMastheadProps) {
   const navLabel = locale === "zh" ? "页面导航" : "Page navigation";
+  const currentType = current === "experience" ? "location" : "page";
 
   return (
     <header className="masthead">
@@ -55,17 +56,13 @@ export function EditorialMasthead({
         <nav className="masthead-nav" aria-label={navLabel}>
           {sectionLinks.map((item) => {
             const href = sectionHref(item.href, variant, locale);
-            // Insights is the one section that is its own page, so it keeps the
-            // accent colour everywhere and is underlined while you are inside it.
+            // The notes live under a homepage section rather than an index page.
             const linkProps = {
-              className: item.id === "insights" ? "masthead-nav-feature" : undefined,
-              "aria-current": item.id === current ? ("page" as const) : undefined,
-            };
-            return href.startsWith("#") ? (
-              <a key={item.id} href={href} {...linkProps}>
-                {item.label[locale]}
-              </a>
-            ) : (
+              className: item.id === (current ?? "insights") ? "masthead-nav-feature" : undefined,
+              "aria-current": item.id === current ? currentType : undefined,
+            } as const;
+            // Keep hash jumps in the router history so Back can restore the section.
+            return (
               <Link key={item.id} href={href} {...linkProps}>
                 {item.label[locale]}
               </Link>

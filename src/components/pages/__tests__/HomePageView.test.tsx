@@ -10,7 +10,7 @@ import { getPublishedPosts } from "@/lib/content/posts";
 
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-    <a href={String(href)} {...props}>
+    <a href={String(href)} data-router-hash={href?.startsWith("#") ? "" : undefined} {...props}>
       {children}
     </a>
   ),
@@ -23,6 +23,7 @@ vi.mock("@/components/home/EditorialMasthead", () => ({
 import { HomePageView } from "../HomePageView";
 import { TradingAgentsPageView } from "../TradingAgentsPageView";
 import HomePage from "@/app/page";
+import InternshipPage, { generateMetadata, generateStaticParams } from "@/app/experience/[slug]/page";
 
 const sectionOrder = ["experience", "projects", "research", "education", "contact"];
 
@@ -177,7 +178,15 @@ describe("HomePageView", () => {
     expect(html).toContain(locale === "zh" ? "港中深语音团队" : "speech team at CUHK-Shenzhen");
     expect(html).toContain('src="/images/david-liu.png"');
     expect(existsSync("public/images/david-liu.png")).toBe(true);
-    for (const [, id] of profile.matchAll(/href="#([^"]+)"/g)) expect(html).toContain('id="' + id + '"');
+  });
+
+  it.each(["en", "zh"] as const)("keeps %s profile jumps in the router history", (locale) => {
+    const html = renderToStaticMarkup(<HomePageView locale={locale} />);
+    const profile = html.split("</aside>")[0];
+    for (const id of ["iosf-ventures-ai-investment", "insta360-speech-algorithm", "voxprivacy", "voxsafebench", "projects", "contact"]) {
+      expect(profile).toContain(`href="#${id}" data-router-hash=""`);
+      expect(html).toContain(`id="${id}"`);
+    }
   });
 
   it("goes straight from the hero frame to the experience record without the investment lens bridge", () => {
@@ -197,7 +206,8 @@ describe("HomePageView", () => {
     internshipRecords.forEach((record) => {
       expect(html).toContain(escapeHtml(record.homeCompany?.[locale] ?? record.company[locale]));
       expect(html).toContain(escapeHtml(record.role[locale]));
-      expect(html).toContain(escapeHtml(record.description[locale]));
+      expect(html).toContain(`id="${record.id}"`);
+      expect(html).toContain(escapeHtml(record.note?.[locale].summary ?? record.description[locale]));
       record.works?.forEach((work) => {
         expect(html).toContain(escapeHtml(work.title));
         expect(html).toContain(work.url);
@@ -219,6 +229,56 @@ describe("HomePageView", () => {
     expect(research).not.toMatch(/第二作者|Second author|已录用|Accepted/);
     expect(research).toContain(locale === "zh" ? "第一作者" : "First author");
     expect(research).not.toMatch(/Poster|海报/);
+  });
+});
+
+describe("Internship notes", () => {
+  it("exports only the two featured stories", () => {
+    expect(generateStaticParams()).toEqual([{ slug: "iosf" }, { slug: "insta360" }]);
+  });
+
+  it.each(["zh", "en"] as const)("shows the %s work overview before the reflections and links back to Experience", async (locale) => {
+    const home = renderToStaticMarkup(<HomePageView locale={locale} />);
+    const prefix = locale === "en" ? "/en/" : "/";
+    const chapter = home.split('id="experience"')[1].split("</section>")[0];
+    expect(chapter.match(/class="internship-card"/g)).toHaveLength(2);
+    expect(chapter.match(/class="experience-row"/g)).toHaveLength(2);
+    for (const record of internshipRecords) {
+      if (!record.note) continue;
+      const { slug } = record.note;
+      const note = record.note[locale];
+      expect(chapter).toContain(`href="${prefix}experience/${slug}/"`);
+      expect(chapter).toContain(`aria-labelledby="${record.id}-company ${record.id}-title ${record.id}-open"`);
+      for (const part of ["company", "title", "open"]) {
+        expect(chapter).toContain(`id="${record.id}-${part}"`);
+      }
+      expect(chapter).toContain(escapeHtml(note.title));
+      expect(chapter).not.toContain(escapeHtml(note.lead));
+      const props = { params: Promise.resolve({ slug, ...(locale === "en" ? { locale } : {}) }) };
+      const html = renderToStaticMarkup(await InternshipPage(props));
+      expect((await generateMetadata(props)).title).toContain(note.title);
+      expect(html).toContain(`<h1>${escapeHtml(note.title)}</h1>`);
+      expect(html).toContain(escapeHtml(note.lead));
+      expect(html).not.toMatch(/提纲预览|OUTLINE/);
+      for (const section of note.sections) {
+        expect(html).toContain(escapeHtml(section.heading));
+        for (const paragraph of section.paragraphs) expect(html).toContain(escapeHtml(paragraph));
+        if (section.takeaway) expect(html).toContain(escapeHtml(section.takeaway));
+        for (const [label, meaning] of section.example ?? []) {
+          expect(html).toContain(escapeHtml(label));
+          expect(html).toContain(escapeHtml(meaning));
+        }
+        if (section.reading) {
+          const { href } = section.reading;
+          expect(html).toContain(`href="${prefix}${href.slice(1)}"`);
+          expect(getPublishedPosts(locale).some((post) => href === `/insights/${post.slug}/`)).toBe(true);
+        }
+      }
+      expect(html.indexOf(escapeHtml(note.lead))).toBeLessThan(html.indexOf('<section class="note-section">'));
+      expect(html).not.toContain(escapeHtml(record.description[locale]));
+      expect(html).toContain(`href="${prefix}#experience"`);
+      expect(html).toContain(`href="${prefix}experience/${slug === "iosf" ? "insta360" : "iosf"}/"`);
+    }
   });
 });
 
