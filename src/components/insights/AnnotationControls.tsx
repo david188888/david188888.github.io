@@ -481,6 +481,7 @@ export function AnnotationControls({ slug, locale, labels }: AnnotationControlsP
                 strokeLinecap="round"
               />
             </svg>
+            {locale === "zh" ? "批注" : "Notes"}
           </button>
         )}
       </div>

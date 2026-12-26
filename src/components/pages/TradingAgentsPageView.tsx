@@ -1,5 +1,6 @@
 import Link from "next/link";
 import "@/components/home/editorial.css";
+import { EditorialFooter } from "@/components/home/EditorialFooter";
 import { EditorialMasthead } from "@/components/home/EditorialMasthead";
 import { editorialThemeScript } from "@/components/home/editorialTheme";
 import { tradingAgentsProject } from "@/config/projects";
@@ -13,7 +14,7 @@ interface TradingAgentsPageViewProps {
 const copy = {
   zh: {
     kicker: "开源项目 / A 股研究",
-    subtitle: "一份能逐条查证的公司研报",
+    subtitle: "研报里的判断，有哪些依据和反证？",
     repository: "我的项目仓库 ↗",
     upstream: "上游项目 ↗",
     demoLabel: "25 秒项目演示",
@@ -26,10 +27,10 @@ const copy = {
       { title: "哪些证据有助于判断盈利前景？", body: "客户确认和批量订单有助于验证需求，库存周转和回款情况则反映销售转化为现金的进度。" },
     ],
     extensionTitle: "A 股投研与证据核查",
-    extensionIntro: "基于 TauricResearch/TradingAgents 的多智能体框架，扩展 A 股公司研究流程，引入独立的投资假设核查机制，并将研报中的关键判断与原始资料关联。",
+    extensionIntro: "我基于 TauricResearch/TradingAgents 扩展了 A 股研究流程，加入独立复核环节，并将研报中的关键判断与原始资料关联。",
     steps: [
-      { title: "分别分析", body: "三个智能体分别分析公司经营、重要公告和市场表现，在互不查看初稿的情况下独立形成判断。" },
-      { title: "寻找反例", body: "由独立的智能体查找反证，提出其他可能的解释。原有判断经复核后可保留、修订或撤回。" },
+      { title: "分别分析", body: "三个智能体分头研究公司经营、重大事件以及估值与市场表现，独立形成判断，互不查看初稿。" },
+      { title: "寻找反例", body: "遇到需要复核的判断，另一个智能体会寻找反证，提出其他可能的解释。原分析者可回应质疑，也可修正或撤回判断。" },
       { title: "回查原文", body: "展开「查看保存依据」可以读到保存的资料片段和来源。报告也会列出研究限制和后续核查事项。证据不足时，系统可以暂不评级。" },
     ],
     architectureSource: "查看研究流程和代码说明 ↗",
@@ -37,11 +38,10 @@ const copy = {
     attributionSuffix: "。",
     note: "项目仅用于研究，不构成投资建议。",
     backToProjects: "← 返回项目与开源",
-    footerNote: "观察和思考 · 个人网站 · © 2026",
   },
   en: {
     kicker: "Open source / Chinese A-shares",
-    subtitle: "An equity report you can check, claim by claim",
+    subtitle: "What supports a finding, and what could change it?",
     repository: "My repository ↗",
     upstream: "Original project ↗",
     demoLabel: "25-second demo",
@@ -56,7 +56,7 @@ const copy = {
     extensionTitle: "A-share research and evidence verification",
     extensionIntro: "I extended the TauricResearch/TradingAgents framework for Chinese A-shares, adding an independent review of investment assumptions and linking key findings to their sources.",
     steps: [
-      { title: "Independent analysis", body: "Three AI analysts review business performance, company announcements and market activity separately. Each writes a first assessment without seeing the other drafts." },
+      { title: "Independent analysis", body: "One agent studies the business, a second tracks significant events, and a third examines valuation and market conditions. Each writes an assessment without seeing the other drafts." },
       { title: "A second opinion", body: "For claims that need review, another AI looks for counterevidence and alternative explanations. The original analyst can respond, revise or withdraw the claim." },
       { title: "Source checks", body: "Expand the evidence under a finding to see saved excerpts and sources. The report lists limitations and follow-up questions. It can withhold a rating when evidence is thin." },
     ],
@@ -65,7 +65,6 @@ const copy = {
     attributionSuffix: ".",
     note: "For research only. The report is not investment advice.",
     backToProjects: "← Back to projects",
-    footerNote: "Blog and personal website · © 2026",
   },
 };
 
@@ -73,11 +72,12 @@ export function TradingAgentsPageView({ locale = defaultLocale }: TradingAgentsP
   const text = copy[locale];
 
   return (
-    <div className="ed-root">
+    <div className="ed-root ed-project" lang={locale === "zh" ? "zh-CN" : "en"}>
       <script dangerouslySetInnerHTML={{ __html: editorialThemeScript }} />
       <div className="ed-site">
         <EditorialMasthead locale={locale} variant="project" />
         <main>
+          <Link className="return-projects" href={localizedHref("/#projects", locale)}>{text.backToProjects}</Link>
           <div className="ta-intro">
             <header className="detail-hero">
               <p className="project-kicker">{text.kicker}</p>
@@ -153,12 +153,7 @@ export function TradingAgentsPageView({ locale = defaultLocale }: TradingAgentsP
             </div>
           </div>
         </main>
-        <footer className="foot">
-          <div>
-            <Link href={localizedHref("/#projects", locale)}>{text.backToProjects}</Link>
-          </div>
-          <p className="foot-note">{text.footerNote}</p>
-        </footer>
+        <EditorialFooter locale={locale} />
       </div>
     </div>
   );

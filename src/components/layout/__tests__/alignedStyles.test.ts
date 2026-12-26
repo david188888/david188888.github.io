@@ -46,10 +46,20 @@ describe("aligned page CSS contracts", () => {
     expect(css).toMatch(/\.aligned-quick-nav\s*\{[\s\S]*?display:\s*flex/);
   });
 
-  it("restores a scoped editorial rhythm without changing the annotation grid", () => {
-    expect(editorialCss).toMatch(/\.ed-root \.aligned-article-prose\s*\{[\s\S]*?font-size:\s*17px[\s\S]*?line-height:\s*1\.85/);
-    expect(editorialCss).toMatch(/\.ed-root \.aligned-article-prose \.insight-body > p[\s\S]*?margin-top:\s*1\.8em/);
-    expect(editorialCss).toMatch(/\.ed-root \.aligned-article-prose \.insight-body > h2[\s\S]*?margin-top:\s*2\.8em/);
+  it("uses a three-second progress line and switches off motion when requested", () => {
+    expect(editorialCss).toContain("animation: ed-timer 3s linear both");
+    expect(editorialCss).toMatch(/\.ed-root \.essay-stage article\s*\{\s*grid-area: 1\/1/);
+    expect(editorialCss).toMatch(/prefers-reduced-motion: reduce[\s\S]*animation: none !important/);
+  });
+
+  it("keeps text narrower than figures and restores the mobile reading measure", () => {
+    expect(editorialCss).toContain("--ed-column: 42.75rem");
+    expect(editorialCss).toContain("--ed-size: 1.125rem");
+    expect(editorialCss).toContain("--ed-leading: 1.833333");
+    expect(editorialCss).toMatch(/@media \(max-width: 760px\)[\s\S]*?--ed-size: 1\.0625rem/);
+    expect(editorialCss).toContain("width: var(--figure)");
+    expect(editorialCss).toContain("font: 400 var(--ed-size)/var(--ed-leading) var(--ed-reading)");
+    expect(editorialCss).toContain("margin: 3rem 0 .8125rem");
     expect(editorialCss).toMatch(/\.ed-root \.aligned-article-prose code::before[\s\S]*?content:\s*none/);
     expect(editorialCss).toMatch(/\.ed-root \.aligned-article-prose code::after[\s\S]*?content:\s*none/);
     expect(editorialCss).toMatch(/\.ed-root \.aligned-article-prose \.insight-body > \.note-pair > p/);

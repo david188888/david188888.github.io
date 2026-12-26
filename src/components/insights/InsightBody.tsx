@@ -10,7 +10,7 @@ export function InsightBody({ body, citationBackLabel }: InsightBodyProps) {
   return (
     <div
       className="insight-body"
-      dangerouslySetInnerHTML={{ __html: renderMarkdownToHtml(body, { citationBackLabel }) }}
+      dangerouslySetInnerHTML={{ __html: renderMarkdownToHtml(body, { citationBackLabel, readingLayout: true }) }}
     />
   );
 }

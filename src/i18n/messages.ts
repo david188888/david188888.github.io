@@ -193,9 +193,9 @@ export const messages: Record<Locale, Messages> = {
         metadataTitle: "Blog",
         metadataDescription:
           "Memos by David Liu on industries, companies, and notable reporting.",
-        eyebrow: "Blog",
-        title: "Blog",
-        subtitle: "This is where I regularly write analysis and judgment pieces about industries.",
+        eyebrow: "Writing",
+        title: "Writing",
+        subtitle: "My research on industries, companies and investment decisions.",
         publishedEyebrow: "Published memos",
         publishedTitle: "Recent memos.",
         futureNote:
@@ -226,7 +226,7 @@ export const messages: Record<Locale, Messages> = {
           hiddenPlaceholder: "Hidden note · click to restore",
           unlock: "Sign in to annotate",
         },
-        backToInsights: "Back to Blog",
+        backToInsights: "Back to writing",
         backToCitation: "Back to the citation in the text",
       },
       cv: {

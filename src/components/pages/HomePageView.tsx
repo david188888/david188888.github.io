@@ -2,7 +2,7 @@ import Link from "next/link";
 import "@/components/home/editorial.css";
 import { InternshipIllustration } from "@/components/home/InternshipIllustration";
 import { EditorialMasthead } from "@/components/home/EditorialMasthead";
-import { EditorialPaletteNote } from "@/components/home/EditorialPaletteNote";
+import { EditorialFooter } from "@/components/home/EditorialFooter";
 import { LatestInsightCarousel } from "@/components/home/LatestInsightCarousel";
 import { editorialThemeScript } from "@/components/home/editorialTheme";
 import { authorConfig } from "@/config/author";
@@ -19,17 +19,14 @@ interface HomePageViewProps {
 
 const homeCopy = {
   zh: {
-    investment: "投资研究",
     investing: "开展早期 AI 项目尽调，独立撰写投资报告",
-    engineering: "模型研发",
     speech: "开发端侧语音意图识别模型，参与语音大模型评测",
     focus: "当前关注",
     interests: "企业战略、战略投资与 AI 商业化",
     study: "数据科学硕士在读 · 2028 届",
-    papers: "论文研究",
+    papers: "论文",
     project: "开源项目",
-    reports: "多智能体研报生成",
-    cv: "查看简历",
+    cv: "个人简历",
     email: "联系我",
     experienceTitle: "实习经历",
     currentBadge: "现任",
@@ -39,27 +36,20 @@ const homeCopy = {
     paperLabel: "阅读论文 ↗",
     educationTitle: "教育背景",
     projectsTitle: "项目与开源",
-    projectsDescription: "聚焦多智能体投研与证据核查，支持从研究结论回溯原始资料。",
     projectKicker: "A 股研究工具 · 开源扩展",
-    summary:
-      "基于 TauricResearch/TradingAgents 扩展 A 股研报生成流程，设计财务分析、估值与风险评估任务，引入独立智能体核查投资假设、检索反证并提出替代解释。",
-    projectCaption: "沃尔核材研究 · 查看 25 秒演示",
-    projectDetail: "项目详情 →",
+    projectDetail: "项目详情与演示 →",
     upstreamLabel: "上游项目 ↗",
     openSourceKicker: "开源贡献",
   },
   en: {
-    investment: "Investing",
     investing: "Conduct due diligence on early-stage AI companies and author investment reports.",
-    engineering: "Speech AI",
     speech: "Developed an on-device speech intent model and helped evaluate speech LLMs.",
     focus: "Focus",
     interests: "Corporate strategy, investing and AI commercialization",
     study: "MSc Data Science, 2028",
-    papers: "Papers",
-    project: "Project",
-    reports: "Equity reports",
-    cv: "View CV",
+    papers: "Paper",
+    project: "Open source",
+    cv: "Résumé",
     email: "Contact me",
     experienceTitle: "Experience",
     currentBadge: "Present",
@@ -69,13 +59,8 @@ const homeCopy = {
     paperLabel: "Read paper ↗",
     educationTitle: "Education",
     projectsTitle: "Projects and open source",
-    projectsDescription:
-      "Multi-agent equity research with source verification for individual claims.",
     projectKicker: "A-share research · Open-source extension",
-    summary:
-      "Extended TauricResearch/TradingAgents for Chinese A-share research. Designed workflows for financial analysis, valuation and risk assessment, with a separate agent to test investment assumptions against counterevidence and alternative explanations.",
-    projectCaption: "Woer Heat-Shrinkable Material · Watch the 25-second demo",
-    projectDetail: "Project details →",
+    projectDetail: "Project details and demo →",
     upstreamLabel: "Upstream project ↗",
     openSourceKicker: "Open-source contribution",
   },
@@ -90,128 +75,85 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
   const otherInternships = internships.filter((item) => !notes.some((note) => note.id === item.id));
   const papers = getHomePublications(locale);
   const openSource = getOpenSourceProjects(locale);
-  const posts = getPublishedPosts(locale).map(({ slug, date }) => ({ slug, date }));
+  const slugs = getPublishedPosts(locale).map((post) => post.slug);
+  const featuredPaper = papers.find((paper) => paper.id === "voxprivacy");
+  const projectHref = localizedHref(tradingAgentsProject.detailHref, locale);
   const highlights = [
-    {
-      id: "iosf-ventures-ai-investment",
-      label: copy.investment,
-      detail: copy.investing,
-      icon: (
-        <svg aria-hidden="true" viewBox="0 0 32 22">
-          <path d="M2 19h28M4 14l8-7 6 4 10-9m-6 0h6v6" />
-          <path opacity=".55" d="M6 17v-1m6 1v-6m6 6v-2m6 2V10" />
-        </svg>
-      ),
-    },
-    {
-      id: "insta360-speech-algorithm",
-      label: copy.engineering,
-      detail: copy.speech,
-      icon: (
-        <svg aria-hidden="true" viewBox="0 0 32 22">
-          <path d="M1 10v2m3-5v8m3-11v14m3-16v18m3-13v8m3-6v4m3-8v12m3-14v16m3-13v10m3-8v6m3-4v2" />
-        </svg>
-      ),
-    },
+    { id: "iosf-ventures-ai-investment", detail: copy.investing },
+    { id: "insta360-speech-algorithm", detail: copy.speech },
   ];
+
   return (
     <div className="ed-root ed-home" lang={zh ? "zh-CN" : "en"}>
       <script dangerouslySetInnerHTML={{ __html: editorialThemeScript }} />
       <div className="ed-site">
         <EditorialMasthead locale={locale} />
         <main>
-          <div className="home-hero">
-            <section
-              className="home-hero-frame"
-              aria-label={zh ? "个人介绍与观察和思考" : "Profile and featured analysis"}
-            >
-              <aside className="profile" aria-labelledby="profile-name">
-                <div className="identity">
-                  <ProfilePortrait />
-                  <div className="caption">
-                    <h1 id="profile-name">{authorConfig.nameLocalized[locale]}</h1>
-                    <p>{zh ? education[0].title : "CUHK-Shenzhen"}</p>
-                    <p className="study">{copy.study}</p>
+          <section className="intro" aria-labelledby="profile-name">
+            <div className="identity">
+              <h1 id="profile-name">{authorConfig.nameLocalized[locale]}</h1>
+              <p className="study">
+                <span>{zh ? education[0].title : "CUHK-Shenzhen"}</span>
+                <span>{copy.study}</span>
+              </p>
+            </div>
+            <ProfilePortrait />
+            <p className="focus"><span className="sr-only">{copy.focus} </span>{copy.interests}</p>
+            <dl className="roles">
+              {highlights.map(({ id, detail }) => {
+                const item = internships.find((record) => record.id === id);
+                return item && (
+                  <div key={id}>
+                    <dt><Link href={`#${id}`}>{item.company}</Link></dt>
+                    <dd>{detail}</dd>
                   </div>
+                );
+              })}
+            </dl>
+            <nav className="contact" aria-label={zh ? "个人链接" : "Profile links"}>
+              <div className="actions">
+                <a className="contact-primary" href={`/files/Resume_${locale}.pdf`} target="_blank" rel="noopener">
+                  {copy.cv}<span aria-hidden="true">↗</span>
+                </a>
+                <Link href="#contact">{copy.email}<span aria-hidden="true">↓</span></Link>
+              </div>
+              <div className="networks">
+                <a href={`https://github.com/${authorConfig.github}`} target="_blank" rel="noopener">
+                  GitHub<span aria-hidden="true">↗</span>
+                </a>
+                <a aria-label="Google Scholar" href={authorConfig.googlescholar} target="_blank" rel="noopener">
+                  Scholar<span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </nav>
+          </section>
+          <section className="selected-work" id="featured" aria-labelledby="featured-title">
+            <header>
+              <h2 id="featured-title">{zh ? "代表作" : "Selected work"}</h2>
+              <Link href={localizedHref("/insights/", locale)}>{zh ? "全部文章" : "All writing"} →</Link>
+            </header>
+            <LatestInsightCarousel locale={locale} publishedSlugs={slugs} />
+            {featuredPaper && (
+              <Link href={`#${featuredPaper.id}`} className="selection">
+                <span className="category">{copy.papers}</span>
+                <div>
+                  <h3>{featuredPaper.title}</h3>
+                  <p>{featuredPaper.venue}</p>
                 </div>
-                <div className="target">
-                  <span>{copy.focus}</span>
-                  <p>{copy.interests}</p>
-                </div>
-                <dl className="focus-areas">
-                  {highlights.map(({ id, label, detail, icon }) => {
-                    const item = internships.find((record) => record.id === id);
-                    return (
-                      item && (
-                        <div key={id}>
-                          <dt>
-                            {icon}
-                            {label}
-                          </dt>
-                          <dd>
-                            <Link href={"#" + id}>{item.company}</Link>
-                            {detail}
-                          </dd>
-                        </div>
-                      )
-                    );
-                  })}
-                </dl>
-                <div className="work-index">
-                  <div className="bench-list">
-                    <span className="label">{copy.papers}</span>
-                    <div>
-                      {papers
-                        .filter((p) => p.id === "voxprivacy" || p.id === "voxsafebench")
-                        .map((paper) => (
-                          <Link key={paper.id} href={"#" + paper.id}>
-                            <strong>{paper.id === "voxprivacy" ? "VoxPrivacy" : "VoxSafeBench"}</strong>
-                            <span>{paper.venue}</span>
-                            <i aria-hidden="true">↓</i>
-                          </Link>
-                        ))}
-                    </div>
-                  </div>
-                  <div className="project-list">
-                    <span className="label">{copy.project}</span>
-                    <Link href="#projects">
-                      <strong>{tradingAgentsProject.name}</strong>
-                      <span>{copy.reports}</span>
-                      <i aria-hidden="true">↓</i>
-                    </Link>
-                  </div>
-                </div>
-                <div className="profile-footer">
-                  <nav className="contact" aria-label={zh ? "个人链接" : "Profile links"}>
-                    <a
-                      className="contact-primary"
-                      href={zh ? "/files/Resume_zh.pdf" : "/files/Resume_en.pdf"}
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      {copy.cv} ↗
-                    </a>
-                    <Link href="#contact">{copy.email} ↓</Link>
-                    <a href={"https://github.com/" + authorConfig.github} target="_blank" rel="noopener">
-                      GitHub ↗
-                    </a>
-                    <a
-                      aria-label="Google Scholar"
-                      href={authorConfig.googlescholar}
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      Scholar ↗
-                    </a>
-                  </nav>
-                </div>
-              </aside>
-              <LatestInsightCarousel locale={locale} posts={posts} />
-            </section>
-          </div>
+                <span className="go" aria-hidden="true">↓</span>
+              </Link>
+            )}
+            <Link href={projectHref} className="selection">
+              <span className="category">{copy.project}</span>
+              <div>
+                <h3>{tradingAgentsProject.name}</h3>
+                <p>{tradingAgentsProject.featured[locale]}</p>
+              </div>
+              <span className="go" aria-hidden="true">→</span>
+            </Link>
+          </section>
           <section id="experience" className="chapter" aria-labelledby="experience-title">
             <header className="chapter-head">
-              {zh && <span className="chapter-label">EXPERIENCE</span>}
               <h2 id="experience-title">{copy.experienceTitle}</h2>
             </header>
             <div className="record-list">
@@ -293,77 +235,8 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
             </div>
           </section>
 
-          <section id="projects" className="chapter" aria-labelledby="projects-title">
-            <header className="chapter-head">
-              <span className="chapter-label">PROJECTS &amp; OPEN SOURCE</span>
-              <h2 id="projects-title">{copy.projectsTitle}</h2>
-              <p>{copy.projectsDescription}</p>
-            </header>
-            <div>
-              <article className="project-feature">
-                <p className="project-kicker">{copy.projectKicker}</p>
-                <h3 className="project-name">{tradingAgentsProject.name}</h3>
-                <p className="project-summary">{copy.summary}</p>
-                <figure className="project-image">
-                  <Link
-                    href={localizedHref(tradingAgentsProject.detailHref, locale)}
-                    aria-label={`${tradingAgentsProject.name} ${copy.projectDetail}`}
-                  >
-                    <img
-                      src={tradingAgentsProject.screenshot}
-                      width={tradingAgentsProject.screenshotWidth}
-                      height={tradingAgentsProject.screenshotHeight}
-                      loading="lazy"
-                      alt={
-                        locale === "zh"
-                          ? "TradingAgents 沃尔核材研究演示封面"
-                          : "TradingAgents demo for Woer Heat-Shrinkable Material"
-                      }
-                    />
-                  </Link>
-                  <figcaption>{copy.projectCaption}</figcaption>
-                </figure>
-                <div className="project-actions">
-                  <Link href={localizedHref(tradingAgentsProject.detailHref, locale)}>
-                    {copy.projectDetail}
-                  </Link>
-                  <a href={tradingAgentsProject.repositoryUrl} target="_blank" rel="noopener noreferrer">
-                    GitHub ↗
-                  </a>
-                  <a href={tradingAgentsProject.upstreamUrl} target="_blank" rel="noopener noreferrer">
-                    {copy.upstreamLabel}
-                  </a>
-                </div>
-              </article>
-
-              {openSource.map((project) => (
-                <article className="project-group" key={project.id}>
-                  <p className="project-kicker">{copy.openSourceKicker}</p>
-                  <div className="project-group-heading">
-                    <h3>
-                      <a href={project.projectUrl} target="_blank" rel="noopener noreferrer">
-                        {project.name} ↗
-                      </a>
-                    </h3>
-                  </div>
-                  <p className="project-group-lead">{project.lead}</p>
-                  <ul className="contribution-list">
-                    {project.contributions.map((contribution) => (
-                      <li key={contribution.id}>
-                        <a href={contribution.pullRequestUrl} target="_blank" rel="noopener noreferrer">
-                          #{contribution.id.split("-").at(-1)} ↗
-                        </a>
-                        <span>{contribution.summary}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </section>
           <section id="research" className="chapter" aria-labelledby="research-title">
             <header className="chapter-head">
-              <span className="chapter-label">SELECTED RESEARCH</span>
               <h2 id="research-title">{copy.researchTitle}</h2>
               <p>{copy.researchDescription}</p>
             </header>
@@ -420,9 +293,56 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
             </div>
           </section>
 
+          <section id="projects" className="chapter" aria-labelledby="projects-title">
+            <header className="chapter-head">
+              <h2 id="projects-title">{copy.projectsTitle}</h2>
+            </header>
+            <div>
+              <article className="project-feature">
+                <p className="project-kicker">{copy.projectKicker}</p>
+                <h3 className="project-name">{tradingAgentsProject.name}</h3>
+                <p className="project-summary">{tradingAgentsProject.summary[locale]}</p>
+                <div className="project-actions">
+                  <Link href={projectHref}>
+                    {copy.projectDetail}
+                  </Link>
+                  <a href={tradingAgentsProject.repositoryUrl} target="_blank" rel="noopener noreferrer">
+                    GitHub ↗
+                  </a>
+                  <a href={tradingAgentsProject.upstreamUrl} target="_blank" rel="noopener noreferrer">
+                    {copy.upstreamLabel}
+                  </a>
+                </div>
+              </article>
+
+              {openSource.map((project) => (
+                <article className="project-group" key={project.id}>
+                  <p className="project-kicker">{copy.openSourceKicker}</p>
+                  <div className="project-group-heading">
+                    <h3>
+                      <a href={project.projectUrl} target="_blank" rel="noopener noreferrer">
+                        {project.name} ↗
+                      </a>
+                    </h3>
+                  </div>
+                  <p className="project-group-lead">{project.lead}</p>
+                  <ul className="contribution-list">
+                    {project.contributions.map((contribution) => (
+                      <li key={contribution.id}>
+                        <a href={contribution.pullRequestUrl} target="_blank" rel="noopener noreferrer">
+                          #{contribution.id.split("-").at(-1)} ↗
+                        </a>
+                        <span>{contribution.summary}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+
           <section id="education" className="chapter" aria-labelledby="education-title">
             <header className="chapter-head">
-              <span className="chapter-label">EDUCATION</span>
               <h2 id="education-title">{copy.educationTitle}</h2>
             </header>
             <div className="education-grid">
@@ -435,22 +355,8 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
               ))}
             </div>
           </section>
-
-          <section id="contact" className="closing" aria-labelledby="contact-title">
-            <h2 id="contact-title" className="slogan">
-              {copy.email}
-            </h2>
-            <div className="closing-links">
-              <a href={`mailto:${authorConfig.email[locale]}`}>
-                {authorConfig.email[locale]} <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </section>
         </main>
-        <footer className="foot">
-          <EditorialPaletteNote locale={locale} />
-          <p className="foot-note">© 2026 {authorConfig.nameLocalized[locale]}</p>
-        </footer>
+        <EditorialFooter locale={locale} home />
       </div>
     </div>
   );

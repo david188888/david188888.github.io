@@ -1,89 +1,91 @@
+"use client";
+
 import Link from "next/link";
-import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
+import { useEffect, useRef, useState } from "react";
+import { authorConfig } from "@/config/author";
 import { localizedHref } from "@/i18n/links";
 import { defaultLocale, type Locale } from "@/i18n/locales";
+import { EditorialLocaleLink } from "./EditorialLocaleLink";
 import { EditorialThemeToggle } from "./EditorialThemeToggle";
 
 const sectionLinks = [
-  { id: "insights", href: "/insights/", label: { en: "Blog", zh: "观察和思考" } },
+  { id: "insights", href: "/insights/", label: { en: "Writing", zh: "观察和思考" } },
   { id: "experience", href: "#experience", label: { en: "Experience", zh: "实习" } },
-  { id: "projects", href: "#projects", label: { en: "Projects", zh: "项目与开源" } },
   { id: "research", href: "#research", label: { en: "Papers", zh: "论文" } },
+  { id: "projects", href: "#projects", label: { en: "Projects", zh: "开源" } },
   { id: "education", href: "#education", label: { en: "Education", zh: "教育" } },
-  { id: "contact", href: "#contact", label: { en: "Contact", zh: "联系" } },
-];
+] as const;
 
-/**
- * `home` anchors to the section on the current page, `page` points the same
- * links back at the homepage sections, and `project` swaps them for a single
- * return link.
- */
 export type EditorialMastheadVariant = "home" | "page" | "project";
 
 interface EditorialMastheadProps {
   locale?: Locale;
   variant?: EditorialMastheadVariant;
-  /** Section the current page belongs to; its link is marked `aria-current`. */
-  current?: "insights" | "experience";
-}
-
-function sectionHref(href: string, variant: EditorialMastheadVariant, locale: Locale) {
-  if (variant === "home" || !href.startsWith("#")) return localizedHref(href, locale);
-  return localizedHref(`/${href}`, locale);
+  current?: "insights" | "experience" | "projects";
 }
 
 export function EditorialMasthead({
   locale = defaultLocale,
   variant = "home",
-  current,
+  current = variant === "project" ? "projects" : undefined,
 }: EditorialMastheadProps) {
-  const navLabel = locale === "zh" ? "页面导航" : "Page navigation";
-  const currentType = current === "experience" ? "location" : "page";
+  const zh = locale === "zh";
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: Event) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    };
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }
+    const wide = window.matchMedia("(min-width: 851px)");
+    const close = () => setOpen(false);
+    wide.addEventListener("change", close);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      wide.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
 
   return (
-    <header className="masthead">
-      <Link className="wordmark" href={localizedHref("/", locale)}>
-        {locale === "zh" ? "主页" : "Home"}
-        <span>.</span>
+    <header className="masthead" ref={header} id="top">
+      <Link className="wordmark" href={localizedHref("/", locale)} aria-label={zh ? "返回首页" : "Home"}>
+        <span className="monogram" lang="en">DL<span>.</span></span>
+        {variant !== "home" && <span>{authorConfig.nameLocalized[locale]}</span>}
       </Link>
-      {variant === "project" ? (
-        <nav className="masthead-nav" aria-label={navLabel}>
-          <Link href={localizedHref("/#projects", locale)}>
-            {locale === "zh" ? "← 返回项目与开源" : "← Back to projects"}
-          </Link>
-        </nav>
-      ) : (
-        <nav className="masthead-nav" aria-label={navLabel}>
-          {sectionLinks.map((item) => {
-            const href = sectionHref(item.href, variant, locale);
-            // The notes live under a homepage section rather than an index page.
-            const linkProps = {
-              className: item.id === (current ?? "insights") ? "masthead-nav-feature" : undefined,
-              "aria-current": item.id === current ? currentType : undefined,
-            } as const;
-            // Keep hash jumps in the router history so Back can restore the section.
-            return (
-              <Link key={item.id} href={href} {...linkProps}>
-                {item.label[locale]}
-              </Link>
-            );
-          })}
-        </nav>
-      )}
-      <div className="masthead-tools">
-        {variant === "home" ? (
+      <button
+        type="button" ref={toggle} className="menu-toggle"
+        aria-label={zh ? "菜单" : "Menu"} aria-controls="main-navigation"
+        aria-expanded={open} onClick={() => setOpen(!open)}
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d={open ? "M4 4l12 12M16 4 4 16" : "M2 7h16M2 13h16"} /></svg>
+      </button>
+      <nav className="masthead-nav" aria-label={zh ? "页面导航" : "Page navigation"}
+        id="main-navigation" data-open={open || undefined} onClick={() => setOpen(false)}>
+        {sectionLinks.map(({ id, href, label }) => (
           <Link
-            className="masthead-lang"
-            href={locale === "zh" ? "/en/" : "/"}
-            hrefLang={locale === "zh" ? "en" : "zh-CN"}
+            key={id}
+            href={localizedHref(variant !== "home" && href.startsWith("#") ? "/" + href : href, locale)}
+            aria-current={id === current ? (id === "insights" ? "page" : "location") : undefined}
           >
-            <span className="masthead-globe" aria-hidden="true" />
-            {locale === "zh" ? "English" : "中文"} ↗
+            {label[locale]}
           </Link>
-        ) : (
-          <LanguageSwitcher variant="editorial" />
-        )}
-        <span className="masthead-divider" aria-hidden="true" />
+        ))}
+      </nav>
+      <div className="masthead-tools">
+        <EditorialLocaleLink locale={locale} />
         <EditorialThemeToggle locale={locale} />
       </div>
     </header>

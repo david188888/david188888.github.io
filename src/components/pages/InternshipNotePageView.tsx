@@ -1,5 +1,6 @@
 import Link from "next/link";
 import "@/components/home/editorial.css";
+import { EditorialFooter } from "@/components/home/EditorialFooter";
 import { EditorialMasthead } from "@/components/home/EditorialMasthead";
 import { InternshipIllustration } from "@/components/home/InternshipIllustration";
 import { editorialThemeScript } from "@/components/home/editorialTheme";
@@ -72,6 +73,7 @@ export function InternshipNotePageView({ locale, note }: NoteProps) {
             )}
           </nav>
         </main>
+        <EditorialFooter locale={locale} />
       </div>
     </div>
   );

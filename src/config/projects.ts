@@ -38,6 +38,14 @@ export const tradingAgentsProject = {
   repositoryUrl: "https://github.com/david188888/TradingAgents",
   upstreamUrl: "https://github.com/TauricResearch/TradingAgents",
   detailHref: "/projects/tradingagents/",
+  featured: {
+    zh: "多个智能体协作撰写 A 股研报，读者可以逐条核对依据与反证。",
+    en: "AI agents research Chinese A-shares. Readers can check the evidence for and against each key finding.",
+  },
+  summary: {
+    zh: "我基于 TauricResearch/TradingAgents 开发了 A 股研究工具。三个智能体分别分析公司经营、重大事件以及估值与市场表现。遇到有争议的判断，另一个智能体会寻找反证，原分析者可以回应、修正或撤回。读者可以从研报回查公司公告和财务数据。",
+    en: "I extended TauricResearch/TradingAgents for Chinese A-shares. Three agents work independently. One studies the business, one tracks major events, and one assesses valuation and market conditions. A separate agent can challenge a finding, giving its author a chance to defend, revise or withdraw it. Readers can trace findings back to disclosures and financial data.",
+  },
   description: {
     zh: "输入 A 股代码，TradingAgents 会整理公司公告、财务数据和股价表现，生成一份研报。你可以点开每条观点，查看原始依据、不同意见和仍需核实的问题。",
     en: "Enter an A-share stock code to get a report based on company disclosures, financial results and market data. Open a finding to see its sources, objections and unanswered questions.",

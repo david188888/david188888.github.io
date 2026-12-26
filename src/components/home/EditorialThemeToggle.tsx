@@ -1,57 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/locales";
-import {
-  EDITORIAL_THEME_KEY,
-  isEditorialThemePreference,
-  type EditorialThemePreference,
-} from "./editorialTheme";
-
-const options: readonly { preference: EditorialThemePreference; label: Record<Locale, string> }[] = [
-  { preference: "light", label: { en: "Light", zh: "浅色" } },
-  { preference: "dark", label: { en: "Dark", zh: "深色" } },
-];
-
-function apply(preference: EditorialThemePreference) {
-  document.documentElement.setAttribute("data-ed-theme", preference);
-}
+import { EDITORIAL_THEME_KEY } from "./editorialTheme";
 
 export function EditorialThemeToggle({ locale }: { locale: Locale }) {
-  const [preference, setPreference] = useState<EditorialThemePreference>("light");
-
-  useEffect(() => {
+  function toggle() {
+    const root = document.documentElement;
+    const theme = root.dataset.edTheme === "dark" ? "light" : "dark";
+    root.dataset.edTheme = theme;
     try {
-      const stored = window.localStorage.getItem(EDITORIAL_THEME_KEY) ?? "light";
-      if (isEditorialThemePreference(stored)) setPreference(stored);
+      localStorage.setItem(EDITORIAL_THEME_KEY, theme);
     } catch {
-      // Storage unavailable: the pre-paint script already selected light.
-    }
-  }, []);
-
-  function choose(next: EditorialThemePreference) {
-    setPreference(next);
-    apply(next);
-    try {
-      // A legacy "system" value is replaced the next time the visitor chooses a mode.
-      window.localStorage.setItem(EDITORIAL_THEME_KEY, next);
-    } catch {
-      // The preference still applies for this page view.
+      // The selected theme still works when the browser blocks storage.
     }
   }
 
   return (
-    <div className="ed-theme-switch" role="group" aria-label={locale === "zh" ? "显示模式" : "Display mode"}>
-      {options.map((option) => (
-        <button
-          key={option.preference}
-          type="button"
-          aria-pressed={preference === option.preference}
-          onClick={() => choose(option.preference)}
-        >
-          {option.label[locale]}
-        </button>
-      ))}
-    </div>
+    <button type="button" className="ed-theme-switch" onClick={toggle}>
+      <span className="to-dark">
+        <span className="sr-only">{locale === "zh" ? "切换至深色" : "Switch to dark mode"}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 14.1A9 9 0 0 1 9.9 3.5a8.5 8.5 0 1 0 10.6 10.6Z" />
+        </svg>
+      </span>
+      <span className="to-light">
+        <span className="sr-only">{locale === "zh" ? "切换至浅色" : "Switch to light mode"}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" />
+        </svg>
+      </span>
+    </button>
   );
 }

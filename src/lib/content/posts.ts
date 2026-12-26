@@ -118,9 +118,51 @@ const CITATION_TEXT_PATTERN = /\[(\d+)\]/g;
 inlineMarkdown.core.ruler.push("citations", (state) => {
   if (!citations?.enabled) return;
   for (const token of state.tokens) {
-    if (token.type === "inline" && token.children) token.children = liftCitations(token.children, state);
+    if (token.type !== "inline" || !token.children) continue;
+    const lifted = liftCitations(token.children, state);
+    token.children = state.env.readingLayout ? groupCitations(lifted, state) : lifted;
   }
 });
+
+// Only article prose opts into these nonbreaking groups. Raw diagrams, code,
+// attributes and the exact text used to anchor annotations stay untouched.
+const modelOrPhrase = /\b(?:Blue Jay|Personal Agent|Legal AI|KV Cache|Safety Awareness Rate|ICLR \d{4}|[A-Z][A-Za-z0-9]{1,8}-[A-Za-z0-9]{2,8})\b/;
+const quantity = /[$¥￥]?\b\d{1,6}(?:,\d{3}){0,2}(?:\.\d{1,4})?/;
+const unit = /[%％]| ?(?:亿美元|万美元|亿元|万元|美元|小时|个月|分钟|万次|[年月日倍天名台次人]|(?:GPU|GB|TB|million|billion|trillion)\b)/;
+const readingTerm = new RegExp(modelOrPhrase.source + "|" + quantity.source + "(?:" + unit.source + ")", "g");
+const wordEnd = /[\p{Script=Han}]{1,4}|\b[\w’'%-]{1,20}/u;
+const punctuation = /[”’」）》】")]{0,3}[，、。！？：；,.!?:;&]?\s{0,4}$/;
+const beforeCitation = new RegExp("(?:" + readingTerm.source + "|" + wordEnd.source + ")?" + punctuation.source, "u");
+
+const renderText = inlineMarkdown.renderer.rules.text!;
+inlineMarkdown.renderer.rules.text = (tokens, idx, options, env, self) => {
+  const text = renderText(tokens, idx, options, env, self);
+  if (!env.readingLayout) return text;
+  return text.replace(readingTerm, '<span class="reading-term">$&</span>');
+};
+
+function groupCitations(tokens: Token[], state: StateCore): Token[] {
+  const grouped: Token[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    if (tokens[i].type !== "citation") {
+      grouped.push(tokens[i]);
+      continue;
+    }
+    const previous = grouped.at(-1);
+    const suffix = previous?.type === "text" && previous.content.match(beforeCitation)?.[0];
+    const open = new state.Token("span_open", "span", 1);
+    open.attrSet("class", "citation-group");
+    grouped.push(open);
+    if (previous && suffix) {
+      previous.content = previous.content.slice(0, -suffix.length);
+      grouped.push(textToken(state, suffix));
+    }
+    grouped.push(tokens[i]);
+    while (tokens[i + 1]?.type === "citation") grouped.push(tokens[++i]);
+    grouped.push(new state.Token("span_close", "span", -1));
+  }
+  return grouped;
+}
 
 function liftCitations(children: Token[], state: StateCore): Token[] {
   const lifted: Token[] = [];
@@ -409,7 +451,10 @@ function createPost({
 
 export function renderMarkdownToHtml(
   markdown: string,
-  { citationBackLabel = "Back to text" }: { citationBackLabel?: string } = {}
+  {
+    citationBackLabel = "Back to text",
+    readingLayout = false,
+  }: { citationBackLabel?: string; readingLayout?: boolean } = {}
 ): string {
   resetAnnotationIds();
   const sourcesList = findSourcesList(markdown);
@@ -421,7 +466,7 @@ export function renderMarkdownToHtml(
       .map((segment) =>
         segment.type === "html"
           ? sanitizeEmbeddedHtml(segment.content)
-          : renderMarkdownBlocks(segment.content)
+          : renderMarkdownBlocks(segment.content, readingLayout)
       )
       .filter((part) => part.length > 0)
       .join("\n");
@@ -501,7 +546,7 @@ function numberCitations(html: string, backLabel: string): string {
   });
 }
 
-function renderMarkdownBlocks(markdown: string): string {
+function renderMarkdownBlocks(markdown: string, readingLayout: boolean): string {
   const blocks = markdown.trim().split(/\n{2,}/);
   const rendered: string[] = [];
 
@@ -511,7 +556,7 @@ function renderMarkdownBlocks(markdown: string): string {
 
     const note = renderNoteBlock(trimmed);
     if (note === null) {
-      rendered.push(renderMarkdownBlock(trimmed));
+      rendered.push(renderMarkdownBlock(trimmed, readingLayout));
       continue;
     }
 
@@ -563,31 +608,32 @@ function renderNoteBlock(block: string): { html: string; id: string } | null {
   return { html: renderInlineMarkdown(raw), id: annotationIds("note", raw) };
 }
 
-function renderMarkdownBlock(trimmed: string): string {
+function renderMarkdownBlock(trimmed: string, readingLayout: boolean): string {
+  const inline = (text: string) => renderInlineMarkdown(text, readingLayout);
   if (trimmed.startsWith("```") && trimmed.endsWith("```")) {
     const code = trimmed.replace(/^```[^\n]*\n?/, "").replace(/\n?```$/, "");
     return `<pre><code>${escapeHtml(code)}</code></pre>`;
   }
   if (isThematicBreak(trimmed)) return "<hr />";
   if (trimmed === sourcesListBlock) return renderSourcesList(trimmed.split(/\r?\n/));
-  if (trimmed.startsWith("### ")) return `<h3>${renderInlineMarkdown(trimmed.slice(4))}</h3>`;
+  if (trimmed.startsWith("### ")) return `<h3>${inline(trimmed.slice(4))}</h3>`;
   if (trimmed.startsWith("## ")) {
     sectionCount += 1;
-    return `<h2 id="section-${sectionCount}">${renderInlineMarkdown(trimmed.slice(3))}</h2>`;
+    return `<h2 id="section-${sectionCount}">${inline(trimmed.slice(3))}</h2>`;
   }
-  if (trimmed.startsWith("# ")) return `<h1>${renderInlineMarkdown(trimmed.slice(2))}</h1>`;
+  if (trimmed.startsWith("# ")) return `<h1>${inline(trimmed.slice(2))}</h1>`;
 
   const lines = trimmed.split(/\r?\n/);
   if (lines.every((line) => line.startsWith("- "))) {
-    return `<ul>${lines.map((line) => `<li>${renderInlineMarkdown(line.slice(2))}</li>`).join("")}</ul>`;
+    return `<ul>${lines.map((line) => `<li>${inline(line.slice(2))}</li>`).join("")}</ul>`;
   }
   if (lines.every((line) => /^\d+\.\s/.test(line))) {
     return `<ol>${lines
-      .map((line) => `<li>${renderInlineMarkdown(line.replace(/^\d+\.\s/, ""))}</li>`)
+      .map((line) => `<li>${inline(line.replace(/^\d+\.\s/, ""))}</li>`)
       .join("")}</ol>`;
   }
 
-  return `<p>${renderInlineMarkdown(trimmed).replace(/\n/g, "<br />")}</p>`;
+  return `<p>${inline(trimmed).replace(/\n/g, "<br />")}</p>`;
 }
 
 /**
@@ -630,13 +676,13 @@ function sanitizeEmbeddedHtml(html: string): string {
  * contents can still contain `**bold**` while `==` inside backticks stays
  * literal text.
  */
-function renderInlineMarkdown(value: string): string {
+function renderInlineMarkdown(value: string, readingLayout = false): string {
   const { text, marks } = extractInlineMarks(value);
-  const html = inlineMarkdown.renderInline(text);
+  const html = inlineMarkdown.renderInline(text, { readingLayout });
   return restoreInlineMarks(
     html,
     marks,
-    (content) => inlineMarkdown.renderInline(content),
+    (content) => inlineMarkdown.renderInline(content, { readingLayout }),
     (mark) => annotationIds("mk", mark.content)
   );
 }

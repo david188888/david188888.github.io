@@ -4,7 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { educationRecords, internshipRecords, publicationRecords } from "@/config/profile";
 import { authorConfig } from "@/config/author";
-import { competitionRecords, openSourceProjects } from "@/config/projects";
+import { competitionRecords, openSourceProjects, tradingAgentsProject } from "@/config/projects";
+import { LatestInsightCarousel } from "@/components/home/LatestInsightCarousel";
 import { featuredResearch } from "@/config/featuredResearch";
 import { getPublishedPosts } from "@/lib/content/posts";
 
@@ -25,7 +26,7 @@ import { TradingAgentsPageView } from "../TradingAgentsPageView";
 import HomePage from "@/app/page";
 import InternshipPage, { generateMetadata, generateStaticParams } from "@/app/experience/[slug]/page";
 
-const sectionOrder = ["experience", "projects", "research", "education", "contact"];
+const sectionOrder = ["featured", "experience", "research", "projects", "education", "contact"];
 
 function escapeHtml(value: string) {
   return value.replaceAll("&", "&amp;");
@@ -138,16 +139,21 @@ describe("HomePageView", () => {
     const posts = getPublishedPosts(locale);
     const html = renderToStaticMarkup(<HomePageView locale={locale} />);
     const prefix = locale === "en" ? "/en" : "";
-    expect(html).toContain("01 / 05");
+    expect(html).toContain("01 / 04");
     expect(html).toContain('class="carousel-track"');
-    const header = html.split('class="carousel-head"')[1].split('class="modes"')[0];
-    expect(header).not.toMatch(/\d+\s*(?:秒|s\b)/);
-    expect(header.match(/<button\b/g)).toHaveLength(2);
-    expect(header).toContain(locale === "zh" ? "上一篇" : "Previous article");
-    expect(html).toContain(locale === "en" ? "Next article" : "下一篇");
-    expect(html).toContain(locale === "en" ? "$312.5B" : "3,125 亿美元");
-    expect(html).toContain('<details class="model">');
+    expect(featuredResearch.map((card) => card.zh.tab)).toEqual(["行业研究", "投资判断", "产业链", "商业分析"]);
+    const carousel = html.split('class="essays"')[1].split("</section>")[0];
+    expect(carousel).not.toContain("speech-grounding-gap");
+    expect(carousel.match(/<article\b/g)).toHaveLength(4);
+    expect(carousel.match(/tabindex="-1"/gi)).toHaveLength(3);
+    expect(carousel.match(/aria-pressed="true"/g)).toHaveLength(1);
+    expect(carousel).toContain(locale === "zh" ? "上一篇" : "Previous article");
+    expect(carousel).toContain(locale === "en" ? "Next article" : "下一篇");
+    expect(carousel).toContain(locale === "zh" ? "暂停轮播" : "Pause carousel");
     expect(html).toContain('href="' + prefix + '/insights/"');
+    expect(html).toContain(`href="${prefix}${tradingAgentsProject.detailHref}"`);
+    expect(html).toContain(tradingAgentsProject.featured[locale]);
+    expect(html).toContain(tradingAgentsProject.summary[locale]);
     for (const card of featuredResearch) {
       expect(posts.some((post) => post.slug === card.slug)).toBe(true);
       expect(html).toContain('href="' + prefix + "/insights/" + card.slug + '/"');
@@ -155,11 +161,25 @@ describe("HomePageView", () => {
     }
   });
 
+  it("never rotates to a draft or leaves empty controls when publication changes", () => {
+    const render = (publishedSlugs: string[]) =>
+      renderToStaticMarkup(<LatestInsightCarousel locale="zh" publishedSlugs={publishedSlugs} />);
+    expect(render(["unpublished"])).toBe("");
+    const only = render([featuredResearch[2].slug]);
+    expect(only).toContain(featuredResearch[2].slug);
+    expect(only).not.toContain(featuredResearch[0].slug);
+    expect(only).not.toContain('class="turns"');
+    expect(only).not.toContain('class="carousel-track"');
+    expect(only).toContain('aria-hidden="false"');
+  });
+
   it.each(["en", "zh"] as const)("keeps the %s profile focused and names local", (locale) => {
     const html = renderToStaticMarkup(<HomePageView locale={locale} />);
-    const profile = html.split("</aside>")[0];
+    const profile = html.split('id="featured"')[0];
     const name = locale === "zh" ? "刘泓宇" : "David Liu";
     expect(profile).toContain('<h1 id="profile-name">' + name + "</h1>");
+    expect(profile).toContain(locale === "zh" ? "个人简历" : "Résumé");
+    expect(profile).toContain(`href="/files/Resume_${locale}.pdf"`);
     const focus = locale === "zh"
       ? "企业战略、战略投资与 AI 商业化"
       : "Corporate strategy, investing and AI commercialization";
@@ -167,9 +187,14 @@ describe("HomePageView", () => {
     expect(profile.indexOf(focus)).toBeLessThan(profile.indexOf("IOSF Ventures"));
     expect(html).not.toMatch(/Hongyu Liu/i);
     if (locale === "zh") expect(html).not.toContain("David Liu");
-    for (const key of ["IOSF Ventures", "Insta360", "ICLR 2026", "IEEE/ACM TASLP", "TradingAgents"]) {
+    for (const key of ["IOSF Ventures", "Insta360", "GitHub", "Google Scholar"]) {
       expect(profile).toContain(key);
     }
+    const selected = html.split('id="featured"')[1].split('id="experience"')[0];
+    expect(selected).toContain("ICLR 2026");
+    expect(selected).toContain("TradingAgents");
+    expect(html).toContain("IEEE/ACM TASLP");
+    expect(profile).not.toContain("TradingAgents");
     expect(profile).toContain('href="/files/Resume_' + locale + '.pdf"');
     expect(existsSync(`public/files/Resume_${locale}.pdf`)).toBe(true);
     expect(profile).not.toMatch(
@@ -182,21 +207,34 @@ describe("HomePageView", () => {
 
   it.each(["en", "zh"] as const)("keeps %s profile jumps in the router history", (locale) => {
     const html = renderToStaticMarkup(<HomePageView locale={locale} />);
-    const profile = html.split("</aside>")[0];
-    for (const id of ["iosf-ventures-ai-investment", "insta360-speech-algorithm", "voxprivacy", "voxsafebench", "projects", "contact"]) {
+    const profile = html.split('id="experience"')[0];
+    for (const id of ["iosf-ventures-ai-investment", "insta360-speech-algorithm", "voxprivacy", "contact"]) {
       expect(profile).toContain(`href="#${id}" data-router-hash=""`);
       expect(html).toContain(`id="${id}"`);
     }
   });
 
-  it("goes straight from the hero frame to the experience record without the investment lens bridge", () => {
+  it.each(["zh", "en"] as const)("keeps a single contact prompt and the %s address in the footer", (locale) => {
+    const html = renderToStaticMarkup(<HomePageView locale={locale} />);
+    const [body, footer] = html.split('<footer class="foot"');
+    const action = locale === "zh" ? "联系我" : "Contact me";
+    expect(body.split(action)).toHaveLength(2);
+    expect(body).not.toContain("mailto:");
+    expect(footer).not.toContain(action);
+    expect(footer).toContain("mailto:" + authorConfig.email[locale]);
+    expect(footer).toContain("© 2026 " + authorConfig.nameLocalized[locale]);
+  });
+
+  it("keeps the hero and selected work before experience", () => {
     const zhHtml = renderToStaticMarkup(<HomePageView locale="zh" />);
     const enHtml = renderToStaticMarkup(<HomePageView locale="en" />);
 
     expect(zhHtml).not.toContain("lens-bridge");
     expect(zhHtml).not.toContain("投资与研究视角");
     expect(enHtml).not.toContain("INVESTMENT LENS");
-    expect(zhHtml.indexOf('class="home-hero-frame"')).toBeLessThan(zhHtml.indexOf('id="experience"'));
+    expect(zhHtml).toContain('class="intro"');
+    expect(zhHtml.indexOf('class="intro"')).toBeLessThan(zhHtml.indexOf('id="featured"'));
+    expect(zhHtml.indexOf('id="featured"')).toBeLessThan(zhHtml.indexOf('id="experience"'));
   });
 
   it.each(["en", "zh"] as const)("renders every configured profile record for %s", (locale) => {

@@ -37,14 +37,15 @@ use an MDX compiler. The filename becomes the article URL under `/insights/`.
 
 ## Homepage content
 
-The shared homepage, Insights, and project masthead wraps navigation links and
-places them on a full second row at window widths of 1100px or less, keeping
-the home link and language/theme controls clear in both locales.
+The homepage shows the name for the current language and four selected articles
+from `src/config/featuredResearch.ts`. The carousel rotates every three seconds
+while visible. Readers can pause it, use the arrow keys on topics or swipe.
+Reduced motion disables automatic rotation. The paper and project stay in place.
 
-Latest-article cards display each localized article’s complete opening body
-paragraph, preserving Markdown emphasis instead of combining the frontmatter
-excerpt with an unrelated highlight. They rotate every 12 seconds, pause on
-hover or focus, and respect reduced motion.
+Featured internships in `src/config/profile.ts` link to bilingual notes under
+`/experience/[slug]/`. Keep their summaries and full text together when editing.
+The editorial masthead collapses into a menu at 850 px. Article text, margin
+notes and wide figures have separate measures in `src/components/home/editorial.css`.
 
 Publication demos are configured in `src/config/profile.ts`. Project descriptions,
 dated GitHub star snapshots, and competition report URLs live in
