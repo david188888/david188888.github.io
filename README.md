@@ -39,8 +39,10 @@ use an MDX compiler. The filename becomes the article URL under `/insights/`.
 
 The homepage shows the name for the current language and four selected articles
 from `src/config/featuredResearch.ts`. The carousel rotates every three seconds
-while visible. Readers can pause it, use the arrow keys on topics or swipe.
-Reduced motion disables automatic rotation. The paper and project stay in place.
+while visible. Hovering anywhere over the carousel, focusing it with the keyboard
+or holding a touch on the article pauses rotation. It resumes when the reader
+leaves. Readers can also select a topic, use the arrow keys or swipe. Reduced
+motion disables automatic rotation. The paper and project stay in place.
 
 Featured internships in `src/config/profile.ts` link to bilingual notes under
 `/experience/[slug]/`. Keep their summaries and full text together when editing.

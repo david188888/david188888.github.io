@@ -21,7 +21,6 @@ export function LatestInsightCarousel({ locale, publishedSlugs }: Props) {
   const [backward, setBackward] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [touching, setTouching] = useState(false);
@@ -30,18 +29,22 @@ export function LatestInsightCarousel({ locale, publishedSlugs }: Props) {
   const swiped = useRef(false);
 
   useEffect(() => {
-    if (!root.current || count < 2) return;
+    const carousel = root.current;
+    if (!carousel || count < 2) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const hover = window.matchMedia("(hover: hover)");
     let onScreen = false;
     const sync = () => {
       setVisible(onScreen && !document.hidden);
       setReduced(media.matches);
+      // A stationary pointer can enter before React attaches the event handlers.
+      if (hover.matches) setHovered(carousel.matches(":hover"));
     };
     const observer = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting && entry.intersectionRatio >= 0.3;
       sync();
     }, { threshold: [0, 0.3] });
-    observer.observe(root.current);
+    observer.observe(carousel);
     sync();
     media.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
@@ -53,10 +56,7 @@ export function LatestInsightCarousel({ locale, publishedSlugs }: Props) {
   }, [count]);
 
   if (!count) return null;
-  const running = visible && !reduced && !paused && !hovered && !focused && !touching;
-  const toggleLabel = paused
-    ? (zh ? "继续轮播" : "Play carousel")
-    : (zh ? "暂停轮播" : "Pause carousel");
+  const running = visible && !reduced && !hovered && !focused && !touching;
 
   function select(index: number, backwards = index < active) {
     setBackward(backwards);
@@ -69,7 +69,9 @@ export function LatestInsightCarousel({ locale, publishedSlugs }: Props) {
       ref={root}
       aria-label={zh ? "精选文章" : "Selected writing"}
       aria-roledescription={zh ? "轮播" : "carousel"}
-      onFocus={(event) => setFocused(event.target.matches(":focus-visible:not(.speed)"))}
+      onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
       onBlur={() => setFocused(false)}
     >
       <div className="cycle-tools">
@@ -115,13 +117,6 @@ export function LatestInsightCarousel({ locale, publishedSlugs }: Props) {
             <button type="button" aria-label={zh ? "下一篇" : "Next article"} onClick={() => select(active + 1)}>
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" /></svg>
             </button>
-            {!reduced && (
-              <button type="button" className="speed" aria-label={toggleLabel} title={toggleLabel} onClick={() => setPaused(!paused)}>
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  {paused ? <path fill="currentColor" d="m6 4 9 6-9 6Z" /> : <path d="M7 4.5v11m6-11v11" />}
-                </svg>
-              </button>
-            )}
           </div>
         )}
       </div>
@@ -129,8 +124,6 @@ export function LatestInsightCarousel({ locale, publishedSlugs }: Props) {
         className="essay-stage"
         aria-live={running ? "off" : "polite"}
         data-backward={backward || undefined}
-        onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
-        onPointerLeave={() => setHovered(false)}
         onTouchStart={({ touches }) => {
           swiped.current = false;
           start.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;

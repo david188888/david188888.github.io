@@ -32,7 +32,7 @@ const homeCopy = {
     currentBadge: "现任",
     researchTitle: "论文研究",
     researchDescription:
-      "与港中深语音团队合作，主导搭建中英双语评测基准，评估 Gemini、GPT-4o 和 Qwen-Omni 等模型在语音交互中的隐私保护与安全表现。",
+      "我最初研究如何从通话中识别客户的购买意图。后来，我主导搭建了中英双语评测基准，检验语音助手能否根据说话人和对话场景判断何时该保密、何时该提示风险。",
     paperLabel: "阅读论文 ↗",
     educationTitle: "教育背景",
     projectsTitle: "项目与开源",
@@ -55,7 +55,7 @@ const homeCopy = {
     currentBadge: "Present",
     researchTitle: "Selected papers",
     researchDescription:
-      "In collaboration with the speech team at CUHK-Shenzhen, I led the development of Chinese and English benchmarks to evaluate privacy and safety in speech models including Gemini, GPT-4o and Qwen-Omni.",
+      "I first studied how to infer a customer’s intent to buy from a sales call. I led the development of benchmarks in Chinese and English that test whether voice assistants use cues about the speaker and setting to decide when to keep information private or flag a risk.",
     paperLabel: "Read paper ↗",
     educationTitle: "Education",
     projectsTitle: "Projects and open source",

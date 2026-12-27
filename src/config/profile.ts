@@ -378,8 +378,8 @@ export const publicationRecords: readonly PublicationRecord[] = [
       zh: "VoxPrivacy：评估语音语言模型交互隐私的基准",
     },
     homeDescription: {
-      en: "VoxPrivacy is a three-tier privacy benchmark for shared voice assistants. The open-source models tested performed near chance when disclosure depended on conversational context. Fine-tuning on 4,000 hours of mixed speech data improved accuracy on privacy decisions.",
-      zh: "面向多人共用的语音助手，构建三层隐私评测基准。研究发现，在需要根据对话情境判断能否披露信息的任务中，受测开源模型的表现接近随机猜测。使用 4,000 小时混合语音数据微调后，模型的隐私判断准确率有所提升。",
+      en: "When several people share a voice assistant, can it tell what to keep private without being asked? On the Chinese version of this task, fine-tuning raised Kimi-Audio’s accuracy from 51.6% to 82.9%.",
+      zh: "多人共用语音助手时，即使用户没有明确要求保密，助手能否判断哪些信息不该告诉别人？在这项中文任务中，微调后 Kimi-Audio 的判断准确率从 51.6% 提升至 82.9%。",
     },
     description: {
       en: "Introduced a multi-user benchmark for measuring interactional privacy risks in speech-language models.",
@@ -400,14 +400,14 @@ export const publicationRecords: readonly PublicationRecord[] = [
       en: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
       zh: "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
     },
-    homeTitle: { zh: "VoxSafeBench · 说话人、语气和环境如何影响模型回答" },
+    homeTitle: { zh: "VoxSafeBench · 语音模型安全评测" },
     title: {
       en: "VoxSafeBench: Not Just What Is Said, but Who, How, and Where",
       zh: "VoxSafeBench：不仅评估说了什么，也评估谁、如何以及在何处表达",
     },
     homeDescription: {
-      en: "VoxSafeBench is a two-tier benchmark for safety, fairness and privacy with 22 bilingual tasks and over 26,000 examples. Paired text and speech evaluations showed that some models could detect speaker identity and tone yet failed to use these cues in safety decisions.",
-      zh: "构建覆盖安全、公平与隐私的双层评测基准，包含 22 项中英双语任务和超过 2.6 万个样本。通过对比文本与语音条件下的模型表现，发现部分模型虽能识别说话人、语气等声学线索，却未能据此调整安全决策。",
+      en: "The benchmark tests safety, fairness and privacy across 22 bilingual tasks. Asked to distinguish child from adult voices, Qwen3-Omni was 90% accurate. When answering the same recorded questions, it cited the speaker’s age in a warning or refusal just 0.5% of the time.",
+      zh: "22 项中英双语任务覆盖安全、公平和隐私。直接问 Qwen3-Omni 说话人是儿童还是成人，它的判断准确率为 90%。让它回答同一组录音里的问题时，只有 0.5% 的回答明确提到说话人是儿童，并给出安全提醒或拒绝作答。",
     },
     description: {
       en: "Introduced a benchmark for evaluating social alignment in speech language models across safety, fairness, and privacy dimensions.",
@@ -421,10 +421,14 @@ export const publicationRecords: readonly PublicationRecord[] = [
     category: "conferences",
     homeCredit: { en: "First author", zh: "第一作者" },
     venue: { en: "ECAI 2025 · Oral", zh: "ECAI 2025 · Oral" },
-    homeTitle: { zh: "DialogGraph-LLM · 面向端到端音频对话意图识别的图增强大语言模型" },
+    homeTitle: { zh: "DialogGraph-LLM · 对话意图识别" },
     title: {
       en: "DialogGraph-LLM: Graph-Informed LLMs for End-to-End Audio Dialogue Intent Recognition",
       zh: "DialogGraph-LLM：面向端到端音频对话意图识别的图增强大语言模型",
+    },
+    homeDescription: {
+      en: "I used a graph to capture who spoke when and how utterances related to one another, then applied semi-supervised learning to infer intent. Removing the graph module lowered accuracy on the MarketCalls purchase intent task by 8.93 percentage points.",
+      zh: "我用图结构表示多轮对话中的发言顺序、说话人和语义联系，再用半监督学习识别意图。移除对话图模块后，模型在 MarketCalls 上识别购买意向的准确率下降了 8.93 个百分点。",
     },
     description: {
       en: "DialogGraph-LLM models speaker changes and conversational context as a graph and uses semi-supervised learning to identify intent across dialogue turns.",
@@ -438,10 +442,14 @@ export const publicationRecords: readonly PublicationRecord[] = [
     category: "conferences",
     homeCredit: { en: "First author", zh: "第一作者" },
     venue: { en: "ADMA 2025", zh: "ADMA 2025" },
-    homeTitle: { zh: "MSMT-FN · 面向营销音频分类的多片段多任务融合网络" },
+    homeTitle: { zh: "MSMT-FN · 从通话中识别购买意向" },
     title: {
       en: "Multi-segment Multitask Fusion Network for Marketing Audio Classification",
       zh: "MSMT-FN：面向营销音频分类的多片段多任务融合网络",
+    },
+    homeDescription: {
+      en: "I split sales calls into segments and trained a multi-task model to infer purchase intent from the audio and transcripts. Removing pauses from the recordings lowered accuracy on all four MarketCalls classification tasks.",
+      zh: "我把营销通话分成多个片段，训练多任务模型结合录音和转写文本判断客户的购买意向。去掉录音中的停顿后，模型在 MarketCalls 四项分类任务上的准确率都下降了。",
     },
     description: {
       en: "MSMT-FN combines speech and text features across segments of a sales call and uses multi-task learning to identify purchase intent.",

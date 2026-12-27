@@ -149,7 +149,9 @@ describe("HomePageView", () => {
     expect(carousel.match(/aria-pressed="true"/g)).toHaveLength(1);
     expect(carousel).toContain(locale === "zh" ? "上一篇" : "Previous article");
     expect(carousel).toContain(locale === "en" ? "Next article" : "下一篇");
-    expect(carousel).toContain(locale === "zh" ? "暂停轮播" : "Pause carousel");
+    const controls = carousel.split('class="turns"')[1].split("</div>")[0];
+    expect(controls.match(/<button\b/g)).toHaveLength(2);
+    expect(carousel).not.toMatch(/暂停轮播|继续轮播|(?:Pause|Play) carousel/);
     expect(html).toContain('href="' + prefix + '/insights/"');
     expect(html).toContain(`href="${prefix}${tradingAgentsProject.detailHref}"`);
     expect(html).toContain(tradingAgentsProject.featured[locale]);
@@ -200,7 +202,6 @@ describe("HomePageView", () => {
     expect(profile).not.toMatch(
       /Z Potentials|安菲翁|Amphion|港中深语音团队|speech team|第二作者|Second author/
     );
-    expect(html).toContain(locale === "zh" ? "港中深语音团队" : "speech team at CUHK-Shenzhen");
     expect(html).toContain('src="/images/david-liu.png"');
     expect(existsSync("public/images/david-liu.png")).toBe(true);
   });
@@ -254,6 +255,21 @@ describe("HomePageView", () => {
     publicationRecords.forEach((record) =>
       expect(html).toContain(escapeHtml(record.homeTitle?.[locale] ?? record.title[locale]))
     );
+  });
+
+  it.each(["en", "zh"] as const)("introduces the work and evidence without naming collaborators in %s", (locale) => {
+    const html = renderToStaticMarkup(<HomePageView locale={locale} />);
+    const research = html.split('id="research"')[1].split("</section>")[0];
+    const intro = research.split("</header>")[0];
+    expect(research).not.toMatch(/合作|港中深|香港中文大学|collaborat|CUHK|speech team/i);
+    expect(intro).toContain(locale === "zh" ? "意图" : "intent");
+    expect(intro).toContain(locale === "zh" ? "主导搭建" : "I led");
+    expect(intro).toContain(locale === "zh" ? "中英双语" : "Chinese and English");
+    for (const paper of publicationRecords) {
+      const entry = research.split('id="' + paper.id + '"')[1].split("</article>")[0];
+      expect(entry).toContain(paper.paperUrl);
+      expect(entry).toContain(escapeHtml((paper.homeDescription ?? paper.description)[locale]));
+    }
   });
 
   it.each(["en", "zh"] as const)("omits second-author and acceptance labels in %s paper details", (locale) => {
