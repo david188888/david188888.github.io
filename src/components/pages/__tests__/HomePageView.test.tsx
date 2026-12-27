@@ -24,7 +24,7 @@ vi.mock("@/components/home/EditorialMasthead", () => ({
 import { HomePageView } from "../HomePageView";
 import { TradingAgentsPageView } from "../TradingAgentsPageView";
 import HomePage from "@/app/page";
-import InternshipPage, { generateMetadata, generateStaticParams } from "@/app/experience/[slug]/page";
+import InternshipPage, { generateMetadata, generateStaticParams } from "@/app/_experience/[slug]/page";
 
 const sectionOrder = ["featured", "experience", "research", "projects", "education", "contact"];
 
@@ -246,7 +246,7 @@ describe("HomePageView", () => {
       expect(html).toContain(escapeHtml(record.homeCompany?.[locale] ?? record.company[locale]));
       expect(html).toContain(escapeHtml(record.role[locale]));
       expect(html).toContain(`id="${record.id}"`);
-      expect(html).toContain(escapeHtml(record.note?.[locale].summary ?? record.description[locale]));
+      expect(html).toContain(escapeHtml(record.description[locale]));
       record.works?.forEach((work) => {
         expect(html).toContain(escapeHtml(work.title));
         expect(html).toContain(work.url);
@@ -286,28 +286,43 @@ describe("HomePageView", () => {
   });
 });
 
-describe("Internship notes", () => {
-  it("exports only the two featured stories", () => {
+describe("Internship previews", () => {
+  it("keeps the note pages out of the default and localized routes", () => {
+    for (const root of ["src/app", "src/app/[locale]"]) {
+      expect(existsSync(`${root}/experience/[slug]/page.tsx`)).toBe(false);
+    }
+  });
+
+  it.each(["zh", "en"] as const)("shows the original %s descriptions in non-interactive cards", (locale) => {
+    const home = renderToStaticMarkup(<HomePageView locale={locale} />);
+    const chapter = home.split('id="experience"')[1].split("</section>")[0];
+    const cards = chapter.match(/<article class="internship-card"[^>]*>[\s\S]*?<\/article>/g) ?? [];
+    expect(cards).toHaveLength(2);
+    expect(chapter.match(/class="experience-row"/g)).toHaveLength(2);
+    expect(home).not.toMatch(/\/experience\/|阅读实习手记|Read my notes/);
+    for (const record of internshipRecords) {
+      if (!record.note) continue;
+      const card = cards.find((markup) => markup.includes(`id="${record.id}"`));
+      expect(card).toContain(escapeHtml(record.description[locale]));
+      expect(card).toContain('class="internship-illustration"');
+      expect(card).not.toMatch(/<(a|button)\b|tabindex=|role="(link|button)"|note-open/);
+      const note = record.note[locale];
+      for (const text of [note.title, note.summary, note.lead]) expect(home).not.toContain(escapeHtml(text));
+    }
+  });
+});
+
+describe("Internship note drafts", () => {
+  it("retains both drafts for preview", () => {
     expect(generateStaticParams()).toEqual([{ slug: "iosf" }, { slug: "insta360" }]);
   });
 
-  it.each(["zh", "en"] as const)("shows the %s work overview before the reflections and links back to Experience", async (locale) => {
-    const home = renderToStaticMarkup(<HomePageView locale={locale} />);
+  it.each(["zh", "en"] as const)("can still render the unpublished %s notes", async (locale) => {
     const prefix = locale === "en" ? "/en/" : "/";
-    const chapter = home.split('id="experience"')[1].split("</section>")[0];
-    expect(chapter.match(/class="internship-card"/g)).toHaveLength(2);
-    expect(chapter.match(/class="experience-row"/g)).toHaveLength(2);
     for (const record of internshipRecords) {
       if (!record.note) continue;
       const { slug } = record.note;
       const note = record.note[locale];
-      expect(chapter).toContain(`href="${prefix}experience/${slug}/"`);
-      expect(chapter).toContain(`aria-labelledby="${record.id}-company ${record.id}-title ${record.id}-open"`);
-      for (const part of ["company", "title", "open"]) {
-        expect(chapter).toContain(`id="${record.id}-${part}"`);
-      }
-      expect(chapter).toContain(escapeHtml(note.title));
-      expect(chapter).not.toContain(escapeHtml(note.lead));
       const props = { params: Promise.resolve({ slug, ...(locale === "en" ? { locale } : {}) }) };
       const html = renderToStaticMarkup(await InternshipPage(props));
       expect((await generateMetadata(props)).title).toContain(note.title);

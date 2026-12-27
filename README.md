@@ -44,8 +44,10 @@ or holding a touch on the article pauses rotation. It resumes when the reader
 leaves. Readers can also select a topic, use the arrow keys or swipe. Reduced
 motion disables automatic rotation. The paper and project stay in place.
 
-Featured internships in `src/config/profile.ts` link to bilingual notes under
-`/experience/[slug]/`. Keep their summaries and full text together when editing.
+Featured internship cards display the bilingual `description` in
+`src/config/profile.ts`. The note pages are paused. Both `_experience` folders
+keep the page source outside the public routes and sitemap until publication.
+
 The editorial masthead collapses into a menu at 850 px. Article text, margin
 notes and wide figures have separate measures in `src/components/home/editorial.css`.
 

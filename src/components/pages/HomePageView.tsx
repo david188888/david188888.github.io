@@ -158,26 +158,17 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
             </header>
             <div className="record-list">
               <div className="internship-notes">
-                {notes.map((note) => (
-                  <article className="internship-card" id={note.id} key={note.id}>
-                    <Link
-                      href={localizedHref(`/experience/${note.slug}/`, locale)}
-                      aria-labelledby={`${note.id}-company ${note.id}-title ${note.id}-open`}
-                    >
-                      <header>
-                        <div>
-                          <h3 id={`${note.id}-company`}>{note.company}</h3>
-                          <p>{note.role}</p>
-                        </div>
-                        <InternshipIllustration slug={note.slug} />
-                      </header>
-                      <p className="note-period">{note.time} · {note.meta}</p>
-                      <p className="note-title" id={`${note.id}-title`}>{note.title}</p>
-                      <p className="note-summary">{note.summary}</p>
-                      <span className="note-open" id={`${note.id}-open`}>
-                        {zh ? "阅读实习手记" : "Read my notes"} <span aria-hidden="true">→</span>
-                      </span>
-                    </Link>
+                {notes.map(({ id, company, role, slug, time, meta, description }) => (
+                  <article className="internship-card" id={id} key={id} aria-labelledby={`${id}-company`}>
+                    <header>
+                      <div>
+                        <h3 id={`${id}-company`}>{company}</h3>
+                        <p>{role}</p>
+                      </div>
+                      <InternshipIllustration slug={slug} />
+                    </header>
+                    <p className="note-period">{time} · {meta}</p>
+                    <p className="note-summary">{description}</p>
                   </article>
                 ))}
               </div>
