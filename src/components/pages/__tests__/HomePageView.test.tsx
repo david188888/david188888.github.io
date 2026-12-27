@@ -287,6 +287,18 @@ describe("HomePageView", () => {
 });
 
 describe("Internship previews", () => {
+  it.each(["zh", "en"] as const)("shares one quiet %s writing note above both cards", (locale) => {
+    const html = renderToStaticMarkup(<HomePageView locale={locale} />);
+    const chapter = html.split('id="experience"')[1].split("</section>")[0];
+    const note = locale === "zh"
+      ? "有些想法，几行字说不完。我正慢慢把它们写成手记。"
+      : "Some thoughts need more than a few lines. I’m writing them down, little by little.";
+    expect(chapter.split(note)).toHaveLength(2);
+    const header = chapter.split("</header>")[0];
+    expect(header).toContain(note);
+    expect(header).not.toMatch(/<(a|button)\b|tabindex=/);
+  });
+
   it("keeps the note pages out of the default and localized routes", () => {
     for (const root of ["src/app", "src/app/[locale]"]) {
       expect(existsSync(`${root}/experience/[slug]/page.tsx`)).toBe(false);

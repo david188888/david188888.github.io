@@ -29,6 +29,7 @@ const homeCopy = {
     cv: "个人简历",
     email: "联系我",
     experienceTitle: "实习经历",
+    experienceNote: "有些想法，几行字说不完。我正慢慢把它们写成手记。",
     currentBadge: "现任",
     researchTitle: "论文研究",
     researchDescription:
@@ -52,6 +53,7 @@ const homeCopy = {
     cv: "Résumé",
     email: "Contact me",
     experienceTitle: "Experience",
+    experienceNote: "Some thoughts need more than a few lines. I’m writing them down, little by little.",
     currentBadge: "Present",
     researchTitle: "Selected papers",
     researchDescription:
@@ -155,6 +157,15 @@ export function HomePageView({ locale = defaultLocale }: HomePageViewProps) {
           <section id="experience" className="chapter" aria-labelledby="experience-title">
             <header className="chapter-head">
               <h2 id="experience-title">{copy.experienceTitle}</h2>
+              <p className="internship-aside">
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 18.5 6 8l8-2 4 4-2 8-13 0.5ZM14 6l3-3 4 4-3 3M3 18.5l6.2-5.3" />
+                  <circle cx="10.5" cy="12" r="1.6" />
+                  <path d="M3 18.5c-3 5 10 0 18 2.5" />
+                </svg>
+                <span>{copy.experienceNote}</span>
+              </p>
             </header>
             <div className="record-list">
               <div className="internship-notes">

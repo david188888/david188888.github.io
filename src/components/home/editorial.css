@@ -357,8 +357,25 @@ html[data-ed-theme="dark"] .ed-root .silhouette img { filter: brightness(.93) dr
   grid-template-columns: var(--label-width) minmax(0,1fr);
   gap: var(--column-gap);
 }
-.ed-root #experience .chapter-head { margin-bottom: 26px; }
+.ed-root #experience .chapter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-bottom: 26px;
+}
 .ed-root .chapter-head p { font-size: .9rem; line-height: 1.85; color: var(--ed-muted); margin-top: 14px; }
+.ed-root .chapter-head .internship-aside {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 0;
+  font: 400 .9375rem/1.7 var(--ed-serif);
+  text-wrap: balance;
+}
+.ed-root .internship-aside svg { width: 1.25em; height: 1.25em; flex: none; margin-top: .2em; color: var(--ed-accent-text); }
+.ed-root:lang(en) .internship-aside { font-style: italic; }
 .ed-root :is(.record-list, .education-grid) { display: grid; grid-template-columns: minmax(0,1fr); gap: 40px; }
 .ed-root :is(.chapter h3, .record-org, .ta-example-list dt) { font: 600 1.44rem/1.4 var(--ed-serif); text-wrap: pretty; }
 .ed-root .record-org-wrap, .ed-root .record-work-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; }
