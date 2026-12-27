@@ -113,13 +113,13 @@ describe("GA4 dashboard reports", () => {
         endDate: `${days}daysAgo`,
       });
       expect(request.requests[0]).not.toHaveProperty("dimensions");
-      expect(request.requests[1].dimensions[0].name).toBe("date");
+      expect(request.requests[1].dimensions).toEqual([{ name: "date" }]);
       expect(JSON.stringify(request)).not.toContain("dimensionFilter");
       expect(request.requests[2].limit).toBe("20");
     }
 
     const todayRequest = historicalRequest(0);
-    expect(todayRequest.requests[1].dimensions[0].name).toBe("dateHour");
+    expect(todayRequest.requests[1].dimensions).toEqual([{ name: "dateHour" }]);
     expect(todayRequest.requests[4].dateRanges[0]).toEqual({
       startDate: "yesterday",
       endDate: "yesterday",

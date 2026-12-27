@@ -126,21 +126,24 @@ describe("generation identity", () => {
 });
 
 describe("cache self-consistency", () => {
-  const cache = () => ({
-    version: TRANSLATION_CACHE_VERSION,
-    body: "<p>一段译文</p>\n## 小节标题",
-    title: "标题",
-    excerpt: "摘要",
-    tags: ["AI", "Chips"],
-    units: {
+  const cache = () => {
+    const units: Record<string, { kind: string; translation: string }> = {
       a: { kind: "prose", translation: "一段译文" },
       b: { kind: "fenced", translation: "## 小节标题" },
       c: { kind: "htmltext", translation: "一段译文" },
       d: { kind: "title", translation: "标题" },
       e: { kind: "excerpt", translation: "摘要" },
       f: { kind: "tags", translation: "AI @@ Chips" },
-    },
-  });
+    };
+    return {
+      version: TRANSLATION_CACHE_VERSION,
+      body: "<p>一段译文</p>\n## 小节标题",
+      title: "标题",
+      excerpt: "摘要",
+      tags: ["AI", "Chips"],
+      units,
+    };
+  };
 
   it("accepts a cache whose units back every published field", () => {
     expect(findCacheInconsistencies(cache())).toEqual([]);
