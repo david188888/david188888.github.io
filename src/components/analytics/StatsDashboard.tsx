@@ -1,7 +1,6 @@
 "use client";
 
 import Script from "next/script";
-import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   FiActivity,
@@ -17,7 +16,10 @@ import {
 import { analyticsConfig } from "@/config/analytics";
 import type { Locale } from "@/i18n/locales";
 import { getMessages } from "@/i18n/messages";
-import type { AnalyticsError, RankedValue, ReportDays } from "@/lib/analytics/dashboard-data";
+import {
+  engagementPerUser, sessionDuration, type AnalyticsError, type RankedValue,
+} from "@/lib/analytics/dashboard-data";
+import { calendarDates, type ReportDays } from "@/lib/analytics/report-dates";
 import { DashboardSession } from "@/lib/analytics/dashboard-session";
 import { formatCountryLabel } from "@/lib/analytics/geo-labels";
 import {
@@ -26,7 +28,10 @@ import {
   type PageTitleDirectory,
 } from "@/lib/analytics/page-titles";
 import { ThemeToggle } from "@/components/navigation/ThemeToggle";
+import { BrowserExclusionControl } from "./BrowserExclusionControl";
 import { TrendChart } from "./TrendChart";
+import { TrafficDetails, VisitorGuide } from "./TrafficDetails";
+import { formatDeviceName, formatDuration } from "./report-format";
 import { WorldMap } from "./WorldMap";
 import styles from "./StatsDashboard.module.css";
 
@@ -38,29 +43,33 @@ const copy = {
     connecting: "等待 Google 授权…",
     disconnect: "断开连接",
     refresh: "刷新",
-    settings: "设置与本机排除",
-    intro: "使用拥有 GA4 权限的 Google 账号一键连接，只申请统计数据只读权限，所有报表仅保存在当前页面内存中。",
+    settings: "设置",
+    intro: "连接 Google 账号，按天查看访客、页面、地区、来源和互动时长。仅申请 GA4 只读权限，报表只保留在当前页面。",
     missing: "站内看板正在配置中，请先点击右上角前往 Google Analytics 后台查看。",
     scriptLoading: "正在加载 Google 授权组件…",
     scriptError: "Google 授权组件加载失败，请检查网络或广告拦截插件后刷新页面。",
     expired: "Google 授权已过期，请重新连接。",
     today: "今天",
     days7: "近 7 天",
+    month: "本月",
+    monthUnavailable: "需先获取 GA4 报表时区",
+    prevMonth: "上月同期",
+    ranking: "全站概览",
+    engagement: "人均互动时长",
+    averageSession: "平均会话时长",
+    gateTitle: "查看每日访问明细",
     days30: "近 30 天",
     days90: "近 90 天",
     loading: "加载中…",
     noData: "所选范围暂无数据",
-    connectedBadge: "只读已连接",
-    liveBadge: "人在线",
     users: "活跃访客",
     views: "页面浏览",
     sessions: "访问会话",
-    live: "实时在线",
     liveRange: "最近 30 分钟",
     perUser: "人均",
     perSession: "每次会话",
     pageUnit: "页",
-    vsPrev: "较上一周期",
+    vsPrev: "上一周期",
     pagesTitle: "他们关心哪些页面",
     mergeToggle: "合并中/英",
     rawPathToggle: "按原始路径",
@@ -76,21 +85,19 @@ const copy = {
     envTitle: "设备与浏览器",
     devicesTab: "设备",
     browsersTab: "浏览器",
-    matrixTitle: "地区 × 关注页面",
-    matrixSubtitle: "按地区与设备聚合的热门阅读页面",
     unknown: "未知",
     zone: "报表时区",
     fetched: "更新于",
     unknownZone: "未返回",
     limited: "结果可能不完整（受 GA4 隐私阈值或抽样限制）。",
-    delay: "包含今日数据；标准报表存在处理延迟。",
-    unavailable: "暂无数据",
+    delay: "今日数据可能仍在处理中。",
     errors: {
       expired: "授权已过期，请重新连接。",
       permission: "当前账号没有此 GA4 媒体资源的读取权限，或未允许读取统计数据。请换用有权限的账号连接。",
       apiDisabled: "Google 项目尚未启用 Analytics Data API。",
       quota: "Google API 请求额度暂时受限，请稍后刷新。",
       network: "读取失败或请求超时，请检查网络后刷新。",
+      invalidRequest: "GA4 无法处理这组查询，请切换日期或分组后重试。",
       invalidResponse: "Google 返回的数据不完整，暂时无法展示，请稍后重试。",
       authorization: "未完成只读授权，请重新连接并允许读取统计数据。",
       popup: "Google 授权窗口未能完成，请允许弹窗后重试。",
@@ -103,29 +110,33 @@ const copy = {
     connecting: "Waiting for Google…",
     disconnect: "Disconnect",
     refresh: "Refresh",
-    settings: "Settings & exclusion",
-    intro: "Connect a Google account with GA4 access to view traffic here. Read-only access is requested and kept strictly in page memory.",
+    settings: "Settings",
+    intro: "See visitors, pages, traffic sources, locations and engagement by day. Connect a Google account with read-only GA4 access. Reports stay in this page’s memory.",
     missing: "The inline dashboard is being configured. You can open Google Analytics directly instead.",
     scriptLoading: "Loading Google authorization…",
     scriptError: "Google authorization failed to load. Check your connection or blockers and reload.",
     expired: "Google authorization expired. Please reconnect.",
     today: "Today",
     days7: "7d",
+    month: "This month",
+    monthUnavailable: "Waiting for the GA4 reporting time zone",
+    prevMonth: "Last month to date",
+    ranking: "Site overview",
+    engagement: "Engagement / user",
+    averageSession: "Avg. session duration",
+    gateTitle: "View daily traffic details",
     days30: "30d",
     days90: "90d",
     loading: "Loading…",
     noData: "No data for this period",
-    connectedBadge: "Read-only",
-    liveBadge: "online",
     users: "Active visitors",
     views: "Page views",
     sessions: "Sessions",
-    live: "Realtime",
     liveRange: "Last 30 minutes",
     perUser: "avg",
     perSession: "avg",
     pageUnit: "pages",
-    vsPrev: "vs prev",
+    vsPrev: "Previous",
     pagesTitle: "Top pages & articles",
     mergeToggle: "Merge ZH/EN",
     rawPathToggle: "By path",
@@ -141,21 +152,19 @@ const copy = {
     envTitle: "Devices & browsers",
     devicesTab: "Devices",
     browsersTab: "Browsers",
-    matrixTitle: "Locations × Pages",
-    matrixSubtitle: "Top aggregated location and page combinations",
     unknown: "Unknown",
     zone: "Time zone",
     fetched: "Updated",
     unknownZone: "Not provided",
     limited: "Results may be incomplete due to GA4 privacy thresholds or sampling.",
-    delay: "Includes today; standard reports have processing delay.",
-    unavailable: "Unavailable",
+    delay: "Today’s data may still be processing.",
     errors: {
       expired: "Authorization expired. Please reconnect.",
       permission: "This account lacks access to this GA4 property, or Analytics access was not granted.",
       apiDisabled: "Analytics Data API is not enabled for the Google project.",
       quota: "Google API quota is temporarily limited. Try refreshing later.",
       network: "The request failed or timed out. Check your connection and refresh.",
+      invalidRequest: "GA4 could not process this report. Try a different date or grouping.",
       invalidResponse: "Google returned an incomplete response. Please try again later.",
       authorization: "Read-only authorization was not completed. Reconnect and allow access.",
       popup: "The Google authorization window could not complete. Allow popups and try again.",
@@ -164,6 +173,10 @@ const copy = {
 };
 
 type Text = typeof copy.zh | typeof copy.en;
+
+function shareOf(value: number, total?: number) {
+  return total && value <= total ? `${Math.round(100 * value / total)}%` : null;
+}
 
 function Problem({ error, text }: { error?: AnalyticsError; text: Text }) {
   return error ? (
@@ -192,19 +205,6 @@ function DeltaPill({
       {positive ? "↑" : "↓"} {Math.abs(rounded)}%
     </span>
   );
-}
-
-function formatDeviceName(raw: string, locale: "zh" | "en", unknownLabel: string): string {
-  const val = raw.trim();
-  if (!val || val === "(not set)") return unknownLabel;
-  if (locale === "en") return val;
-  const map: Record<string, string> = {
-    desktop: "桌面端",
-    mobile: "手机",
-    tablet: "平板",
-    "smart TV": "智能电视",
-  };
-  return map[val] ?? val;
 }
 
 function DeviceIcon({ device }: { device: string }) {
@@ -287,13 +287,18 @@ export function StatsDashboard({
   }, [session]);
 
   const connected = state.connection === "connected";
+  // A token alone does not prove read access to this specific property.
+  const reportRead = connected && [
+    state.history, state.realtime, state.audience, state.locationPages,
+  ].some((report) => report.status === "success");
   const history = state.history.data;
   const audience = state.audience.data;
-  const locationPages = state.locationPages.data;
+  const dates = calendarDates(state.days, state.today, history?.trend ?? []);
   const isAnyLoading =
     state.history.status === "loading" ||
     state.audience.status === "loading" ||
-    state.realtime.status === "loading";
+    state.realtime.status === "loading" ||
+    state.locationPages.status === "loading";
 
   const fmtNum = (value: number | undefined | null) =>
     value == null ? "—" : value.toLocaleString(lang === "en" ? "en-US" : "zh-CN");
@@ -307,6 +312,7 @@ export function StatsDashboard({
   const periods: { days: ReportDays; label: string }[] = [
     { days: 0, label: text.today },
     { days: 7, label: text.days7 },
+    { days: "month", label: text.month },
     { days: 30, label: text.days30 },
     { days: 90, label: text.days90 },
   ];
@@ -320,31 +326,52 @@ export function StatsDashboard({
       ? (history.summary.views / history.summary.sessions).toFixed(1)
       : null;
 
-  const countryTotal = Math.max(
-    1,
-    (audience?.countries ?? []).reduce((sum, r) => sum + r.value, 0),
-  );
-  const cityTotal = Math.max(
-    1,
-    (audience?.cities ?? []).reduce((sum, r) => sum + r.value, 0),
-  );
+  const periodLabel = periods.find((item) => item.days === state.days)!.label;
+  const previousLabel = state.days === "month" ? text.prevMonth : text.vsPrev;
+  const current = history?.summary;
+  const previous = history?.previousSummary;
+  const metrics = [
+    {
+      label: text.users, value: current?.users, previous: previous?.users,
+      foot: previous ? `${previousLabel} ${fmtNum(previous.users)}` : periodLabel,
+    },
+    {
+      label: text.views, value: current?.views, previous: previous?.views,
+      foot: viewsPerUser ? `${text.perUser} ${viewsPerUser} ${text.pageUnit}` : null,
+    },
+    {
+      label: text.sessions, value: current?.sessions, previous: previous?.sessions,
+      foot: viewsPerSession ? `${text.perSession} ${viewsPerSession} ${text.pageUnit}` : null,
+    },
+    {
+      label: text.averageSession, value: sessionDuration(current), duration: true,
+      foot: previous ? `${previousLabel} ${formatDuration(sessionDuration(previous), lang)}` : null,
+    },
+    {
+      label: text.engagement, value: engagementPerUser(current), duration: true,
+      foot: previous ? `${previousLabel} ${formatDuration(engagementPerUser(previous), lang)}` : null,
+    },
+  ];
 
   const sourceRows: RankedValue[] =
     sourceTab === "channels" ? (history?.sources ?? []) : (audience?.referrals ?? []);
-  const sourceTotal = Math.max(
-    1,
-    sourceRows.reduce((sum, r) => sum + r.value, 0),
-  );
 
   const envRows: RankedValue[] =
     envTab === "devices" ? (audience?.devices ?? []) : (audience?.browsers ?? []);
-  const envTotal = Math.max(
-    1,
-    envRows.reduce((sum, r) => sum + r.value, 0),
-  );
+
+  function selectDay(date: string) {
+    if (date !== state.selectedDate) session.showDetail(date, state.detailMode);
+    const detail = document.getElementById("traffic-detail");
+    if (detail && detail.getBoundingClientRect().top > window.innerHeight - 260) {
+      window.scrollBy({
+        top: detail.getBoundingClientRect().top - Math.min(385, window.innerHeight * 0.45),
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    }
+  }
 
   return (
-    <section aria-labelledby="inline-stats-title">
+    <section className={styles.dashboard} aria-labelledby="inline-stats-title">
       {configured && (
         <Script
           src="https://accounts.google.com/gsi/client"
@@ -357,17 +384,20 @@ export function StatsDashboard({
       {/* Top Navigation & Controls */}
       <header className={styles.topBar}>
         <div className={styles.brandGroup}>
-          <Link href={homeHref} className={styles.backLink}>
+          {/* Start a fresh document so non-excluded visitors resume normal tracking. */}
+          <a href={homeHref} className={styles.backLink}>
             <FiArrowLeft size={13} aria-hidden="true" />
             {text.backHome}
-          </Link>
+          </a>
           <div className={styles.titleRow}>
             <h1 id="inline-stats-title">{text.title}</h1>
             <span className={styles.domainBadge}>
-              {connected && <span className={styles.liveDot} aria-hidden="true" />}
-              {connected && state.realtime.data != null
-                ? `${state.realtime.data} ${text.liveBadge}`
-                : analyticsConfig.hostname}
+              {connected && state.realtime.data != null ? (
+                <>
+                  <span className={styles.liveDot} aria-hidden="true" />
+                  {text.liveRange} · <b>{fmtNum(state.realtime.data)}</b> {text.userUnit}
+                </>
+              ) : analyticsConfig.hostname}
             </span>
           </div>
         </div>
@@ -375,22 +405,11 @@ export function StatsDashboard({
         <div className={styles.topActions}>
           {connected && (
             <>
-              <div className={styles.segmented} role="group" aria-label={lang === "en" ? "Report period" : "统计范围"}>
-                {periods.map((item) => (
-                  <button
-                    key={item.days}
-                    type="button"
-                    className={state.days === item.days ? styles.segActive : undefined}
-                    onClick={() => session.setDays(item.days)}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
               <button
                 type="button"
                 className={styles.iconBtn}
                 onClick={session.refresh}
+                disabled={state.history.status === "loading"}
                 aria-label={text.refresh}
                 title={text.refresh}
               >
@@ -407,18 +426,20 @@ export function StatsDashboard({
             </>
           )}
 
-          <a href={`#${settingsAnchorId}`} className={styles.iconBtn}>
+          <a href={`#${settingsAnchorId}`} className={styles.iconBtn} title={text.settings} aria-label={text.settings}>
             <FiSliders size={14} aria-hidden="true" />
             <span>{text.settings}</span>
           </a>
 
           <a
             href={analyticsConfig.dashboardUrl}
+            title={stats.openDashboard}
+            aria-label={stats.openDashboard}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.iconBtn}
           >
-            <span>{stats.openDashboard}</span>
+            <span>{stats.openDashboard.replace(/\s*↗$/, "")}</span>
             <FiExternalLink size={13} aria-hidden="true" />
           </a>
 
@@ -428,8 +449,10 @@ export function StatsDashboard({
         </div>
       </header>
 
+      <BrowserExclusionControl locale={locale} reportRead={reportRead} />
+
       {/* Connection Status / Auth Errors */}
-      <div aria-live="polite">
+      <div className={styles.messages} aria-live="polite">
         {configured && script === "loading" && !connected && (
           <p className={styles.notice}>{text.scriptLoading}</p>
         )}
@@ -440,6 +463,7 @@ export function StatsDashboard({
         )}
         {state.connection === "expired" && <p className={styles.notice}>{text.expired}</p>}
         <Problem error={state.error} text={text} />
+        <Problem error={state.realtime.error} text={text} />
       </div>
 
       {/* Disconnected Gate Card */}
@@ -448,7 +472,7 @@ export function StatsDashboard({
           <div className={styles.connectIcon}>
             <FiActivity size={22} aria-hidden="true" />
           </div>
-          <h2>{text.title}</h2>
+          <h2>{text.gateTitle}</h2>
           <p>{configured ? text.intro : text.missing}</p>
           <div className={styles.connectActions}>
             <button
@@ -467,93 +491,83 @@ export function StatsDashboard({
               </button>
             )}
           </div>
+          <VisitorGuide locale={locale} />
         </div>
       )}
 
       {/* Connected Dashboard */}
       {connected && (
         <>
-          {/* 1. Hero KPI Strip */}
-          <div className={styles.kpiGrid}>
-            <div className={styles.kpiCard}>
-              <div className={styles.kpiTop}>
-                <span className={styles.kpiLabel}>{text.users}</span>
-                <DeltaPill
-                  current={history?.summary?.users}
-                  previous={history?.previousSummary?.users}
-                />
-              </div>
-              <strong className={styles.kpiValue}>{fmtNum(history?.summary?.users)}</strong>
-              <span className={styles.kpiFoot}>
-                {state.history.status === "loading"
-                  ? text.loading
-                  : history?.previousSummary
-                    ? `${text.vsPrev}: ${fmtNum(history.previousSummary.users)}`
-                    : periods.find((p) => p.days === state.days)?.label}
-              </span>
+          <div className={styles.periodRow}>
+            <div className={styles.segmented} role="group" aria-label={lang === "en" ? "Report period" : "统计范围"}>
+              {periods.map(({ days, label }) => (
+                <button key={days} type="button"
+                  aria-pressed={state.days === days}
+                  disabled={days === "month" && !state.today}
+                  title={days === "month" && !state.today ? text.monthUnavailable : undefined}
+                  className={state.days === days ? styles.segActive : undefined}
+                  onClick={() => session.setDays(days)}>
+                  {label}
+                </button>
+              ))}
             </div>
-
-            <div className={styles.kpiCard}>
-              <div className={styles.kpiTop}>
-                <span className={styles.kpiLabel}>{text.views}</span>
-                <DeltaPill
-                  current={history?.summary?.views}
-                  previous={history?.previousSummary?.views}
-                />
-              </div>
-              <strong className={styles.kpiValue}>{fmtNum(history?.summary?.views)}</strong>
-              <span className={styles.kpiFoot}>
-                {state.history.status === "loading"
-                  ? text.loading
-                  : viewsPerUser
-                    ? `${text.perUser} ${viewsPerUser} ${text.pageUnit}`
-                    : text.noData}
-              </span>
-            </div>
-
-            <div className={styles.kpiCard}>
-              <div className={styles.kpiTop}>
-                <span className={styles.kpiLabel}>{text.sessions}</span>
-                <DeltaPill
-                  current={history?.summary?.sessions}
-                  previous={history?.previousSummary?.sessions}
-                />
-              </div>
-              <strong className={styles.kpiValue}>{fmtNum(history?.summary?.sessions)}</strong>
-              <span className={styles.kpiFoot}>
-                {state.history.status === "loading"
-                  ? text.loading
-                  : viewsPerSession
-                    ? `${text.perSession} ${viewsPerSession} ${text.pageUnit}`
-                    : text.noData}
-              </span>
-            </div>
-
-            <div className={styles.kpiCard}>
-              <div className={styles.kpiTop}>
-                <span className={styles.kpiLabel}>{text.live}</span>
-                <span className={styles.liveDot} aria-hidden="true" />
-              </div>
-              <strong className={styles.kpiValue}>{fmtNum(state.realtime.data)}</strong>
-              <span className={styles.kpiFoot}>
-                {state.realtime.status === "loading"
-                  ? text.loading
-                  : state.realtime.status === "success" && state.realtime.data === null
-                    ? text.unavailable
-                    : text.liveRange}
-              </span>
-              <Problem error={state.realtime.error} text={text} />
+            <div className={styles.range}>
+              {state.today && dates.length > 0 && (
+                <span>{dates.length > 1 ? `${dates[0]} – ` : ""}{state.today}</span>
+              )}
+              {history?.timeZone && <span>{history.timeZone}</span>}
             </div>
           </div>
 
+          <dl className={styles.kpiGrid} aria-label={periodLabel} aria-busy={state.history.status === "loading"}>
+            {metrics.map((item) => (
+              <div className={styles.kpiCard} key={item.label}>
+                <dt className={styles.kpiLabel}>{item.label}</dt>
+                <dd className={styles.kpiValue}>
+                  {item.duration ? formatDuration(item.value ?? null, lang) : fmtNum(item.value)}
+                  <DeltaPill current={item.value} previous={item.previous} />
+                </dd>
+                <dd className={styles.kpiFoot}>
+                  {state.history.status === "loading" ? text.loading : item.foot ?? "—"}
+                </dd>
+              </div>
+            ))}
+          </dl>
           <Problem error={state.history.error} text={text} />
+          {history?.limited && <p className={styles.notice}>{text.limited}</p>}
 
-          {/* 2. Trend Chart */}
-          {history && (
-            <section className={styles.panel}>
-              <TrendChart points={history.trend} isHourly={history.isHourly} locale={lang} />
-            </section>
-          )}
+          <div className={`${styles.panel} ${styles.dailyPanel}`}>
+            {history && state.days !== 0 && (
+              <TrendChart
+                key={state.days}
+                points={history.trend}
+                dates={dates}
+                today={state.today}
+                selectedDate={state.selectedDate}
+                onSelect={selectDay}
+                locale={lang}
+              />
+            )}
+            {state.history.status === "loading" ? (
+              <p role="status" className={styles.emptyState}>{text.loading}</p>
+            ) : (
+              <TrafficDetails
+                state={state}
+                locale={locale}
+                pageTitles={pageTitles}
+                dates={dates}
+                periodLabel={periodLabel}
+                error={state.locationPages.error ? text.errors[state.locationPages.error.code] : undefined}
+                onChange={session.showDetail}
+              />
+            )}
+            <VisitorGuide locale={locale} />
+          </div>
+
+          <div className={styles.overview}>
+            <h2>{periodLabel} · {text.ranking}</h2>
+            <span>{text.delay}</span>
+          </div>
 
           {/* 3. Top Pages + Traffic Sources */}
           {history && (
@@ -585,11 +599,7 @@ export function StatsDashboard({
                     <ol className={styles.barList}>
                       {mergedPages.slice(0, 10).map((row) => {
                         const maxViews = Math.max(1, mergedPages[0]?.views ?? 1);
-                        const totalViews = Math.max(
-                          1,
-                          mergedPages.reduce((s, r) => s + r.views, 0),
-                        );
-                        const share = Math.round((row.views / totalViews) * 100);
+                        const share = shareOf(row.views, current?.views);
                         return (
                           <li key={row.canonicalPath} className={styles.barRow}>
                             <div
@@ -619,11 +629,10 @@ export function StatsDashboard({
                               <span className={styles.barPrimaryVal}>
                                 {row.views.toLocaleString()} <small>{text.viewUnit}</small>
                               </span>
-                              {row.users > 0 && (
-                                <span className={styles.barSecondaryVal}>
-                                  {row.users.toLocaleString()} {text.userUnit} · {share}%
-                                </span>
-                              )}
+                              <span className={styles.barSecondaryVal}>
+                                {row.users != null && `${row.users.toLocaleString()} ${text.userUnit}`}
+                                {row.users != null && share && " · "}{share}
+                              </span>
                             </div>
                           </li>
                         );
@@ -637,11 +646,7 @@ export function StatsDashboard({
                     {history.pages.slice(0, 10).map((row, idx) => {
                       const info = resolvePageInfo(row.label, pageTitles, locale);
                       const maxViews = Math.max(1, history.pages[0]?.value ?? 1);
-                      const totalViews = Math.max(
-                        1,
-                        history.pages.reduce((s, r) => s + r.value, 0),
-                      );
-                      const share = Math.round((row.value / totalViews) * 100);
+                      const share = shareOf(row.value, current?.views);
                       return (
                         <li key={`${row.label}-${idx}`} className={styles.barRow}>
                           <div
@@ -669,7 +674,7 @@ export function StatsDashboard({
                             </span>
                             {row.secondaryValue != null && (
                               <span className={styles.barSecondaryVal}>
-                                {row.secondaryValue.toLocaleString()} {text.userUnit} · {share}%
+                                {row.secondaryValue.toLocaleString()} {text.userUnit}{share && ` · ${share}`}
                               </span>
                             )}
                           </div>
@@ -710,7 +715,7 @@ export function StatsDashboard({
                   <ol className={styles.barList}>
                     {sourceRows.slice(0, 10).map((row, idx) => {
                       const maxVal = Math.max(1, sourceRows[0]?.value ?? 1);
-                      const pct = Math.round((row.value / sourceTotal) * 100);
+                      const pct = shareOf(row.value, current?.sessions);
                       const label =
                         row.label === "(not set)" || row.label === "" ? text.unknown : row.label;
                       return (
@@ -727,7 +732,7 @@ export function StatsDashboard({
                             <span className={styles.barPrimaryVal}>
                               {row.value.toLocaleString()} <small>{text.sessionUnit}</small>
                             </span>
-                            <span className={styles.barSecondaryVal}>{pct}%</span>
+                            <span className={styles.barSecondaryVal}>{pct}</span>
                           </div>
                         </li>
                       );
@@ -787,7 +792,7 @@ export function StatsDashboard({
                         {audience.countries.slice(0, 10).map((row, idx) => {
                           const info = formatCountryLabel(row.label, lang);
                           const maxVal = Math.max(1, audience.countries[0]?.value ?? 1);
-                          const pct = Math.round((row.value / countryTotal) * 100);
+                          const pct = shareOf(row.value, current?.users);
                           const isActive = hoveredCountry === row.label;
                           return (
                             <li
@@ -811,7 +816,7 @@ export function StatsDashboard({
                                 <span className={styles.barPrimaryVal}>
                                   {row.value.toLocaleString()}
                                 </span>
-                                <span className={styles.barSecondaryVal}>{pct}%</span>
+                                <span className={styles.barSecondaryVal}>{pct}</span>
                               </div>
                             </li>
                           );
@@ -825,7 +830,7 @@ export function StatsDashboard({
                       {audience.cities.slice(0, 10).map((row, idx) => {
                         const info = formatCityLabel(row.label, lang, text.unknown);
                         const maxVal = Math.max(1, audience.cities[0]?.value ?? 1);
-                        const pct = Math.round((row.value / cityTotal) * 100);
+                        const pct = shareOf(row.value, current?.users);
                         return (
                           <li key={`${row.label}-${idx}`} className={styles.barRow}>
                             <div
@@ -844,7 +849,7 @@ export function StatsDashboard({
                               <span className={styles.barPrimaryVal}>
                                 {row.value.toLocaleString()}
                               </span>
-                              <span className={styles.barSecondaryVal}>{pct}%</span>
+                              <span className={styles.barSecondaryVal}>{pct}</span>
                             </div>
                           </li>
                         );
@@ -858,133 +863,80 @@ export function StatsDashboard({
             )}
           </section>
 
-          {/* 5. Bottom Row: Devices/Browsers + Location × Page Breakdown */}
-          <div className={styles.grid12}>
-            <section className={`${styles.panel} ${styles.col5}`}>
-              <div className={styles.panelHeader}>
-                <h2>{text.envTitle}</h2>
-                <div className={styles.panelTabs} role="group" aria-label={text.envTitle}>
-                  <button
-                    type="button"
-                    className={envTab === "devices" ? styles.tabActive : undefined}
-                    onClick={() => setEnvTab("devices")}
-                  >
-                    {text.devicesTab}
-                  </button>
-                  <button
-                    type="button"
-                    className={envTab === "browsers" ? styles.tabActive : undefined}
-                    onClick={() => setEnvTab("browsers")}
-                  >
-                    {text.browsersTab}
-                  </button>
-                </div>
+          <section className={`${styles.panel} ${styles.environment}`}>
+            <div className={styles.panelHeader}>
+              <h2>{text.envTitle}</h2>
+              <div className={styles.panelTabs} role="group" aria-label={text.envTitle}>
+                <button
+                  type="button"
+                  className={envTab === "devices" ? styles.tabActive : undefined}
+                  onClick={() => setEnvTab("devices")}
+                >
+                  {text.devicesTab}
+                </button>
+                <button
+                  type="button"
+                  className={envTab === "browsers" ? styles.tabActive : undefined}
+                  onClick={() => setEnvTab("browsers")}
+                >
+                  {text.browsersTab}
+                </button>
               </div>
+            </div>
 
-              {audience ? (
-                envRows.length ? (
-                  <ol className={styles.barList}>
-                    {envRows.slice(0, 8).map((row, idx) => {
-                      const maxVal = Math.max(1, envRows[0]?.value ?? 1);
-                      const pct = Math.round((row.value / envTotal) * 100);
-                      const displayLabel =
-                        envTab === "devices"
-                          ? formatDeviceName(row.label, lang, text.unknown)
-                          : row.label === "(not set)" || row.label === ""
-                            ? text.unknown
-                            : row.label;
-                      return (
-                        <li key={`${row.label}-${idx}`} className={styles.barRow}>
-                          <div
-                            className={styles.barFill}
-                            style={{ width: `${(row.value / maxVal) * 100}%` }}
-                            aria-hidden="true"
-                          />
-                          <div className={styles.barMain}>
-                            <div className={styles.barTitleRow}>
-                              {envTab === "devices" && <DeviceIcon device={row.label} />}
-                              <span className={styles.barTitle}>{displayLabel}</span>
-                            </div>
+            {audience ? (
+              envRows.length ? (
+                <ol className={styles.barList}>
+                  {envRows.slice(0, 8).map((row, idx) => {
+                    const maxVal = Math.max(1, envRows[0]?.value ?? 1);
+                    const pct = shareOf(row.value, current?.users);
+                    const displayLabel =
+                      envTab === "devices"
+                        ? formatDeviceName(row.label, lang, text.unknown)
+                        : row.label === "(not set)" || row.label === ""
+                          ? text.unknown
+                          : row.label;
+                    return (
+                      <li key={`${row.label}-${idx}`} className={styles.barRow}>
+                        <div
+                          className={styles.barFill}
+                          style={{ width: `${(row.value / maxVal) * 100}%` }}
+                          aria-hidden="true"
+                        />
+                        <div className={styles.barMain}>
+                          <div className={styles.barTitleRow}>
+                            {envTab === "devices" && <DeviceIcon device={row.label} />}
+                            <span className={styles.barTitle}>{displayLabel}</span>
                           </div>
-                          <div className={styles.barStats}>
-                            <span className={styles.barPrimaryVal}>
-                              {row.value.toLocaleString()}
-                            </span>
-                            <span className={styles.barSecondaryVal}>{pct}%</span>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                ) : (
-                  <p className={styles.emptyState}>{text.noData}</p>
-                )
-              ) : state.audience.status === "loading" ? (
-                <p className={styles.emptyState}>{text.loading}</p>
-              ) : null}
-            </section>
+                        </div>
+                        <div className={styles.barStats}>
+                          <span className={styles.barPrimaryVal}>
+                            {row.value.toLocaleString()}
+                          </span>
+                          <span className={styles.barSecondaryVal}>{pct}</span>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <p className={styles.emptyState}>{text.noData}</p>
+              )
+            ) : state.audience.status === "loading" ? (
+              <p className={styles.emptyState}>{text.loading}</p>
+            ) : null}
+          </section>
 
-            <section className={`${styles.panel} ${styles.col7}`}>
-              <div className={styles.panelHeader}>
-                <h2>{text.matrixTitle}</h2>
-                <span className={styles.kpiFoot}>{text.matrixSubtitle}</span>
-              </div>
-
-              {state.locationPages.status === "loading" && (
-                <p className={styles.emptyState}>{text.loading}</p>
-              )}
-              <Problem error={state.locationPages.error} text={text} />
-
-              {locationPages &&
-                (locationPages.entries.length ? (
-                  <ul className={styles.matrixList}>
-                    {locationPages.entries.slice(0, 8).map((entry, idx) => {
-                      const country = formatCountryLabel(entry.country, lang);
-                      const city =
-                        entry.city && entry.city !== "(not set)" ? entry.city : text.unknown;
-                      const page = resolvePageInfo(entry.pagePath, pageTitles, locale);
-                      return (
-                        <li key={`${entry.country}-${entry.city}-${entry.pagePath}-${idx}`} className={styles.matrixRow}>
-                          <div className={styles.matrixLeft}>
-                            <span className={styles.matrixGeo}>
-                              <span aria-hidden="true">{country.flag}</span>
-                              <span>
-                                {city}, {country.name} ·{" "}
-                                {formatDeviceName(entry.device, lang, text.unknown)}
-                              </span>
-                            </span>
-                            <span className={styles.matrixPage}>{page.title}</span>
-                          </div>
-                          <div className={styles.matrixMetrics}>
-                            <span>
-                              {entry.views.toLocaleString()} {text.viewUnit}
-                            </span>
-                            <small>
-                              {entry.users.toLocaleString()} {text.userUnit}
-                            </small>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : (
-                  <p className={styles.emptyState}>{text.noData}</p>
-                ))}
-            </section>
-          </div>
-
-          {/* 6. Compact Footer Metadata */}
-          {(history?.limited || audience?.limited || locationPages?.limited) && (
-            <p className={styles.notice}>{text.limited}</p>
-          )}
+          {audience?.limited && <p className={styles.notice}>{text.limited}</p>}
           <div className={styles.footerMeta}>
             <span>
-              {text.zone}: {history?.timeZone ?? text.unknownZone} · {text.fetched}:{" "}
-              {state.history.fetchedAt
-                ? new Date(state.history.fetchedAt).toLocaleTimeString()
+              {text.zone} {history?.timeZone ?? text.unknownZone} · {text.fetched}{" "}
+              {state.history.fetchedAt && state.today && history?.timeZone
+                ? new Date(state.history.fetchedAt).toLocaleTimeString(lang === "zh" ? "zh-CN" : "en-US", {
+                    timeZone: history.timeZone,
+                  })
                 : "—"}
             </span>
-            <span>{text.delay}</span>
           </div>
         </>
       )}

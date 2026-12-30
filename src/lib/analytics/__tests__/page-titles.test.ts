@@ -44,7 +44,7 @@ describe("analytics page title resolution and bilingual merging", () => {
     expect(staticPage.title).toBe("个人简历 (CV)");
   });
 
-  it("merges zh and en variants of the same content cleanly", () => {
+  it("merges bilingual views without double-counting visitors across paths", () => {
     const merged = mergePagesByContent(
       [
         { label: "/insights/instinct-valuation/", value: 20, secondaryValue: 5 },
@@ -61,8 +61,9 @@ describe("analytics page title resolution and bilingual merging", () => {
       primaryPath: "/insights/instinct-valuation/",
       title: "Instinct 个人 Agent 估值分析",
       views: 32,
-      users: 9,
+      users: null,
       locales: ["ZH", "EN"],
     });
+    expect(merged[1].users).toBe(6);
   });
 });

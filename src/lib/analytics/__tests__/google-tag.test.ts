@@ -4,22 +4,26 @@ import { analyticsConfig } from "@/config/analytics";
 import { googleAnalyticsBootstrap } from "../google-tag";
 import { ANALYTICS_DISABLE_KEY, ANALYTICS_EXCLUSION_KEY } from "../browser-exclusion";
 
-function browserContext(hostname: string) {
+function browserContext(hostname: string, pathname = "/") {
   const tags: { id?: string; src?: string; async?: boolean }[] = [];
   const stored = new Map<string, string>();
   const listeners: ((event: { key: string | null }) => void)[] = [];
+  let onPageShow: ((event: { persisted: boolean }) => void) | undefined;
   let reloads = 0;
   const window = {
-    location: { hostname, reload: () => { reloads++; } }, dataLayer: [] as ArrayLike<unknown>[],
+    location: { hostname, pathname, reload: () => { reloads++; } }, dataLayer: [] as ArrayLike<unknown>[],
     localStorage: { getItem: (key: string) => stored.get(key) ?? null },
-    addEventListener: (_name: string, listener: (event: { key: string | null }) => void) => listeners.push(listener),
+    addEventListener(name: string, listener: (event: { key: string | null } | { persisted: boolean }) => void) {
+      if (name === "storage") listeners.push(listener);
+      if (name === "pageshow") onPageShow = listener;
+    },
   };
   const document = {
     getElementById: (id: string) => tags.find((tag) => tag.id === id),
     createElement: () => ({}),
     head: { appendChild: (tag: (typeof tags)[number]) => tags.push(tag) },
   };
-  return { window, document, tags, stored, listeners, reloads: () => reloads };
+  return { window, document, tags, stored, listeners, reloads: () => reloads, restore: () => onPageShow?.({ persisted: true }) };
 }
 
 describe("global Google Analytics bootstrap", () => {
@@ -59,6 +63,27 @@ describe("global Google Analytics bootstrap", () => {
     },
   );
 
+  it.each([
+    "/stats/", "/en/stats/", "/zh/stats/", "/stats", "/en/stats", "/zh/stats",
+    "/stats/index.html", "/en/stats/index.html", "/zh/stats/index.html",
+  ])("never measures %s, even before authorization or after manual inclusion", (path) => {
+    const context = browserContext(analyticsConfig.hostname, path);
+    context.stored.set(ANALYTICS_EXCLUSION_KEY, "false");
+    runInNewContext(googleAnalyticsBootstrap, context);
+    expect(context.window).toHaveProperty(ANALYTICS_DISABLE_KEY, true);
+    expect(context.tags).toHaveLength(0);
+    expect(context.window.dataLayer).toHaveLength(0);
+    expect(context.stored.get(ANALYTICS_EXCLUSION_KEY)).toBe("false");
+  });
+
+  it.each(["/en/insights/stats/", "/statistics/", "/stats-notes/", "/en/"])(
+    "does not extend the dashboard exception to %s", (path) => {
+      const context = browserContext(analyticsConfig.hostname, path);
+      runInNewContext(googleAnalyticsBootstrap, context);
+      expect(context.tags).toHaveLength(1);
+    },
+  );
+
   it("does not initialize twice if the bootstrap runs again", () => {
     const context = browserContext(analyticsConfig.hostname);
     runInNewContext(googleAnalyticsBootstrap, context);
@@ -92,7 +117,7 @@ describe("global Google Analytics bootstrap", () => {
     expect(context.window).toHaveProperty(ANALYTICS_DISABLE_KEY, true);
   });
 
-  it.each([false, true])("reloads other open tabs when exclusion changes from %s", (excluded) => {
+  it.each([false, true])("synchronizes other open tabs from %s, reloading only to resume", (excluded) => {
     const context = browserContext(analyticsConfig.hostname);
     context.stored.set(ANALYTICS_EXCLUSION_KEY, String(excluded));
     runInNewContext(googleAnalyticsBootstrap, context);
@@ -101,6 +126,18 @@ describe("global Google Analytics bootstrap", () => {
     context.stored.set(ANALYTICS_EXCLUSION_KEY, String(!excluded));
     context.listeners[0]({ key: ANALYTICS_EXCLUSION_KEY });
     expect(context.window).toHaveProperty(ANALYTICS_DISABLE_KEY, true);
+    expect(context.reloads()).toBe(excluded ? 1 : 0);
+  });
+
+  it("checks the saved preference when an old page is restored from the back-forward cache", () => {
+    const context = browserContext(analyticsConfig.hostname, "/insights/");
+    runInNewContext(googleAnalyticsBootstrap, context);
+    context.stored.set(ANALYTICS_EXCLUSION_KEY, "true");
+    context.restore();
+    expect(context.window).toHaveProperty(ANALYTICS_DISABLE_KEY, true);
+    expect(context.reloads()).toBe(0);
+    context.stored.set(ANALYTICS_EXCLUSION_KEY, "false");
+    context.listeners[0]({ key: ANALYTICS_EXCLUSION_KEY });
     expect(context.reloads()).toBe(1);
   });
 

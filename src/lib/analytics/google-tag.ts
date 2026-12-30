@@ -6,22 +6,36 @@ import { ANALYTICS_DISABLE_KEY, ANALYTICS_EXCLUSION_KEY } from "./browser-exclus
 export const googleAnalyticsBootstrap = `(function () {
   var preferenceKey = ${JSON.stringify(ANALYTICS_EXCLUSION_KEY)};
   var disableKey = ${JSON.stringify(ANALYTICS_DISABLE_KEY)};
+  // The dashboard is never measured, even before the first Google connection.
+  // Entering and leaving it uses a full document navigation.
+  if (/^\\/(?:en\\/|zh\\/)?stats(?:\\/(?:index\\.html)?)?$/.test(window.location.pathname)) {
+    window[disableKey] = true;
+    return;
+  }
   function excluded() {
     try { return window.localStorage.getItem(preferenceKey) === "true"; }
     catch (_) { return false; }
   }
-  var initialExclusion = excluded();
-  if (initialExclusion) window[disableKey] = true;
+  var isExcluded = excluded();
+  if (isExcluded) window[disableKey] = true;
   if (!window.__homepageAnalyticsPreferenceListener) {
     window.__homepageAnalyticsPreferenceListener = true;
+    function syncPreference() {
+      var next = excluded();
+      if (next === isExcluded) return;
+      isExcluded = next;
+      // Stop active tabs without interrupting a reader or an author editing a note.
+      window[disableKey] = true;
+      if (!next) window.location.reload();
+    }
     window.addEventListener("storage", function (event) {
-      if ((event.key === preferenceKey || event.key === null) && excluded() !== initialExclusion) {
-        window[disableKey] = true;
-        window.location.reload();
-      }
+      if (event.key === preferenceKey || event.key === null) syncPreference();
+    });
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) syncPreference();
     });
   }
-  if (initialExclusion || window.location.hostname !== ${JSON.stringify(analyticsConfig.hostname)} || document.getElementById("ga4-tag")) return;
+  if (window[disableKey] || window.location.hostname !== ${JSON.stringify(analyticsConfig.hostname)} || document.getElementById("ga4-tag")) return;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };

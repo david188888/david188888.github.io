@@ -6,4 +6,5 @@ export const analyticsConfig = {
   hostname: "david188888.github.io",
   dashboardUrl:
     "https://analytics.google.com/analytics/web/#/a385095568p525415859/reports/intelligenthome",
+  exploreTemplatesUrl: "https://analytics.google.com/analytics/web/#/?pagename=analysis-template-gallery",
 } as const;

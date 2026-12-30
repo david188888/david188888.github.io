@@ -1,12 +1,13 @@
 import { analyticsConfig } from "@/config/analytics";
+import { propertyDate, type DateRange, type ReportPeriod } from "./report-dates";
 
-export type ReportDays = 0 | 7 | 30 | 90; // 0 = today only
 export type AnalyticsErrorCode =
   | "expired"
   | "permission"
   | "apiDisabled"
   | "quota"
   | "network"
+  | "invalidRequest"
   | "invalidResponse"
   | "authorization"
   | "popup";
@@ -23,26 +24,30 @@ export interface RankedValue {
   secondaryValue?: number;
 }
 
-export interface TrendPoint {
-  date: string;
-  label: string;
-  views: number;
-  users: number;
-}
-
-export type DailyViews = TrendPoint;
-
 export interface TrafficSummary {
   views: number;
   users: number;
   sessions: number;
+  engagementSeconds: number;
+  averageSessionSeconds: number;
+}
+
+export interface TrendPoint extends TrafficSummary {
+  date: string;
+}
+
+export function engagementPerUser(row?: Pick<TrafficSummary, "users" | "engagementSeconds"> | null) {
+  return row && row.users > 0 ? row.engagementSeconds / row.users : null;
+}
+
+export function sessionDuration(row?: TrafficSummary | null) {
+  return row && row.sessions > 0 ? row.averageSessionSeconds : null;
 }
 
 export interface HistoricalAnalytics {
   summary: TrafficSummary | null;
   previousSummary: TrafficSummary | null;
   trend: TrendPoint[];
-  isHourly: boolean;
   pages: RankedValue[];
   sources: RankedValue[];
   timeZone: string | null;
@@ -58,19 +63,36 @@ export interface AudienceAnalytics {
   limited: boolean;
 }
 
+const locations = ["country", "region", "city"];
+const detailDimensions = {
+  combined: [...locations, "deviceCategory", "sessionSourceMedium", "pagePath"],
+  pages: ["pagePath"],
+  cities: locations,
+};
+export type DetailMode = keyof typeof detailDimensions;
+
 export interface LocationPageEntry {
   country: string;
+  region: string;
   city: string;
   device: string;
+  source: string;
   pagePath: string;
   views: number;
   users: number;
+  engagementSeconds: number;
 }
 
 export interface LocationPagesAnalytics {
   entries: LocationPageEntry[];
   limited: boolean;
+  totalRows: number;
 }
+
+const summaryMetrics = [
+  "screenPageViews", "activeUsers", "sessions", "userEngagementDuration", "averageSessionDuration",
+];
+const detailMetrics = ["screenPageViews", "activeUsers", "userEngagementDuration"];
 
 const audienceReports = [
   { key: "countries", dimensions: ["country"], metric: "activeUsers", limit: "25" },
@@ -103,6 +125,19 @@ function count(value: unknown): number {
   return parsed;
 }
 
+function metricValue(name: string, raw: unknown): number {
+  if (name !== "userEngagementDuration" && name !== "averageSessionDuration") return count(raw);
+  if (
+    typeof raw !== "string" ||
+    !/^\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(raw) ||
+    !Number.isFinite(Number(raw)) ||
+    Number(raw) > Number.MAX_SAFE_INTEGER
+  ) {
+    throw new AnalyticsError("invalidResponse");
+  }
+  return Number(raw);
+}
+
 function report(value: unknown, dimensions: string[], metrics: string[]) {
   const source = object(value);
   const headers = (key: string) => array(source[key] ?? []).map((item) => object(item).name);
@@ -119,7 +154,9 @@ function report(value: unknown, dimensions: string[], metrics: string[]) {
       if (typeof label !== "string") throw new AnalyticsError("invalidResponse");
       return label;
     });
-    const values = array(row.metricValues).map((cell) => count(object(cell).value));
+    const values = array(row.metricValues).map((cell, index) =>
+      metricValue(metrics[index], object(cell).value),
+    );
     if (labels.length !== dimensions.length || values.length !== metrics.length) {
       throw new AnalyticsError("invalidResponse");
     }
@@ -135,7 +172,7 @@ function report(value: unknown, dimensions: string[], metrics: string[]) {
     throw new AnalyticsError("invalidResponse");
   }
   const metadata = source.metadata === undefined ? {} : object(source.metadata);
-  return { rows, metadata };
+  return { rows, metadata, totalRows: Number(source.rowCount ?? rows.length) };
 }
 
 function isLimited(metadata: JsonObject) {
@@ -173,17 +210,10 @@ export function parseAudienceAnalytics(value: unknown): AudienceAnalytics {
   return result;
 }
 
-// GA4 date ranges include both endpoints: 6daysAgo..today is seven days; 0 means today only.
-const startDate = (days: ReportDays) => (days === 0 ? "today" : `${days - 1}daysAgo`);
-const previousDateRange = (days: ReportDays) =>
-  days === 0
-    ? { startDate: "yesterday", endDate: "yesterday" }
-    : { startDate: `${days * 2 - 1}daysAgo`, endDate: `${days}daysAgo` };
-
-export function audienceRequest(days: ReportDays) {
+export function audienceRequest(range: DateRange) {
   return {
     requests: audienceReports.map(({ dimensions, metric, limit }) => ({
-      dateRanges: [{ startDate: startDate(days), endDate: "today" }],
+      dateRanges: [range],
       dimensions: dimensions.map((name) => ({ name })),
       metrics: [{ name: metric }],
       orderBys: [{ metric: { metricName: metric }, desc: true }],
@@ -192,61 +222,36 @@ export function audienceRequest(days: ReportDays) {
   };
 }
 
-function parseTrendReport(rawReport: unknown): { points: TrendPoint[]; isHourly: boolean; metadata: JsonObject } {
-  const source = object(rawReport);
-  const dimHeader = array(source.dimensionHeaders ?? []).map((item) => object(item).name)[0];
-  const isHourly = dimHeader === "dateHour";
-  const expectedDim = isHourly ? "dateHour" : "date";
-  const parsed = report(rawReport, [expectedDim], ["screenPageViews", "activeUsers"]);
+function summary([views, users, sessions, engagementSeconds, averageSessionSeconds]: number[]): TrafficSummary {
+  return { views, users, sessions, engagementSeconds, averageSessionSeconds };
+}
 
-  const points = parsed.rows
-    .map(({ labels: [raw], values: [views, users] }) => {
-      if (isHourly) {
-        if (!/^\d{10}$/.test(raw)) throw new AnalyticsError("invalidResponse");
-        const datePart = `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}`;
-        const hourPart = raw.slice(8, 10);
-        const hour = Number(hourPart);
-        const check = new Date(`${datePart}T00:00:00Z`);
-        if (
-          !Number.isFinite(check.getTime()) ||
-          check.toISOString().slice(0, 10) !== datePart ||
-          hour < 0 ||
-          hour > 23
-        ) {
-          throw new AnalyticsError("invalidResponse");
-        }
-        return {
-          date: `${datePart}T${hourPart}`,
-          label: `${hourPart}:00`,
-          views,
-          users,
-        };
-      }
-
-      if (!/^\d{8}$/.test(raw)) throw new AnalyticsError("invalidResponse");
-      const date = `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}`;
-      const check = new Date(`${date}T00:00:00Z`);
-      if (!Number.isFinite(check.getTime()) || check.toISOString().slice(0, 10) !== date) {
-        throw new AnalyticsError("invalidResponse");
-      }
-      return { date, label: date, views, users };
-    })
-    .sort((a, b) => a.date.localeCompare(b.date));
+function parseTrendReport(rawReport: unknown) {
+  const parsed = report(rawReport, ["date"], summaryMetrics);
+  const points = parsed.rows.map(({ labels: [raw], values }) => {
+    if (!/^\d{8}$/.test(raw)) throw new AnalyticsError("invalidResponse");
+    const date = `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}`;
+    const check = new Date(`${date}T00:00:00Z`);
+    if (!Number.isFinite(check.getTime()) || check.toISOString().slice(0, 10) !== date) {
+      throw new AnalyticsError("invalidResponse");
+    }
+    return { date, ...summary(values) };
+  }).sort((a, b) => a.date.localeCompare(b.date));
 
   if (new Set(points.map((point) => point.date)).size !== points.length) {
     throw new AnalyticsError("invalidResponse");
   }
-  return { points, isHourly, metadata: parsed.metadata };
+  return { points, metadata: parsed.metadata };
 }
 
 export function parseHistoricalAnalytics(value: unknown): HistoricalAnalytics {
   const reports = array(object(value).reports);
   if (reports.length !== 5) throw new AnalyticsError("invalidResponse");
-  const total = report(reports[0], [], ["screenPageViews", "activeUsers", "sessions"]);
+  const total = report(reports[0], [], summaryMetrics);
   const trendReport = parseTrendReport(reports[1]);
   const pages = report(reports[2], ["pagePath"], ["screenPageViews", "activeUsers"]);
   const sources = report(reports[3], ["sessionDefaultChannelGroup"], ["sessions", "activeUsers"]);
-  const previousTotal = report(reports[4], [], ["screenPageViews", "activeUsers", "sessions"]);
+  const previousTotal = report(reports[4], [], summaryMetrics);
 
   if (total.rows.length > 1 || previousTotal.rows.length > 1) {
     throw new AnalyticsError("invalidResponse");
@@ -269,15 +274,13 @@ export function parseHistoricalAnalytics(value: unknown): HistoricalAnalytics {
   ];
 
   return {
-    summary: first ? { views: first[0], users: first[1], sessions: first[2] } : null,
-    previousSummary: prevFirst
-      ? { views: prevFirst[0], users: prevFirst[1], sessions: prevFirst[2] }
-      : null,
+    summary: first ? summary(first) : null,
+    previousSummary: prevFirst ? summary(prevFirst) : null,
     trend: trendReport.points,
-    isHourly: trendReport.isHourly,
     pages: ranked(pages.rows),
     sources: ranked(sources.rows),
-    timeZone: typeof total.metadata.timeZone === "string" ? total.metadata.timeZone : null,
+    timeZone: metadata.map((row) => row.timeZone)
+      .find((zone): zone is string => typeof zone === "string" && !!propertyDate(0, zone)) ?? null,
     limited: metadata.some(isLimited),
   };
 }
@@ -298,20 +301,17 @@ export function parseRealtimeAnalytics(value: unknown): number | null {
   return realtime.rows[0]?.values[0] ?? 0;
 }
 
-export function historicalRequest(days: ReportDays) {
-  const dateRanges = [{ startDate: startDate(days), endDate: "today" }];
-  const trendDimension = days === 0 ? "dateHour" : "date";
+export function historicalRequest(period: ReportPeriod) {
+  const dateRanges = [period.current];
+  const metrics = summaryMetrics.map((name) => ({ name }));
   return {
     requests: [
+      { dateRanges, metrics },
       {
         dateRanges,
-        metrics: [{ name: "screenPageViews" }, { name: "activeUsers" }, { name: "sessions" }],
-      },
-      {
-        dateRanges,
-        dimensions: [{ name: trendDimension }],
-        metrics: [{ name: "screenPageViews" }, { name: "activeUsers" }],
-        orderBys: [{ dimension: { dimensionName: trendDimension } }],
+        dimensions: [{ name: "date" }],
+        metrics,
+        orderBys: [{ dimension: { dimensionName: "date" } }],
       },
       {
         dateRanges,
@@ -328,8 +328,8 @@ export function historicalRequest(days: ReportDays) {
         limit: "10",
       },
       {
-        dateRanges: [previousDateRange(days)],
-        metrics: [{ name: "screenPageViews" }, { name: "activeUsers" }, { name: "sessions" }],
+        dateRanges: [period.previous],
+        metrics,
       },
     ],
   };
@@ -359,6 +359,7 @@ async function postReport(
       },
     );
     if (response.status === 401) throw new AnalyticsError("expired");
+    if (response.status === 400) throw new AnalyticsError("invalidRequest");
     if (response.status === 429) throw new AnalyticsError("quota");
     const data: unknown = await response.json().catch(() => {
       throw new AnalyticsError("invalidResponse");
@@ -380,11 +381,11 @@ async function postReport(
 
 export async function fetchHistoricalAnalytics(
   token: string,
-  days: ReportDays,
+  period: ReportPeriod,
   signal: AbortSignal,
 ) {
   return parseHistoricalAnalytics(
-    await postReport("batchRunReports", token, historicalRequest(days), signal),
+    await postReport("batchRunReports", token, historicalRequest(period), signal),
   );
 }
 
@@ -396,57 +397,55 @@ export async function fetchRealtimeAnalytics(token: string, signal: AbortSignal)
 
 export async function fetchAudienceAnalytics(
   token: string,
-  days: ReportDays,
+  range: DateRange,
   signal: AbortSignal,
 ) {
   return parseAudienceAnalytics(
-    await postReport("batchRunReports", token, audienceRequest(days), signal),
+    await postReport("batchRunReports", token, audienceRequest(range), signal),
   );
 }
 
-export function locationPagesRequest(days: ReportDays) {
+// Query the chosen grain separately. Active users cannot be summed across
+// pages, devices or regions to get unique visitors for a different grouping.
+export function locationPagesRequest(range: DateRange, mode: DetailMode) {
   return {
-    dateRanges: [{ startDate: startDate(days), endDate: "today" }],
-    dimensions: [
-      { name: "country" },
-      { name: "city" },
-      { name: "deviceCategory" },
-      { name: "pagePath" },
-    ],
-    metrics: [{ name: "screenPageViews" }, { name: "activeUsers" }],
+    dateRanges: [range],
+    dimensions: detailDimensions[mode].map((name) => ({ name })),
+    metrics: detailMetrics.map((name) => ({ name })),
     orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
-    limit: "25",
+    limit: "200",
   };
 }
 
-export function parseLocationPagesAnalytics(value: unknown): LocationPagesAnalytics {
-  const parsed = report(
-    value,
-    ["country", "city", "deviceCategory", "pagePath"],
-    ["screenPageViews", "activeUsers"],
-  );
+export function parseLocationPagesAnalytics(value: unknown, mode: DetailMode): LocationPagesAnalytics {
+  const dimensions = detailDimensions[mode];
+  const parsed = report(value, dimensions, detailMetrics);
+  const entries = parsed.rows.map(({ labels, values: [views, users, engagementSeconds] }) => {
+    const field = (name: string) => labels[dimensions.indexOf(name)]?.trim() || "(not set)";
+    return {
+      country: field("country"),
+      region: field("region"),
+      city: field("city"),
+      device: field("deviceCategory"),
+      source: field("sessionSourceMedium"),
+      pagePath: field("pagePath"),
+      views,
+      users,
+      engagementSeconds,
+    };
+  });
 
-  const entries: LocationPageEntry[] = parsed.rows.map(({ labels, values }) => ({
-    country: labels[0].trim() || "(not set)",
-    city: labels[1].trim() || "(not set)",
-    device: labels[2].trim() || "(not set)",
-    pagePath: labels[3].trim() || "/",
-    views: values[0],
-    users: values[1],
-  }));
-
-  return {
-    entries,
-    limited: isLimited(parsed.metadata),
-  };
+  return { entries, limited: isLimited(parsed.metadata), totalRows: parsed.totalRows };
 }
 
 export async function fetchLocationPagesAnalytics(
   token: string,
-  days: ReportDays,
+  range: DateRange,
   signal: AbortSignal,
+  mode: DetailMode,
 ) {
   return parseLocationPagesAnalytics(
-    await postReport("runReport", token, locationPagesRequest(days), signal),
+    await postReport("runReport", token, locationPagesRequest(range, mode), signal),
+    mode,
   );
 }

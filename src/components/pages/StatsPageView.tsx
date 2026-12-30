@@ -11,7 +11,6 @@ import { defaultLocale, type Locale } from "@/i18n/locales";
 import { getMessages } from "@/i18n/messages";
 import type { PageTitleDirectory } from "@/lib/analytics/page-titles";
 import { StatsDashboard } from "@/components/analytics/StatsDashboard";
-import { BrowserExclusionControl } from "@/components/analytics/BrowserExclusionControl";
 import styles from "@/components/analytics/StatsDashboard.module.css";
 
 interface StatsPageViewProps {
@@ -64,15 +63,13 @@ export function StatsPageView({ locale = defaultLocale, pageTitles = {} }: Stats
           <summary className={styles.settingsSummary}>
             <span>
               {en
-                ? "Settings · Browser exclusion, data methodology & author tools"
-                : "设置 · 排除本机访问、统计口径说明与作者批注工具"}
+                ? "Settings · Measurement and author tools"
+                : "设置 · 统计口径说明与作者批注工具"}
             </span>
             <span>▾</span>
           </summary>
 
           <div className={styles.settingsBody}>
-            <BrowserExclusionControl locale={locale} />
-
             <div className={styles.settingBlock}>
               <h3 className={styles.settingTitle}>{stats.coverageTitle}</h3>
               <p className={styles.settingDesc}>{stats.coverageDescription}</p>

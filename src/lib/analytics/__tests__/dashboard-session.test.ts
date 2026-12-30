@@ -9,10 +9,9 @@ import {
 import type { GoogleAccessToken, GoogleOAuth2 } from "../google-auth";
 
 const data: HistoricalAnalytics = {
-  summary: { views: 8, users: 2, sessions: 3 },
-  previousSummary: { views: 4, users: 1, sessions: 2 },
+  summary: { views: 8, users: 2, sessions: 3, engagementSeconds: 91, averageSessionSeconds: 39 },
+  previousSummary: { views: 4, users: 1, sessions: 2, engagementSeconds: 12, averageSessionSeconds: 8 },
   trend: [],
-  isHourly: false,
   pages: [],
   sources: [],
   timeZone: "UTC",
@@ -30,6 +29,7 @@ const audienceData: AudienceAnalytics = {
 
 const locationPagesData: LocationPagesAnalytics = {
   entries: [],
+  totalRows: 0,
   limited: false,
 };
 
@@ -158,7 +158,7 @@ describe("in-memory dashboard lifecycle", () => {
     const oldSignal = test.history.mock.calls[0][2];
     test.session.setDays(30);
     await settle();
-    resolveOld({ ...data, summary: { views: 999, users: 999, sessions: 999 } });
+    resolveOld({ ...data, summary: { ...data.summary!, views: 999, users: 999, sessions: 999 } });
     await settle();
     expect(oldSignal.aborted).toBe(true);
     expect(test.session.getSnapshot().days).toBe(30);
@@ -185,5 +185,104 @@ describe("in-memory dashboard lifecycle", () => {
     await settle();
     expect(test.session.getSnapshot().connection).toBe("expired");
     expect(test.session.getSnapshot().realtime.data).toBeUndefined();
+  });
+});
+
+describe("daily selection", () => {
+  function dailySetup() {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-02T16:10:00Z"));
+    const test = setup();
+    test.history.mockResolvedValue({
+      ...data,
+      timeZone: "Asia/Shanghai",
+      trend: ["2026-11-01", "2026-11-02", "2026-11-03"].map((date) => ({ date, ...data.summary! })),
+    });
+    return test;
+  }
+
+  it("opens yesterday in the property time zone and only refreshes the selected detail", async () => {
+    const test = dailySetup();
+    test.connect();
+    await settle();
+    const session = test.session;
+    expect(session.getSnapshot()).toMatchObject({ today: "2026-11-03", selectedDate: "2026-11-02" });
+    expect(test.locationPages.mock.calls[0][1]).toEqual({ startDate: "2026-11-02", endDate: "2026-11-02" });
+    session.showDetail("2026-11-01", "cities");
+    await settle();
+    expect(test.locationPages.mock.calls[1][1]).toEqual({ startDate: "2026-11-01", endDate: "2026-11-01" });
+    expect(test.locationPages.mock.calls[1][3]).toBe("cities");
+    expect(test.history).toHaveBeenCalledTimes(1);
+    expect(test.realtime).toHaveBeenCalledTimes(1);
+    expect(test.audience).toHaveBeenCalledTimes(1);
+    session.refresh();
+    session.refresh();
+    await settle();
+    expect(test.history).toHaveBeenCalledTimes(2);
+    expect(session.getSnapshot().selectedDate).toBe("2026-11-01");
+    session.setDays("month");
+    await settle();
+    expect(test.history.mock.calls[2][1].current).toEqual({ startDate: "2026-11-01", endDate: "2026-11-03" });
+    expect(test.audience.mock.calls[2][1]).toEqual(test.history.mock.calls[2][1].current);
+    session.showDetail(null, "pages");
+    expect(test.locationPages.mock.calls.at(-1)?.[1]).toEqual(test.history.mock.calls[2][1].current);
+    session.dispose();
+  });
+
+  it("pins the full report to the overview date after midnight until a refresh", async () => {
+    const test = dailySetup();
+    vi.setSystemTime(new Date("2026-12-31T15:57:00Z"));
+    test.connect();
+    await settle();
+    vi.setSystemTime(new Date("2026-12-31T16:02:00Z"));
+    test.session.showDetail(null, "combined");
+    expect(test.locationPages.mock.calls.at(-1)?.[1]).toEqual({
+      startDate: "2026-12-25", endDate: "2026-12-31",
+    });
+    test.session.refresh();
+    await settle();
+    expect(test.history.mock.calls.at(-1)?.[1].current).toEqual({
+      startDate: "2026-12-26", endDate: "2027-01-01",
+    });
+    expect(test.session.getSnapshot().selectedDate).toBeNull();
+    test.session.dispose();
+  });
+
+  it("ignores superseded details, including a late error on a previous day", async () => {
+    const test = dailySetup();
+    let rejectOld!: (reason: AnalyticsError) => void;
+    test.locationPages.mockImplementationOnce(() => new Promise((_, reject) => { rejectOld = reject; }));
+    test.connect();
+    await settle();
+    test.session.showDetail("2026-11-01", "pages");
+    rejectOld(new AnalyticsError("expired"));
+    await settle();
+    expect(test.locationPages.mock.calls[0][2].aborted).toBe(true);
+    expect(test.session.getSnapshot()).toMatchObject({
+      connection: "connected", selectedDate: "2026-11-01", detailMode: "pages",
+      locationPages: { status: "success" },
+    });
+    test.session.setDays(30);
+    expect(test.locationPages.mock.calls[1][2].aborted).toBe(true);
+    await settle();
+    test.session.disconnect();
+    expect(test.locationPages.mock.calls.at(-1)?.[2].aborted).toBe(true);
+    expect(test.session.getSnapshot()).toMatchObject({
+      today: null, selectedDate: null, locationPages: { status: "idle" },
+    });
+  });
+
+  it("keeps the daily list on a detail error and clears all data on an active 401", async () => {
+    const test = dailySetup();
+    test.locationPages.mockRejectedValueOnce(new AnalyticsError("quota"));
+    test.connect();
+    await settle();
+    expect(test.session.getSnapshot().history.status).toBe("success");
+    expect(test.session.getSnapshot().locationPages.error?.code).toBe("quota");
+    test.locationPages.mockRejectedValueOnce(new AnalyticsError("expired"));
+    test.session.showDetail("2026-11-02", "cities");
+    await settle();
+    expect(test.session.getSnapshot().connection).toBe("expired");
+    expect(test.session.getSnapshot().history.data).toBeUndefined();
   });
 });

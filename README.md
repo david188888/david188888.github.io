@@ -58,30 +58,30 @@ dated GitHub star snapshots, and competition report URLs live in
 
 ## Website analytics
 
-GA4 is initialized once in the root layout for every HTML page, including direct
-article visits and both languages. All pages use the same property. Google’s
-enhanced measurement records page loads and history changes; do not add manual
-`page_view` events alongside it. Only `david188888.github.io` loads the tag, so
-local development and previews stay out of the real statistics.
+The root layout checks the hostname, page path and browser preference before
+loading GA4. Both languages use a single property. Only the production hostname
+can load the tag. Google's enhanced measurement handles page loads and history
+changes without manual `page_view` events. Keep links into and out of the
+unmeasured statistics pages as normal document navigations.
 
-Open `/stats/` (or `/en/stats/`) and connect an authorized Google account for
-read-only access to the inline dashboard: 7/30-day sitewide views, active users,
-sessions, daily views, top pages and traffic channels, plus independent realtime
-users in the last 30 minutes. The original Google dashboard link remains available.
-Google tokens and reports stay in page memory; reloading requires reconnecting.
-The optional website author login only unlocks article annotation tools.
+Open `/stats/` or `/en/stats/` and connect a Google account with GA4 read access.
+The dashboard defaults to the last 7 days. It also supports today, month to date
+and rolling 30- and 90-day periods. Select a day in the list or chart to see
+pages, cities and regions, session sources, device types, active visitors, views
+and engagement per active user. The summary and daily detail distinguish average
+session duration from time that pages were in focus.
 
-The dashboard also shows top-ten countries, country/region/city combinations,
-device categories, browsers and session source/medium. These are approximate
-aggregates, not individual visitor records; users across rows must not be added
-to infer sitewide people. Audience errors do not hide the overview or realtime.
+The page and location tabs query GA4 separately to avoid double-counting visitors.
+The guide to **User explorer** opens Google's template gallery for individual
+event timelines. The site stores no visitor histories and requests no additional
+tracking or permissions. Tokens and reports stay in page memory. Reloading
+requires reconnecting. The optional author login only unlocks article annotations.
 
-Use **Exclude this browser** above the dashboard on each of your browsers/devices
-to keep future visits out of collection. The setting is saved locally and checked
-before loading the Google tag. Saving reloads this page and other open site tabs,
-so reconnect Google afterward. Clearing site data resets it; incognito and other
-browser profiles need separate setup. Historical visits cannot be subtracted by
-this switch. Opening the statistics page does not automatically exclude anyone.
+Statistics pages are excluded for everyone. Successfully reading a report for
+this property automatically excludes future sitewide visits in that browser.
+Use **Manage** at the top of the dashboard to change the preference. An explicit
+opt-in survives later connections. Each device, browser profile and site origin
+has its own preference. Clearing site data resets it. Past visits are unchanged.
 
 Set `NEXT_PUBLIC_GOOGLE_ANALYTICS_CLIENT_ID` locally and the public GitHub Actions
 repository variable `GOOGLE_ANALYTICS_CLIENT_ID` for deployment. The static site

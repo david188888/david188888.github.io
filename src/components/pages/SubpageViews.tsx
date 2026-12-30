@@ -205,16 +205,20 @@ export function SitemapPageView({ locale = defaultLocale }: LocaleViewProps) {
         {sitemap.title}
       </h1>
       <ul className="list-none p-0">
-        {sitemapPages.map((page) => (
-          <li key={page.url} className="mb-3">
-            <Link
-              href={localizedHref(page.url, locale)}
-              className="text-[var(--global-link-color)] no-underline hover:underline"
-            >
-              {sitemap.pages[page.key]}
-            </Link>
-          </li>
-        ))}
+        {sitemapPages.map((page) => {
+          // Don't let a running Google tag observe a client-side hop to /stats/.
+          const PageLink = page.key === "stats" ? "a" : Link;
+          return (
+            <li key={page.url} className="mb-3">
+              <PageLink
+                href={localizedHref(page.url, locale)}
+                className="text-[var(--global-link-color)] no-underline hover:underline"
+              >
+                {sitemap.pages[page.key]}
+              </PageLink>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

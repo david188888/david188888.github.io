@@ -112,7 +112,7 @@ export interface MergedPageRow {
   primaryPath: string;
   title: string;
   views: number;
-  users: number;
+  users: number | null;
   locales: ("ZH" | "EN")[];
 }
 
@@ -128,7 +128,7 @@ export function mergePagesByContent(
     const existing = grouped.get(info.canonicalPath);
     const preferredLocaleBadge = uiLocale === "en" ? "EN" : "ZH";
 
-    const rowUsers = row.users ?? row.secondaryValue ?? 0;
+    const rowUsers = row.users ?? row.secondaryValue ?? null;
 
     if (!existing) {
       grouped.set(info.canonicalPath, {
@@ -143,7 +143,8 @@ export function mergePagesByContent(
     }
 
     existing.views += row.value;
-    existing.users += rowUsers;
+    // One visitor may have viewed both paths. Only GA4 can deduplicate them.
+    existing.users = null;
     if (!existing.locales.includes(info.localeBadge)) {
       existing.locales.push(info.localeBadge);
     }
