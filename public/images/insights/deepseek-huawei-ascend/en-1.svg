@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="948" viewBox="0 0 1280 948" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">How DeepInfer handles a follow-up question</title>
+  <desc id="desc">The system retrieves cached context and prefills the remaining tokens on eight-card servers. A 64- to 128-card supernode decodes the answer using speculative decoding. Both pools replicate busy experts.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; font-size: 22px; fill: #263446 }
+      .heading { font-size: 38px; font-weight: 700; letter-spacing: -1px }
+      .label { font-size: 25px; font-weight: 700 }
+      .caption { font-size: 19px; fill: #48576b }
+      .blue { fill: #165798 }
+      .green { fill: #09684f }
+      .orange { fill: #94440b }
+      .line { fill: none; stroke: #50647c; stroke-width: 3; marker-end: url(#arrow) }
+      .cache { stroke: #168566; marker-end: url(#return) }
+      .loop { stroke: #bb5810; marker-end: url(#repeat) }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#50647c"/></marker>
+    <marker id="return" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#168566"/></marker>
+    <marker id="repeat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#bb5810"/></marker>
+    <g id="server" fill="#2879c0">
+      <rect width="206" height="95" rx="10" fill="white" stroke="#92bce2" stroke-width="2"/>
+      <rect x="12" y="12" width="40" height="31" rx="5"/><rect x="59" y="12" width="40" height="31" rx="5"/>
+      <rect x="106" y="12" width="40" height="31" rx="5"/><rect x="153" y="12" width="40" height="31" rx="5"/>
+      <rect x="12" y="52" width="40" height="31" rx="5"/><rect x="59" y="52" width="40" height="31" rx="5"/>
+      <rect x="106" y="52" width="40" height="31" rx="5"/><rect x="153" y="52" width="40" height="31" rx="5"/>
+    </g>
+  </defs>
+  <rect width="1280" height="948" fill="#fff"/>
+  <text x="40" y="58" class="heading">How DeepInfer handles a follow-up question</text>
+  <text x="42" y="98">The conversation is long, but the model only needs to read a small part of it again.</text>
+  <g text-anchor="middle">
+    <rect x="40" y="136" width="238" height="134" rx="16" fill="#f4f6f8" stroke="#b1bac4" stroke-width="2"/>
+    <text x="159" y="174" class="label">User</text>
+    <text x="159" y="212">New question</text>
+    <text x="159" y="241">+ chat history</text>
+    <path class="line" d="M278 203H339"/>
+    <rect x="342" y="136" width="354" height="134" rx="16" fill="#eff6ff" stroke="#2676c1" stroke-width="2"/>
+    <text x="519" y="174" class="label blue">① Check the cache</text>
+    <text x="519" y="212">Which tokens has the model</text>
+    <text x="519" y="241">already processed?</text>
+    <path class="line cache" d="M696 203H775"/>
+    <rect x="778" y="136" width="444" height="134" rx="16" fill="#ebf8f3" stroke="#168566" stroke-width="2"/>
+    <text x="1000" y="174" class="label green">Disk-based cache</text>
+    <text x="1000" y="212">A dedicated cluster stores previous</text>
+    <text x="1000" y="241">results for 3 to 7 days.</text>
+  </g>
+  <path class="line" d="M399 270V380"/>
+  <text x="378" y="312" text-anchor="end" class="caption">New question plus roughly</text>
+  <text x="378" y="339" text-anchor="end" class="caption">the last 128 tokens</text>
+  <path class="line cache" d="M818 270C818 343 561 313 523 380"/>
+  <text x="678" y="364" class="caption green">Reuse cached context</text>
+  <path class="line cache" stroke-dasharray="8 6" d="M1222 474H1254V203H1225"/>
+  <text x="1234" y="309" text-anchor="end" class="caption green">Cache the new turn</text>
+  <rect x="40" y="384" width="534" height="340" rx="16" fill="#f1f7ff" stroke="#2676c1" stroke-width="2"/>
+  <text x="62" y="429" class="label blue">② Read the prompt (prefill)</text>
+  <text x="62" y="469">Standard servers with 8 accelerators each</text>
+  <use href="#server" x="64" y="493"/><use href="#server" x="288" y="493"/>
+  <text x="512" y="547" class="label blue">…</text>
+  <text x="62" y="628">Process only the uncached tokens.</text>
+  <rect x="692" y="384" width="530" height="340" rx="16" fill="#fff8ef" stroke="#cc6c1a" stroke-width="2"/>
+  <text x="714" y="429" class="label orange">③ Write the answer (decode)</text>
+  <text x="714" y="469">A supernode links 64 to 128 accelerators.</text>
+  <text x="714" y="514" class="label orange">⑤ Draft and verify</text>
+  <path class="line" d="M574 550H688"/>
+  <text x="633" y="531" class="caption" text-anchor="middle">Hand off</text>
+  <text x="633" y="583" class="caption" text-anchor="middle">results</text>
+  <g text-anchor="middle">
+    <g fill="white" stroke="#cc6c1a" stroke-width="2">
+      <rect x="713" y="538" width="132" height="58" rx="12"/>
+      <rect x="878" y="538" width="142" height="58" rx="12"/>
+      <rect x="1053" y="538" width="149" height="58" rx="12"/>
+    </g>
+    <text x="779" y="561" class="caption">Predict</text><text x="779" y="583" class="caption">a few tokens</text>
+    <text x="949" y="561" class="caption">Check them</text><text x="949" y="583" class="caption">in one pass</text>
+    <text x="1127" y="561" class="caption">Keep correct</text><text x="1127" y="583" class="caption">predictions</text>
+    <path class="line loop" d="M845 567H875"/><path class="line loop" d="M1020 567H1050"/>
+    <path class="line loop" d="M1127 596V625H779V599"/>
+    <rect x="61" y="653" width="492" height="53" rx="9" fill="#ffead5"/>
+    <rect x="713" y="653" width="488" height="53" rx="9" fill="#ffead5"/>
+    <text x="307" y="687" class="orange">④ Replicate the busiest experts</text>
+    <text x="957" y="687" class="orange">④ Replicate the busiest experts</text>
+    <path class="line" d="M957 724V765"/>
+    <rect x="760" y="768" width="394" height="58" rx="14" fill="#f4f6f8" stroke="#b1bac4" stroke-width="2"/>
+    <text x="957" y="805" class="label">Answer returned to user</text>
+  </g>
+  <text x="40" y="780" class="label">The same hardware can answer more questions.</text>
+  <text x="40" y="815">Less repeated work, fewer queues and faster decoding.</text>
+  <path d="M40 851H1240" stroke="#ccd5df" stroke-width="2"/>
+  <text x="40" y="886" class="caption">The open-source release omits caching, prefill/decode scheduling and load balancing across server groups.</text>
+  <text x="40" y="915" class="caption">Step ④ runs in both pools and is separate from request routing. Source: DeepInfer deployment notes.</text>
+</svg>

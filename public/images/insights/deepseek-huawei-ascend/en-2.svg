@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="686" viewBox="0 0 1280 686" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Is Ascend cheaper per token?</title>
+  <desc id="desc">Ascend 950DT achieves 42% of Blackwell's decoding rate, 33% of its prefill rate and 37% of its hourly revenue per accelerator at off-peak times. Relative costs depend on the purchase or rental price.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; font-size: 22px; fill: #263446 }
+    .title { font-size: 38px; font-weight: 700; letter-spacing: -1px }
+    .heading { font-size: 25px; font-weight: 700 }
+    .value { font-size: 26px; font-weight: 700; fill: #165798 }
+    .note { font-size: 19px; fill: #48576b }
+    .condition { font-size: 20px; fill: #39485b }
+    .estimate { font-size: 24px; font-weight: 700 }
+  </style>
+  <rect width="1280" height="686" fill="#fff"/>
+  <text x="40" y="58" class="title">Is Ascend cheaper per token?</text>
+  <text x="42" y="98">Both platforms run the same DeepSeek software. The answer depends on what the hardware costs.</text>
+  <path d="M40 132H1240" stroke="#ccd5df" stroke-width="2"/>
+  <text x="40" y="180" class="heading">Ascend 950DT relative to NVIDIA Blackwell</text>
+  <text x="666" y="180" class="heading">Estimated cost per token on Ascend</text>
+  <g fill="#e9eef5">
+    <rect x="42" y="253" width="526" height="30" rx="4"/>
+    <rect x="42" y="353" width="526" height="30" rx="4"/>
+    <rect x="42" y="453" width="526" height="30" rx="4"/>
+  </g>
+  <g fill="#2676c1">
+    <rect x="42" y="253" width="220.92" height="30" rx="4"/>
+    <rect x="42" y="353" width="173.58" height="30" rx="4"/>
+    <rect x="42" y="453" width="194.62" height="30" rx="4"/>
+  </g>
+  <path d="M568 214V495" stroke="#687a92" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="42" y="236">Output tokens per second (decode)</text>
+  <text x="42" y="336">Input tokens per second (prefill)</text>
+  <text x="42" y="436">Off-peak revenue per accelerator-hour</text>
+  <text x="276" y="277" class="value">42%</text>
+  <text x="229" y="377" class="value">33%</text>
+  <text x="250" y="477" class="value">37%</text>
+  <text x="568" y="523" class="note" text-anchor="end">Dashed line = Blackwell (100%)</text>
+  <g>
+    <rect x="666" y="207" width="574" height="92" rx="9" fill="#ecf8f1"/>
+    <rect x="666" y="207" width="6" height="92" rx="3" fill="#148460"/>
+    <text x="692" y="241" class="condition">Buying a B200 in China at a resale premium</text>
+    <text x="692" y="278" class="estimate" style="fill:#116044">About 30% cheaper</text>
+    <rect x="666" y="316" width="574" height="92" rx="9" fill="#f3f5f7"/>
+    <rect x="666" y="316" width="6" height="92" rx="3" fill="#718297"/>
+    <text x="692" y="350" class="condition">Renting both accelerators at December rates</text>
+    <text x="692" y="387" class="estimate">About the same cost</text>
+    <rect x="666" y="425" width="574" height="92" rx="9" fill="#fff2eb"/>
+    <rect x="666" y="425" width="6" height="92" rx="3" fill="#b8491e"/>
+    <text x="692" y="459" class="condition">Buying NVIDIA hardware at its overseas price</text>
+    <text x="692" y="496" class="estimate" style="fill:#973c17">Substantially more expensive</text>
+  </g>
+  <path d="M40 560H1240" stroke="#ccd5df" stroke-width="2"/>
+  <text x="40" y="604" class="heading">Ascend’s cost advantage depends on how scarce and expensive NVIDIA hardware is in China.</text>
+  <text x="40" y="650" class="note">Source: DeepSeek’s production data, not independently replicated. Cost comparisons are the author’s estimates.</text>
+</svg>

@@ -1,0 +1,809 @@
+{
+  "version": 4,
+  "pipeline": "hy-mt2-v4",
+  "glossary": "c1f0a7ed",
+  "sourcePath": "content/posts/2026-12-31-deepseek-huawei-ascend.mdx",
+  "sourceHash": "7095811c4af53afb507536fdf67c663626c20cc252bac5279d9e0d69d77b0bf7",
+  "sourceLanguage": "zh",
+  "targetLanguage": "en",
+  "model": "hy-mt2-7b",
+  "generation": {
+    "parameters": {
+      "temperature": 0.7,
+      "top_p": 0.6,
+      "top_k": 20,
+      "repetition_penalty": 1.05,
+      "max_tokens": 4096
+    },
+    "modelDigest": "1c5ce930bf2e2655893f88e56f9d3bbcaf6edf87c3734ec7b0046edb7a554e0d"
+  },
+  "mode": "hy-mt2",
+  "title": "What DeepSeek and Huawei tell us about the future of China’s AI chips",
+  "excerpt": "Running the same DeepSeek software, a Huawei Ascend 950DT generates about 40% as many tokens per second as an NVIDIA Blackwell accelerator. Why might Ascend still cost less per token for a buyer in China? And what will it take for Chinese chips to move from inference to training?",
+  "tags": [
+    "AI",
+    "Chips",
+    "Inference"
+  ],
+  "body": "\n*I wrote this piece during my internship at IOSF Ventures. The analysis is my own.*\n\n## Key takeaways\n\n- I expect more Chinese chipmakers and open-source model developers to design their systems together, as Huawei and DeepSeek have done. Other model developers face the same constraints on access to high-end accelerators and the same policy push to use Chinese chips.\n- Inference will come first, followed by training. How quickly that happens depends on how many accelerators China can produce and how efficiently developers use each one.\n- Once inference is cheap enough, I expect agent swarms to take off in chip design and AI for science. In a swarm, multiple agents work on the same problem in parallel.\n\n## 0. Introduction\n\nOn December 1, 2026, DeepSeek released the production code it uses to serve live requests on Huawei’s Ascend 950, along with performance figures from that deployment\\[1\\]. Two weeks later, its release notes said DeepSeek-V4.1-Flash was “trained using both NVIDIA GPUs and Ascend 950DT accelerators”\\[2\\].\n\nFew leading AI labs in China have made both their inference code and their production data for Chinese chips public. That makes DeepSeek a useful case for two questions. What exactly did DeepSeek and Huawei build together? And what does their partnership tell us about where China’s chips and models are headed?\n\nI see three stages. Limited access to NVIDIA hardware forced DeepSeek to try Huawei’s chips. The first task was to get inference working, then to move into training at a pace set by chip supply and utilization. As that work progresses, the model and the hardware increasingly need to be designed together.\n\n---\n\n## 1. What DeepSeek and Huawei built together\n\nHuawei supplies the chips and the low-level software. DeepSeek writes the software that makes efficient use of the chips. Together, they also designed the protocols and connections that let the cards exchange data.\n\n### 1.1 A few key terms\n\n- **Token.** A model reads and writes text in units called tokens. One token roughly corresponds to one or two Chinese characters. AI providers measure both price and cost per token.\n- **Operator.** A model’s calculations break down into operations such as multiplying matrices or selecting the largest values in a set. Each operation has a small program that runs on the chip. How well it is written determines how much of the chip’s computing power the model can use.\n- **Prefill and decode.** The model first processes the question and its context together (prefill). It then generates the answer one token at a time (decode).\n- **Mixture of experts (MoE).** Imagine a kitchen with dozens of chefs. Each dish needs only a few of them. A model’s parameters are the numbers that encode what it has learned. DeepSeek-V4.1-Flash has 552 billion parameters but activates only about 8 billion per token during prefill and 16 billion during decoding. That saves computation\\[3\\].\n\n### 1.2 How the two companies divide the work\n\nThink of Huawei’s Ascend 950 chip and its low-level software, CANN, as an engine and its manual. DeepSeek built a set of efficient operators on top of CANN. It uses its **==red|DeepInfer inference engine==** to turn those components into a service that handles live traffic. That’s the equivalent of building a roadworthy car around the engine. DeepInfer takes a user’s question, assigns work to each card and sends the answer back. The two companies also designed a 128-card supernode. Dedicated high-speed links move data between the cards much faster than a conventional network, so they can work like one large machine\\[4\\].\n\nImagine you’ve been chatting with DeepSeek for a while and you ask a follow-up question. The numbered circles in the diagram trace the five steps behind the scenes, based on DeepSeek’s deployment notes\\[6\\].\n\n<figure class=\"insight-chart\">\n  <a href=\"/images/insights/deepseek-huawei-ascend/zh-1.png\" lang=\"zh\" aria-labelledby=\"figure-1\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"/images/insights/deepseek-huawei-ascend/zh-1.png\" width=\"2400\" height=\"1720\" loading=\"lazy\" decoding=\"async\" alt=\"DeepInfer\"></a>\n  <a href=\"/images/insights/deepseek-huawei-ascend/en-1.svg\" lang=\"en\" aria-labelledby=\"figure-1\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"/images/insights/deepseek-huawei-ascend/en-1.svg\" width=\"1280\" height=\"948\" loading=\"lazy\" decoding=\"async\" alt=\"DeepInfer\"></a>\n  <figcaption id=\"figure-1\">Figure 1. How DeepInfer handles a follow-up question<small>Based on DeepSeek’s deployment notes. The numbers correspond to the five steps below.</small></figcaption>\n</figure>\n\n- **① Check the cache.** Start at the top of the diagram. DeepInfer has already processed the earlier conversation and stored the results in the green cache. Now it retrieves them and reads only the tail end of the conversation and your new question. DeepSeek reported a 97.2% cache hit rate on December 1\\[1\\]. That means it could reuse almost all of the input without recomputing it. After each reply, the new material goes back into the cache along the dashed line on the right.\n- **② Read the prompt.** The blue area at the bottom left shows standard AI servers with eight accelerators each. They process only the uncached input and pass the results to the machines on the right.\n- **③ Generate the answer.** The orange area at the bottom right shows a supernode of 64 to 128 accelerators connected by high-speed links. It writes the answer one token at a time. Prefill depends mainly on compute speed, while decoding depends largely on how fast the system can move data. Running both on the same machines would slow them down.\n- **④ Replicate the busiest experts.** The orange bars at the bottom of both areas show a process that runs continuously during both prefill and decoding. Each token in an MoE model uses just a few experts. Popular topics can overload some of them, so the system periodically copies those experts to other cards. More cards can then share the work, keeping queues short.\n- **⑤ Draft and verify.** Follow the small loop in the orange area. The system quickly predicts a few tokens, then has the model check them in a single pass. It accepts the correct predictions and repeats the process until the answer is complete. Each successful pass can generate several tokens at once.\n\n***All five steps save accelerator time. The same number of cards can answer more questions per hour, bringing down the cost per token. This matters especially for Huawei. ==red|Each Ascend card is slower than its NVIDIA counterpart. DeepSeek’s software gets enough out of each card to make Ascend viable for live traffic==.***\n\nEven Huawei’s own researchers used to describe CANN as difficult to use and unstable. When major customers such as Baidu and Tencent moved their code from NVIDIA hardware, Huawei had to send teams of engineers to help. DeepSeek released a set of ready-to-use components that run on top of CANN, leaving CANN itself unchanged. Its libraries for matrix multiplication and data transfers between cards work much like their NVIDIA counterparts\\[5\\]. Developers who already use those libraries can switch to Ascend with fewer code changes. Others can study the code to learn how to get more out of the chips.\n\n<figure class=\"insight-table\">\n  <table>\n    <thead>\n      <tr><th scope=\"col\">Date</th><th scope=\"col\">Event</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>2026-09-10</td><td>DeepSeek released V4.1-Flash and made its model weights public.</td></tr>\n      <tr><td>2026-09-30</td><td>DeepSeek released Ascend libraries for operations such as matrix multiplication and communication between experts. It also worked with Huawei to specify a 128-card supernode.</td></tr>\n      <tr><td>2026-10-20</td><td>DeepSeek open-sourced its inference engine, DeepInfer.</td></tr>\n      <tr><td>2026-12-01</td><td>DeepSeek released the code it uses to serve live traffic on Ascend 950 and published performance data from production.</td></tr>\n      <tr><td>2026-12-14</td><td>DeepSeek’s release notes said it trained V4.1-Flash using both NVIDIA GPUs and Ascend 950DT accelerators.</td></tr>\n    </tbody>\n  </table>\n</figure>\n\n---\n\n## 2. Why Chinese model developers turned to local chips\n\n### 2.1 Restrictions on access to NVIDIA’s fastest GPUs\n\nThe U.S. bars NVIDIA from selling its most advanced GPUs to China. Even sales of the H200 require case-by-case approval\\[7\\], and large-scale imports of the H200 have yet to be approved\\[8\\]. That leaves Chinese-made accelerators as the only option that can scale. They already accounted for more than half of AI accelerator shipments in China in the first half of 2026\\[9\\].\n\n### 2.2 Slower chips and limited supply\n\nLet’s compare Huawei’s latest Ascend 950DT with NVIDIA’s B200.\n\n<figure class=\"insight-table\">\n  <table>\n    <thead>\n      <tr><th scope=\"col\">Specification</th><th scope=\"col\">Ascend 950DT</th><th scope=\"col\">NVIDIA B200</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Manufacturing process</td><td>SMIC, 7 nm class (industry estimate)</td><td>TSMC, 4 nm class</td></tr>\n      <tr><td>HBM capacity</td><td>144 GB</td><td>180 GB</td></tr>\n      <tr><td>HBM bandwidth</td><td>4 TB/s</td><td>Up to 8 TB/s</td></tr>\n    </tbody>\n  </table>\n</figure>\n\nThe figures come from [Huawei Connect 2025](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech), [NVIDIA’s website](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/) and the [HGX documentation](https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components.html).\n\n- **Manufacturing process.** Fewer transistors fit on an Ascend chip of a given size. A finer process can fit more transistors into the same area, increasing speed and reducing power consumption. [NVIDIA](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/) uses TSMC’s 4 nm-class process. Huawei hasn’t disclosed which process it uses for the 950. [Industry observers](https://tech-insider.org/huawei-ascend-950pr-ai-chip-nvidia-china-2026) suspect it is an improved version of SMIC’s 7 nm-class process. Without access to the most advanced lithography machines, SMIC must use [multiple exposures on older equipment](https://library.techinsights.com/public/hg-content/b4ae2a5f-6848-45bc-b123-33224ab4ed8b?anchor=Implications%20for%20China's%20Equipment%20Market), which reduces yields and raises costs. S.6088, a bill Congress passed on December 21, would further restrict U.S. exports of chipmaking equipment to China, affecting production capacity from the second half of 2027 onward\\[10\\].\n- **Memory bandwidth.** High-bandwidth memory (HBM) sits alongside the chip and stores the model’s parameters. The chip has to fetch those parameters repeatedly as it generates an answer. The 950DT has half the memory bandwidth of the B200. That helps explain why, in DeepSeek’s measurements, Ascend generated tokens at just 42% of NVIDIA’s rate\\[1\\]. Producing HBM in China is also difficult. [Reuters](https://thenextweb.com/news/cxmt-hbm3e-ai-memory-low-yields-reuters) reported HBM3E yields of just 20% to 30% at CXMT, compared with about 70% at SK hynix.\n- **Manufacturing yield.** Just over four chips out of ten are usable. Yield measures the share of chips that work after fabrication. [Morgan Stanley estimates](https://apac.entrepreneur.com/technology/huawei-targets-over-2-mn-ai-chips-in-2027-but-memory-shortage-threatens-goal-sources-say) that SMIC’s yield on large AI chips exceeds 40%. Lower yields mean higher costs and fewer chips to ship.\n- **Packaging capacity.** Advanced packaging places the compute chip and HBM on a common substrate. [One estimate](https://quorsio.com/research/ai-packaging-capacity-2027) puts China’s annual capacity at about 210,000 wafers by the end of 2026. That’s less than [two months of output at TSMC](https://counterpointresearch.com/en/reports/Foundry-Monthly-Intelligence-Report-June-2026). The same analysis suggests China could still have enough capacity to package its 2027 output of AI chips. That estimate rests on a single source.\n\nTaken together, these constraints leave Huawei with fewer cards, each slower than its NVIDIA counterpart. Closing the gap in manufacturing processes and equipment will take time.\n\n### 2.3 How much performance can software unlock?\n\nHardware sets a card’s peak speed. Software determines how close it gets.\n\n- **Developer ecosystem.** Fewer people write code for Ascend. A chip’s ecosystem includes its developers, their tools and the code they can reuse. NVIDIA has spent nearly two decades building CUDA, the programming platform on which most major AI frameworks and models first take shape. [EEFocus](https://m.eefocus.com/article/2124961.html), citing NVIDIA’s fiscal 2026 annual report, puts the number of CUDA developers worldwide at over 7.5 million. Huawei’s CANN has fewer than 1 million. Tsinghua University professor Wu Yongwei estimates that China’s ecosystem is at least eight years behind. Even within Huawei, the low-level software changed substantially between the 910 and 950 series. Developers have to adapt their code again with each generation.\n- **Operators.** NVIDIA already has optimized versions of common operators, so most new models can run on its hardware out of the box. On Chinese accelerators, developers often have to rewrite operators one at a time and tune each one for speed. Wu also points out that language models learn to code from human-written examples. When a chip is brand new, there are few examples to learn from. That’s why DeepSeek’s open-source operator libraries matter. Developers can start with working versions of the most common operators for Ascend 950.\n- **Compute utilization.** How much of a chip’s theoretical peak performance goes into useful computation? When a [research team](https://www.slai.edu.cn/zh-hans/article/554) trained a DeepSeek model on Ascend 910C cards using the open-source code as written, utilization was just 11.67%.\n\n**==red|The hardware constraints that make Ascend cards slower and scarcer will take time to address. Software can improve sooner. On the same hardware, optimization raised compute utilization from 11.67% to 34.22%. Getting more out of each card is exactly what DeepSeek and Huawei are working on.==**\n\n## 3. Inference first, then training\n\n### 3.1 DeepSeek’s inference results and what other labs have yet to show\n\nDeepSeek published results from running the same inference software on two types of accelerators in production\\[1\\].\n\n<figure class=\"insight-table\">\n  <table>\n    <thead>\n      <tr><th scope=\"col\">Metric</th><th scope=\"col\">Ascend 950DT</th><th scope=\"col\">NVIDIA Blackwell (SM100)</th><th scope=\"col\">Ascend / NVIDIA</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>Output tokens per second per card (decode)</td><td>7,409 tok/s</td><td>17,840 tok/s</td><td>42%</td></tr>\n      <tr><td>Input tokens per second per card (prefill, excluding cache hits)</td><td>26,030 tok/s</td><td>77,740 tok/s</td><td>33%</td></tr>\n      <tr><td>Off-peak revenue per card per hour</td><td>$17.60</td><td>$47.50</td><td>37%</td></tr>\n    </tbody>\n  </table>\n</figure>\n\nDeepSeek didn’t specify which NVIDIA accelerator it used for comparison. Based on the SM100 identifier, reporters placed it in the Blackwell generation, which includes products such as the B200 and GB200.\n\nStart with speed. Running the same software, **==red|an Ascend card generates about 40% as many tokens per second as its NVIDIA counterpart==**. For Ascend to be economical, its price has to make up for that difference in throughput.\n\nIn China, buyers can get NVIDIA’s B200 only through re-export channels, at a steep premium. By my estimate, the cost per token on Ascend is about 30% lower than on a B200 purchased that way. At December rental rates, the two cost about the same per token\\[11\\]. If buyers could get NVIDIA hardware at its regular overseas price, Ascend would be considerably more expensive.\n\n**Ascend’s cost advantage today comes largely from how expensive and hard to find NVIDIA hardware is in China.**\n\nThe price gap is substantial. [EEFocus](https://m.eefocus.com/article/2124961.html) reports that the B300 sells in China for four to five times its overseas price. At the prices buyers actually pay in China, I think Chinese accelerators now offer better value for inference. At overseas prices, NVIDIA still has a substantial lead.\n\n<figure class=\"insight-chart\">\n  <a href=\"/images/insights/deepseek-huawei-ascend/zh-2.png\" lang=\"zh\" aria-labelledby=\"figure-2\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"/images/insights/deepseek-huawei-ascend/zh-2.png\" width=\"2400\" height=\"1206\" loading=\"lazy\" decoding=\"async\" alt=\"Ascend 950DT / NVIDIA Blackwell\"></a>\n  <a href=\"/images/insights/deepseek-huawei-ascend/en-2.svg\" lang=\"en\" aria-labelledby=\"figure-2\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"/images/insights/deepseek-huawei-ascend/en-2.svg\" width=\"1280\" height=\"686\" loading=\"lazy\" decoding=\"async\" alt=\"Ascend 950DT / NVIDIA Blackwell\"></a>\n  <figcaption id=\"figure-2\">Figure 2. Ascend 950DT performance and the cost of buying or renting hardware<small>DeepSeek reported the performance figures from production. They have yet to be independently replicated. The cost estimates are mine.</small></figcaption>\n</figure>\n\nOther companies also run inference on Chinese chips. Zhipu AI says its service is handling live requests on a cluster of at least 100,000 Chinese accelerators\\[12\\]. Tencent says Hunyuan runs efficiently on Chinese hardware\\[13\\]. Moonshot AI says Kimi K3.2 Flash supports inference on chips from Huawei and other Chinese suppliers. MiniMax says it worked with Huawei to improve inference efficiency for M4\\[14\\]. None of these companies has published figures that would let us check those claims. DeepSeek has shown that Chinese chips can handle inference at reasonable efficiency in production. The others have yet to provide comparable evidence.\n\n### 3.2 Why training is harder\n\nInference requests are largely independent. If a machine fails, another can take over. Training is much harder.\n\nTraining a single model can require more than 10,000 accelerators working in sync. One slow card can keep all the others waiting. If a card fails, the entire job may have to resume from the last checkpoint, repeating some of the work. Alongside speed, what matters is how reliable the cards are, how fast they exchange data and how well the software schedules the work.\n\nSuccess in inference doesn’t guarantee success in training. When training on very long sequences, iFlytek reported that Chinese accelerators were, at worst, about one-fifth as efficient as the H200\\[15\\].\n\n### 3.3 How far has training on Chinese chips progressed?\n\nLeading AI labs have started using Chinese accelerators to train their models, though few have disclosed the details.\n\nDeepSeek has provided the clearest evidence. On December 14, it said it had used both NVIDIA and Huawei chips to train V4.1-Flash\\[2\\]. Previously, it had used Huawei chips mainly for inference\\[14\\]. So ==red|DeepSeek now uses Huawei chips for training as well as inference==. It hasn’t said how many it used, what share of the work they handled or which stage of training they contributed to. That distinction matters. Post-training and reinforcement learning (RL) can look a lot like inference. Pretraining a base model is a different proposition.\n\nA second example shows why the training stage matters. A research team that included Huawei took the pretrained DeepSeek-V4-Pro model and fine-tuned all of its parameters\\[16\\]. The team reported using [more than 1,000 Ascend 910C accelerators](https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-led-team-claims-it-post-trained-deepseeks-1-6-trillion-parameter-models-on-ascend-910c-chips). This shows that Huawei hardware can handle post-training for a 1.6-trillion-parameter model. The team didn’t train the model from scratch, and DeepSeek itself didn’t run the experiment.\n\nThe third example is Meituan. It trained LongCat-2.0, a 1.6-trillion-parameter model, from scratch on roughly 50,000 Chinese accelerators\\[17\\].\n\nChinese accelerators are now part of training runs for leading models. But no leading lab has publicly said it used Huawei chips for the bulk of training. A crucial cost comparison is still missing, too. There are no public figures for what it costs to train the same model on Chinese accelerators and on NVIDIA GPUs.\n\nIn my view, inference and fine-tuning are largely working. The real challenge is training a base model from scratch. That requires high utilization and throughput while keeping communication between cards from slowing the cluster down. Chinese accelerators can already train models with hundreds of billions of parameters. Training models with a trillion parameters or more still relies mainly on NVIDIA.\n\n### 3.4 What sets the pace of adoption?\n\nHow quickly training shifts to Ascend depends on how many cards Huawei can produce and how much work each one can do.\n\n- **Huawei’s plans.** On December 11, Huawei’s Xu Zhijun said Ascend shipments had already exceeded 1 million chips in 2026. Huawei aims to increase that figure tenfold within five years\\[14\\]. He added, “I believe that starting next year, many models will be trained on 950DT supernodes.” He also acknowledged that the supernode was still in testing. Volume shipments would have to wait until the end of 2026 or early 2027\\[18\\].\n- Huawei’s roadmap calls for the 960DT in the first quarter of 2027 and the 960PR in the third, followed by the 970 in 2028 and the 980 in 2029\\[19\\]. The first supernodes are likely to be smaller than originally announced. According to [Southern Metropolis Daily](https://news.qq.com/rain/a/20260522A0B2KM00), Huawei said in 2025 that a 950 supernode could connect up to 8,192 cards. The first version on the market is now expected to connect 1,024.\n- **Production capacity.** The main constraints are **==red|HBM supply and manufacturing yields==**. Morgan Stanley estimates that China will produce enough HBM3E in 2027 to equip only about 800,000 chips\\[20\\]. SMIC’s capacity utilization reached 97% in the third quarter, leaving little room on existing production lines\\[14\\].\n- **The gap between plans and supply.** Huawei has asked suppliers to prepare for more than 2 million chips in 2027. The figure is a planning target. Actual output remains uncertain\\[20\\]. If Morgan Stanley’s estimate is right, Chinese HBM will cover only about 800,000 chips, less than half the planned volume.\n- **Efficiency.** In my view, four factors constrain training from scratch on Chinese chips. The cluster has to perform well at scale, the cards must run reliably, HBM needs enough bandwidth and the low-level libraries have to support the operations the model uses.\n\nAn accelerator that handles inference well can already help with reinforcement learning during post-training. The model needs to generate a large number of training examples for itself. Generating them is an inference task. One estimate from a closed-door industry discussion suggests leading labs may use hundreds of thousands of GPUs for sample generation alone. That work may not require the most advanced training chips\\[21\\]. It’s one part of training that Chinese accelerators could take on early.\n\n## 4. Designing chips and models together\n\nWhen accelerators are scarce and underused, the amount of training each card can handle matters even more. Chipmakers and software teams can only get so far working separately. I see three ways they’re working together to get more out of the same hardware.\n\n- **Model developers help design the hardware.** DeepSeek and Huawei worked out how to interconnect the cards in a 128-card supernode\\[4\\]. According to The Information, Huawei stationed engineers at DeepSeek’s offices so that feedback on how the model performs computations and moves data between cards could inform future Ascend designs\\[22\\].\n- **Chipmakers help optimize the model.** Huawei researchers and their collaborators optimized the way DeepSeek-V4-Pro runs on the 910C during post-training. Compute utilization rose from 11.67% with the unmodified open-source code to 34.22%, nearly triple the original level\\[16\\].\n- **Companies pair their own models with their own chips.** Alibaba says its Qwen team is training its next model on T-Head chips\\[23\\]. Baidu trained a major version of ERNIE 5.1 on a cluster of Kunlunxin chips\\[24\\].\n\n**The evidence against my view.** DeepSeek and Huawei are still the only pair of companies to have disclosed this kind of joint design. Alibaba and Baidu use their own chips. Other model developers have mostly announced support for inference on Huawei hardware, as Kimi and MiniMax have done\\[14\\]. Designing models and chips together across companies is still rare.\n\n**I expect other partnerships to follow.** First, access to NVIDIA’s best hardware is restricted, and Chinese accelerators already account for more than half of shipments in China. Other labs will eventually have to use them for inference and training. Second, simply porting code only goes so far. Chinese chips are slower and harder to produce in volume. Most of the near-term gains will have to come from software, and achieving them takes the chipmaker’s help. On the same 910C hardware, a team working with Huawei raised utilization from 11.67% to 34.22%. Third, moving to Ascend requires changes to the model itself. The size of the key-value (KV) cache, how experts communicate and how many parameters each token activates all depend on HBM capacity, bandwidth between cards and the maturity of the operators. Huawei supplies the chips and low-level software. Model developers have to lead the work on model-specific operators, expert parallelism, routing and communication. Huawei can’t do that for them.\n\nProgress varies widely. DeepSeek was the first to build native support for Ascend into its operators, communication libraries and training framework. It has also open-sourced the toolchain. The Information reports that DeepSeek plans to pretrain on the 950DT\\[22\\]. I expect it to start with small clusters and scale up gradually. MiniMax has made good progress on inference but has less experience with large training runs. Zhipu AI and Kimi have focused mainly on fine-tuning. I doubt that clusters built entirely with Chinese chips will be able to replace NVIDIA hardware in 2027. Training will likely use a mix of Chinese accelerators and NVIDIA GPUs.\n\n## 5. What cheaper inference could mean for AI products\n\nWhen inference gets cheaper, product teams can spend less time rationing tokens and more time experimenting. They can put AI to work on tasks they previously left unfinished and let it explore more possibilities on its own. Can Chinese chips bring inference costs down enough for that to happen in China?\n\nInference costs are falling fast worldwide. Epoch AI estimates that, since 2023, the cost of achieving a given level of capability has fallen by a factor of about 13 each year\\[25\\]. China captures only part of those savings. NVIDIA hardware is expensive and hard to obtain there, which explains much of Ascend’s current cost advantage. For inference to get substantially cheaper in China, manufacturers will have to produce more accelerators and developers will have to get more out of each one.\n\nMany AI products today try to conserve tokens by sending difficult tasks to expensive models and easier ones to cheaper models. With cheap enough inference, a product could run the same task many times and pick the best result. It could also have several agents compare answers and work toward agreement. Teams could deploy agent swarms or keep a bot like Grok running continuously in the cloud.\n\nThere are early signs that this works. A midrange open-source model solved 15.9% of a set of programming problems on its first try. With 250 attempts per problem, it solved 56%, beating the 43% that the strongest model at the time achieved in a single attempt\\[26\\]. In this case, spending more tokens bought better results.\n\nFrontier tasks such as chip design and AI for science will still require the most capable models and many AI agents working together. For everyday tasks, routine coding, tool use, file processing and research, I expect product teams will no longer need to switch models based on how hard each task is. How soon China gets there depends on how many accelerators it can produce and how efficiently it can use them.\n\n---\n\n## Key sources\n\n1. [news.sulat.com · DeepSeek’s inference results on Ascend 950](https://news.sulat.com/2026/12/02/deepseek-ascend-deepinfer/)\n1. [DeepSeek API release notes · Training V4.1-Flash on two types of accelerators](https://api-docs.deepseek.com/zh-cn/updates)\n1. [DeepSeek · V4.1-Flash release announcement](https://api-docs.deepseek.com/zh-cn/news/news260910)\n1. [Huawei Ascend · The 128-card supernode designed with DeepSeek](https://www.hiascend.com/activities/dynamic-news/796)\n1. [TechRadar · Open-source libraries for Ascend and the cost of switching](https://www.techradar.com/pro/huawei-and-deepseek-release-open-source-ai-tools-in-a-bid-to-lower-nvidia-exposure-but-will-programmers-make-the-switch)\n1. [DeepSeek · DeepInfer deployment FAQ](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md)\n1. [U.S. Congressional Research Service · Export controls on advanced computing chips for China](https://www.everycrsreport.com/files/2026-12-11_R48642_0e835b076c79911bf65bdb7ddee154b5bac89a82.html)\n1. [bdnews24 · Approvals for H200 shipments to China](https://bdnews24.com/business/pyentjtvr9)\n1. [Huxiu · Chinese AI accelerator shipments in the first half of 2026](https://www.huxiu.com/article/4917716.html)\n1. [U.S. Government Publishing Office · Text of S.6088](https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm)\n1. [Shanghai Metals Market · Rental rates for Ascend 950DT and other accelerators](https://news.metal.com/newscontent/6TUEY5STH5RPZG5EZJEV6DCD7VDJ2H7HEED6NEI-smm-computing-power-weekly-950dt-average-price-up-117-910b3-lower-bound-retreats-27)\n1. [IT Home · Zhipu AI’s inference service on Chinese accelerators](https://www.ithome.com/1/003/705.htm)\n1. [Tencent · Q3 2026 earnings call transcript](https://www.roic.ai/quote/HKEX-700/transcripts/2026-year/3-quarter)\n1. [IT Home · Chinese chip supply and support for large language models](https://www.ithome.com/1/049/101.htm)\n1. [Pandaily · iFlytek’s training efficiency on Chinese hardware](https://pandaily.com/iflytek-domestic-compute-engineering-path-aug2026)\n1. [slai.edu.cn · Optimizing DeepSeek-V4-Pro post-training on Ascend 910C](https://www.slai.edu.cn/zh-hans/article/554)\n1. [Meituan Engineering · Training LongCat-2.0](https://tech.meituan.com/2026/06/30/LongCat2.0.html)\n1. [Jiemian News · Availability of Huawei’s Ascend 950DT supernodes](https://m.jiemian.com/article/15163143.html)\n1. [Huawei Connect · Ascend chip roadmap](https://www.huawei.com/cn/news/2026/9/hc-wang-keynote)\n1. [Entrepreneur · Huawei’s 2027 shipment target and HBM supply](https://apac.entrepreneur.com/technology/huawei-targets-over-2-mn-ai-chips-in-2027-but-memory-shortage-threatens-goal-sources-say)\n1. [WeChat · An industry discussion of compute requirements for generating training samples](https://mp.weixin.qq.com/s/0wuOz-00MrCMsfDEYfM62g)\n1. [AI Weekly, citing The Information · DeepSeek’s plans to pretrain on Ascend 950DT](https://aiweekly.co/alerts/the-information-deepseek-will-pre-train-on-huawei-ascend-950dt-by-end-of-2026)\n1. [Sohu · Training the next Qwen model on T-Head chips](https://m.sohu.com/a/1103790133_114760)\n1. [NF News · Training ERNIE 5.1 on a Kunlunxin cluster](https://static.nfnews.com/content/202605/13/c12424011.html)\n1. [Epoch AI · Inference costs at a fixed level of capability](https://epoch.ai/publications/the-plunging-price-of-thought)\n1. [tianpan.co · Sampling and selecting among multiple solutions to programming problems](https://tianpan.co/blog/2026/07/02/best-of-n-is-an-architecture-not-a-benchmark-trick)\n",
+  "units": {
+    "ef4b997fe99fcd4f2b515c4c0d06235c9c9ca979827dbcde7ab8eb5688fd52da": {
+      "kind": "title",
+      "source": "从 DeepSeek 和华为的配合，看国产芯片怎么走",
+      "context": "",
+      "translation": "What DeepSeek and Huawei tell us about the future of China’s AI chips",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "27e774fa944e61d07cab71d321d5ee25230d50a721103c6eb46218fc29e2a724": {
+      "kind": "excerpt",
+      "source": "跑同一套 DeepSeek 软件，昇腾 950DT 每秒生成的 token 约为英伟达 Blackwell 的四成。在国内买卡，为什么用昇腾推理反而可能更便宜？从推理走向训练，国产芯片还要过哪些关？",
+      "context": "",
+      "translation": "Running the same DeepSeek software, a Huawei Ascend 950DT generates about 40% as many tokens per second as an NVIDIA Blackwell accelerator. Why might Ascend still cost less per token for a buyer in China? And what will it take for Chinese chips to move from inference to training?",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "9f275acab1f8e13fe444676fa42e3312d48ddc384358ddd0ebf2531d996558a5": {
+      "kind": "tags",
+      "source": "AI @@ Chips @@ Inference",
+      "context": "",
+      "translation": "AI @@ Chips @@ Inference"
+    },
+    "302b6eca1cca23a44e2ce0b745a963473f629efb895865ee6190d3abe29c1368": {
+      "kind": "htmltext",
+      "source": "图 1　DeepInfer 如何处理多轮对话中的新问题",
+      "context": "",
+      "translation": "Figure 1. How DeepInfer handles a follow-up question",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "a034118d401b52e518c5b77552d56a6c482e273d8b88ea813b6db4eea8fc7b06": {
+      "kind": "htmltext",
+      "source": "根据 DeepSeek 公开的部署说明整理。图中序号对应下文五个步骤。",
+      "context": "",
+      "translation": "Based on DeepSeek’s deployment notes. The numbers correspond to the five steps below.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "41a2ab738f9fd6b0bfc7bd7ed5c5ef2a673306c8f6661a80aaebcc25f9dee02e": {
+      "kind": "htmltext",
+      "source": "时间",
+      "context": "",
+      "translation": "Date",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "b6b8fd500c19a94a708260e0ba391a1ce462d5f1affa817c0c9195ea57e24cd1": {
+      "kind": "htmltext",
+      "source": "事件",
+      "context": "",
+      "translation": "Event"
+    },
+    "d195bc9afba9bac84121edd9c68980e83c35ba37db1f3045f74a0ccfcfc44b7b": {
+      "kind": "htmltext",
+      "source": "2026-09-10",
+      "context": "",
+      "translation": "2026-09-10"
+    },
+    "75b4fd5149360983ee46fdc758b78b71f799d376a7b19550219ab65f113cc448": {
+      "kind": "htmltext",
+      "source": "发布 DeepSeek-V4.1-Flash，权重开源",
+      "context": "",
+      "translation": "DeepSeek released V4.1-Flash and made its model weights public.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "39b26d9c3a29072604523256ee39617c9f07752c91e8db5d3cb34221b35d4968": {
+      "kind": "htmltext",
+      "source": "2026-09-30",
+      "context": "",
+      "translation": "2026-09-30"
+    },
+    "a87b526e8f9358ad98edbfdae5944d67203f564dc361012358c6494998728857": {
+      "kind": "htmltext",
+      "source": "放出昇腾版的矩阵乘法、专家通信等算子库，和华为联合定义 128 卡超节点",
+      "context": "",
+      "translation": "DeepSeek released Ascend libraries for operations such as matrix multiplication and communication between experts. It also worked with Huawei to specify a 128-card supernode.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "ac2fb437436dca7ec20274a995f4e9a0e582ec27d9c898acd840d045794ac5a5": {
+      "kind": "htmltext",
+      "source": "2026-10-20",
+      "context": "",
+      "translation": "2026-10-20"
+    },
+    "a34badecd08b3e0d3495e9606d4e43e2e8db146f13ccb23bf3095222857fd9ef": {
+      "kind": "htmltext",
+      "source": "推理引擎 DeepInfer 首次开源",
+      "context": "",
+      "translation": "DeepSeek open-sourced its inference engine, DeepInfer.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "32c656a56147780a9890178de8ab7d0f7517a2e3df289d8ae00d5b854e8f7ef0": {
+      "kind": "htmltext",
+      "source": "2026-12-01",
+      "context": "",
+      "translation": "2026-12-01"
+    },
+    "f47b20097bf45662c2056a514deb8a75170e8574266b49347da86b35f4a380c6": {
+      "kind": "htmltext",
+      "source": "放出在昇腾 950 上服务真实流量的生产代码，公布线上数据",
+      "context": "",
+      "translation": "DeepSeek released the code it uses to serve live traffic on Ascend 950 and published performance data from production.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "5f2b3018ee36136b7804206fa8968ec9b7be40e65d84f74526de85df62d68525": {
+      "kind": "htmltext",
+      "source": "2026-12-14",
+      "context": "",
+      "translation": "2026-12-14"
+    },
+    "2460cefb8f7a32a3027861457013a297f1f6378686e4ed08df43a14632c32ce2": {
+      "kind": "htmltext",
+      "source": "更新日志称 V4.1-Flash 由英伟达和昇腾 950DT 联合训练",
+      "context": "",
+      "translation": "DeepSeek’s release notes said it trained V4.1-Flash using both NVIDIA GPUs and Ascend 950DT accelerators.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "1e09c1cd802dec528ec8971422424b09f67255194bebf7a4d577c08f5578d238": {
+      "kind": "htmltext",
+      "source": "项目",
+      "context": "",
+      "translation": "Specification",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "0c97a9ed879f0b3fda45fdca3182a7f5f6e032acda0408401e19c58b350f96bf": {
+      "kind": "htmltext",
+      "source": "昇腾 950DT",
+      "context": "",
+      "translation": "Ascend 950DT"
+    },
+    "4078b5569a84628b58c31060391607ce5496f68edd5a149fbf58b78ce0f073ef": {
+      "kind": "htmltext",
+      "source": "英伟达 B200",
+      "context": "",
+      "translation": "NVIDIA B200"
+    },
+    "39dd71e7127170bc975ea95f3eb7f599d3e400b6243969704f82a0090a66910f": {
+      "kind": "htmltext",
+      "source": "制造工艺",
+      "context": "",
+      "translation": "Manufacturing process"
+    },
+    "3e03929364d7c8f7fe556b82ecc3b5b88030f6ba910fcfb1b30ff00cc3ec2b55": {
+      "kind": "htmltext",
+      "source": "中芯国际 7 纳米级（业内推测）",
+      "context": "",
+      "translation": "SMIC, 7 nm class (industry estimate)",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "03721ff9bdc8d50dc721a3e875685c42e750cb932c7dbd5b24f93ceddb76fe95": {
+      "kind": "htmltext",
+      "source": "台积电 4 纳米级",
+      "context": "",
+      "translation": "TSMC, 4 nm class",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "107fdce5de26c1c453e552c74b0db2819af9d1be206b62d52628b3a6e02c27f2": {
+      "kind": "htmltext",
+      "source": "HBM 容量",
+      "context": "",
+      "translation": "HBM capacity"
+    },
+    "5a42c8443eb350a6241d02cab18d74759a16bcff0692a89d3c1bee1ed71933bf": {
+      "kind": "htmltext",
+      "source": "144 GB",
+      "context": "",
+      "translation": "144 GB"
+    },
+    "c59917a60220c016b12129d08aea7b0fa7c18f970e84a5b28f590c3679e9d602": {
+      "kind": "htmltext",
+      "source": "180 GB",
+      "context": "",
+      "translation": "180 GB"
+    },
+    "f855ea5f6ef8048120f961ceb9cd6dc4ea0ebad31221e1b2f05efe9785de76ba": {
+      "kind": "htmltext",
+      "source": "HBM 带宽",
+      "context": "",
+      "translation": "HBM bandwidth"
+    },
+    "3b14f3e7755f18331a66d86e4260d3f3ee02dee4ac6eacab8770352412c028c3": {
+      "kind": "htmltext",
+      "source": "4 TB/s",
+      "context": "",
+      "translation": "4 TB/s"
+    },
+    "816ff99014c505e5cb0be177c18304ab6099298b8e37c0c121759baef8df9ee4": {
+      "kind": "htmltext",
+      "source": "最高 8 TB/s",
+      "context": "",
+      "translation": "Up to 8 TB/s"
+    },
+    "ef97ae1cbc8a3f260e7a4ffe4959fd22ce3200df46e88f9ff583ffa32814f86e": {
+      "kind": "htmltext",
+      "source": "指标",
+      "context": "",
+      "translation": "Metric",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "95b8a0b10af0102cc1f3666b4dc99258f04d37f5d2a016853e71b95eac764159": {
+      "kind": "htmltext",
+      "source": "英伟达 Blackwell（SM100）",
+      "context": "",
+      "translation": "NVIDIA Blackwell (SM100)"
+    },
+    "2feb2e3ab21202d14f9d18630969beb346a12fc46c6d8d0c41aa995dff29eeb3": {
+      "kind": "htmltext",
+      "source": "昇腾 / 英伟达",
+      "context": "",
+      "translation": "Ascend / NVIDIA"
+    },
+    "9fd99ede99ced0ba3bbcc687ae64ca1588a301648c389f489026b9a56ca05a01": {
+      "kind": "htmltext",
+      "source": "每张卡每秒写出的 token（解码）",
+      "context": "",
+      "translation": "Output tokens per second per card (decode)",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "e8dbb2841f71408ea3639029aad774f0d73bebdf8176bec00197a652652c61a5": {
+      "kind": "htmltext",
+      "source": "7,409 tok/s",
+      "context": "",
+      "translation": "7,409 tok/s"
+    },
+    "b83bf61686e793fc726835a413a2df0c1cc81a66fc21a953547a258bc3bcbf87": {
+      "kind": "htmltext",
+      "source": "17,840 tok/s",
+      "context": "",
+      "translation": "17,840 tok/s"
+    },
+    "b5bedd68c2bd212a92b866eba0e3f4651f84114d8f4aaf6b41e396339775fb07": {
+      "kind": "htmltext",
+      "source": "42%",
+      "context": "",
+      "translation": "42%"
+    },
+    "6dc5ddfe206f85eecce13d7faacfb246d9284cfaa29c4db30f442d9054a2c6c5": {
+      "kind": "htmltext",
+      "source": "每张卡每秒读完的 token（预填充，不算缓存省下的部分）",
+      "context": "",
+      "translation": "Input tokens per second per card (prefill, excluding cache hits)",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "acc88e49d63e0e5045f267b5b6b9e15873708e60c8d938a4cbd3aaddfce7a048": {
+      "kind": "htmltext",
+      "source": "26,030 tok/s",
+      "context": "",
+      "translation": "26,030 tok/s"
+    },
+    "1e4b87d059c338833c38018ecbd22f0127d07faa7df7d3ddf38f64dd1e586a94": {
+      "kind": "htmltext",
+      "source": "77,740 tok/s",
+      "context": "",
+      "translation": "77,740 tok/s"
+    },
+    "06f15b81d076e478ec9bb9424147274c7de892d310469c4387c45a8ab14da963": {
+      "kind": "htmltext",
+      "source": "33%",
+      "context": "",
+      "translation": "33%"
+    },
+    "67319bb0e7337cb406fedd35528e7fb46171d9b36c7ac0315c659d1708454f4e": {
+      "kind": "htmltext",
+      "source": "用户较少的时段，每张卡每小时收入",
+      "context": "",
+      "translation": "Off-peak revenue per card per hour",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "9a60c427f1475e9db9cc73adc1caaae29d78a69519c02a7e410850b162c7221e": {
+      "kind": "htmltext",
+      "source": "17.6 美元",
+      "context": "",
+      "translation": "$17.60",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "4736cc144060154bd5e2db9dd97d42b05b0199c224faac597e5a2bef453ec33e": {
+      "kind": "htmltext",
+      "source": "47.5 美元",
+      "context": "",
+      "translation": "$47.50",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "1135a951216fc74f65a8128497573a29e45cc8e3c6df928e362b5ae523e891c2": {
+      "kind": "htmltext",
+      "source": "37%",
+      "context": "",
+      "translation": "37%"
+    },
+    "9d4b937e4d671bf22a5eb8e21c2b5ff949abcf6f414ff0a8ea9269e0c4653370": {
+      "kind": "htmltext",
+      "source": "图 2　昇腾 950DT 的推理速度与不同采购方式下的成本比较",
+      "context": "",
+      "translation": "Figure 2. Ascend 950DT performance and the cost of buying or renting hardware",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "772d7667c499c94875d698a46bc8c2a3e40be4e8cd69e0772b2b0df96f769713": {
+      "kind": "htmltext",
+      "source": "速度来自 DeepSeek 公布的线上数据，未经第三方复现。成本为我的估算。",
+      "context": "",
+      "translation": "DeepSeek reported the performance figures from production. They have yet to be independently replicated. The cost estimates are mine.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "62114734faac5c0edcd21e3a50036659013e57cbed8cd971fc431ed814034426": {
+      "kind": "prose",
+      "source": "*个人研究，写于 IOSF Ventures 实习期间。*",
+      "context": "",
+      "translation": "*I wrote this piece during my internship at IOSF Ventures. The analysis is my own.*",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "c3e2f7a704d077aa4be32c3037e5e8edc3c45f8ca0679e3f44d0b6be4c4a5b99": {
+      "kind": "prose",
+      "source": "## 结论",
+      "context": "",
+      "translation": "## Key takeaways",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "c0f649c85182babb1d43468dc5ba15ae2cb23c33946d4153595c40512d3ff7ae": {
+      "kind": "prose",
+      "source": "- DeepSeek 和华为一起设计所代表的国产芯片和国产开源模型的合作是一个开头，不是特例。强卡买不到，政策又在推动国产芯片，其他模型公司也会走上这条路。\n- 这条路会先在推理上跑通，再进入训练。快慢取决于国产卡的产能，以及每张卡的使用效率。\n- 当推理足够便宜，芯片设计、AI for Science 这类任务中的 agent swarming 场景会爆发。",
+      "context": "结论",
+      "translation": "- I expect more Chinese chipmakers and open-source model developers to design their systems together, as Huawei and DeepSeek have done. Other model developers face the same constraints on access to high-end accelerators and the same policy push to use Chinese chips.\n- Inference will come first, followed by training. How quickly that happens depends on how many accelerators China can produce and how efficiently developers use each one.\n- Once inference is cheap enough, I expect agent swarms to take off in chip design and AI for science. In a swarm, multiple agents work on the same problem in parallel.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "6c8ca1150af82144e7a5a6389a0683746020c0a5cf882ecd47c9f331ea58aa30": {
+      "kind": "prose",
+      "source": "## 0. 开头",
+      "context": "",
+      "translation": "## 0. Introduction"
+    },
+    "13687da611e89de048d26044877d50555c8fc98fde1a8206fbee14aa2c43e59f": {
+      "kind": "prose",
+      "source": "2026 年 12 月 1 日，DeepSeek 放出了在华为昇腾 950 上服务真实流量的生产代码，并公布了一组线上数据\\[1\\]。两周后，它又在更新日志里写道，DeepSeek-V4.1-Flash“通过英伟达 GPU 和昇腾 950DT 联合训练”\\[2\\]。",
+      "context": "0. 开头",
+      "translation": "On December 1, 2026, DeepSeek released the production code it uses to serve live requests on Huawei’s Ascend 950, along with performance figures from that deployment\\[1\\]. Two weeks later, its release notes said DeepSeek-V4.1-Flash was “trained using both NVIDIA GPUs and Ascend 950DT accelerators”\\[2\\].",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "ab9cc2cf6e0949db00e6e4b0327827f660624e33fea092f4904c78b27db08db9": {
+      "kind": "prose",
+      "source": "一家头部模型公司，把自己在国产芯片上的推理代码和数据公开出来，这在国内还很少见。所以我想借这件事回答两个问题：DeepSeek 和华为在合作上的具体关系？这层关系能说明国产芯片和国产模型接下来怎么走？",
+      "context": "0. 开头",
+      "translation": "Few leading AI labs in China have made both their inference code and their production data for Chinese chips public. That makes DeepSeek a useful case for two questions. What exactly did DeepSeek and Huawei build together? And what does their partnership tell us about where China’s chips and models are headed?",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "d26ee7ca2d2e7e5fa2ed287a989a9b5efeaa955e5ef139e80c6aaca53f17a369": {
+      "kind": "prose",
+      "source": "我从这三步来看：起点是买不到英伟达卡，只能试华为；路径是先在推理上跑通，再进入训练，速度由产能和效率决定；走得越深，模型和芯片就越需要一起设计。",
+      "context": "0. 开头",
+      "translation": "I see three stages. Limited access to NVIDIA hardware forced DeepSeek to try Huawei’s chips. The first task was to get inference working, then to move into training at a pace set by chip supply and utilization. As that work progresses, the model and the hardware increasingly need to be designed together.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "02ef27924f6ef5ccaca73dedf3db98b794c46047f88f3efdf53fb4c7ad2e50f6": {
+      "kind": "prose",
+      "source": "## 1. DeepSeek 和华为做了什么",
+      "context": "",
+      "translation": "## 1. What DeepSeek and Huawei built together",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "2280db6a85252dc9ded505f6003450d37911323c51be78d39ad60bf8af2029ad": {
+      "kind": "prose",
+      "source": "一句话概括：华为出芯片和底层软件，DeepSeek 写出让芯片真正跑起来的软件，两家还一起设计了卡与卡怎么连的协议和方法。",
+      "context": "1. DeepSeek 和华为做了什么",
+      "translation": "Huawei supplies the chips and the low-level software. DeepSeek writes the software that makes efficient use of the chips. Together, they also designed the protocols and connections that let the cards exchange data.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "d4553ce60d26add110c75f743979a5ed3ccc90033a43332098acfed3ae64bfc5": {
+      "kind": "prose",
+      "source": "### 1.1 几个基本概念",
+      "context": "1. DeepSeek 和华为做了什么",
+      "translation": "### 1.1 A few key terms",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "ef1152118114df25b5e2729f7e3593f8ab78f1cf11aff81222b0c412db56445b": {
+      "kind": "prose",
+      "source": "- **token**：模型读写文字的基本单位，一个 token 大约是一到两个汉字。AI 服务按 token 收费，成本也按 token 算。\n- **算子**：模型的计算可以拆成一个个基本动作，比如矩阵相乘、挑出最大的几个数。每个动作对应一段直接跑在芯片上的小程序，就是算子。算子写得好不好，决定了芯片的算力能用掉多少。\n- **预填充与解码**：模型回答问题分两步，先一口气读完问题和上下文（预填充），再一个字一个字写答案（解码）。\n- **MoE（混合专家）**：模型像一个有几十位厨师的大厨房，每道菜只叫其中几位。参数是模型里存着的数字，可以看成模型学到的知识。DeepSeek-V4.1-Flash 总共有 5,520 亿个参数，读题时每个 token 只用到其中约 80 亿个，写答案时约 160 亿个，所以算得快\\[3\\]。",
+      "context": "1. DeepSeek 和华为做了什么 › 1.1 几个基本概念",
+      "translation": "- **Token.** A model reads and writes text in units called tokens. One token roughly corresponds to one or two Chinese characters. AI providers measure both price and cost per token.\n- **Operator.** A model’s calculations break down into operations such as multiplying matrices or selecting the largest values in a set. Each operation has a small program that runs on the chip. How well it is written determines how much of the chip’s computing power the model can use.\n- **Prefill and decode.** The model first processes the question and its context together (prefill). It then generates the answer one token at a time (decode).\n- **Mixture of experts (MoE).** Imagine a kitchen with dozens of chefs. Each dish needs only a few of them. A model’s parameters are the numbers that encode what it has learned. DeepSeek-V4.1-Flash has 552 billion parameters but activates only about 8 billion per token during prefill and 16 billion during decoding. That saves computation\\[3\\].",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "6855420264150a6a51d44635f1447749967cd90692a5db05f873c1692d8c7993": {
+      "kind": "prose",
+      "source": "### 1.2 两家怎么分工",
+      "context": "1. DeepSeek 和华为做了什么",
+      "translation": "### 1.2 How the two companies divide the work",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "bd28232cc991cf37d07bb377a35b3ea1bbe6ae48725eb222ae7186938968504f": {
+      "kind": "prose",
+      "source": "可以这样理解：华为提供昇腾 950 芯片和它的底层软件 CANN，相当于发动机和说明书；DeepSeek 在上面写了一整套高效的算子，再用**==red|推理引擎 DeepInfer==**把它们串成一个能接真实流量的服务，相当于把发动机装成一辆能上路的车。推理引擎就是接收用户的问题、安排每张卡算什么、再把答案送回去的那套软件。两家还一起定义了 128 卡的超节点。超节点就是用专用的高速线路把 128 张卡连在一起，卡之间传数据比普通联网快得多，可以像一台大机器那样一起算\\[4\\]。",
+      "context": "1. DeepSeek 和华为做了什么 › 1.2 两家怎么分工",
+      "translation": "Think of Huawei’s Ascend 950 chip and its low-level software, CANN, as an engine and its manual. DeepSeek built a set of efficient operators on top of CANN. It uses its **==red|DeepInfer inference engine==** to turn those components into a service that handles live traffic. That’s the equivalent of building a roadworthy car around the engine. DeepInfer takes a user’s question, assigns work to each card and sends the answer back. The two companies also designed a 128-card supernode. Dedicated high-speed links move data between the cards much faster than a conventional network, so they can work like one large machine\\[4\\].",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "8e24e4430bc810104b55e998d9c80b6f0a7b42bc478cff8e4ac648bf62d3459f": {
+      "kind": "prose",
+      "source": "DeepInfer 做的事，可以对着下面这张图走一遍。假设你已经和 DeepSeek 聊了很久，现在又发了一个新问题。按 DeepSeek 公开的部署说明\\[6\\]，这个问题在后台会经过五步，图里的圆圈数字就是这五步。",
+      "context": "1. DeepSeek 和华为做了什么 › 1.2 两家怎么分工",
+      "translation": "Imagine you’ve been chatting with DeepSeek for a while and you ask a follow-up question. The numbered circles in the diagram trace the five steps behind the scenes, based on DeepSeek’s deployment notes\\[6\\].",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "6acb52db01aa90132a0dcc34855030be487d9f42faee38ae1bf92ef8cad89f99": {
+      "kind": "prose",
+      "source": "- **① 先查读过没有（看上方的入口和绿色的缓存）。** 你之前的聊天记录，上一轮已经读过，读的结果存在绿色的缓存里。所以这一轮直接取回，只补读最后一小段和新问题。DeepSeek 公布的 12 月 1 日线上数据里，缓存命中率是 97.2%\\[1\\]。也就是说，绝大部分输入内容都能直接从缓存取回，不用重算。每轮写完，新内容也会存回缓存，就是图右侧那条虚线。\n- **② 读题（看左下角的蓝色区域）。** 没读过的部分，交给一批普通的 AI 服务器，每台 8 张卡。它们只管读题，读完就把结果交给右边。\n- **③ 写答案（看右下角的橙色区域）。** 答案要一个字一个字往外写，这一步交给超节点，也就是 64 到 128 张用高速线路连在一起的卡。读和写分给两批机器，是因为读题主要看芯片算得多快，写答案主要看数据搬得多快。放在一起，会互相拖慢。\n- **④ 专家忙了就多复制一份（看两个区域底部的橙色条）。** 这一步不是排在第三步后面，而是在读题和写答案的机器里一直在做。MoE 模型里每个字只叫几位“专家”，热门话题会让某几位专家爆单。系统就定期把最忙的专家复制到别的卡上，几张卡一起接单，免得请求排长队。\n- **⑤ 先猜后验（看橙色区域里的小循环）。** 写答案时，先快速猜出后面几个字，再让模型一次检查，收下猜对的，接着猜，一直转到写完。猜对一次，就能一次收下好几个字，不用一个字一个字等。",
+      "context": "1. DeepSeek 和华为做了什么 › 1.2 两家怎么分工",
+      "translation": "- **① Check the cache.** Start at the top of the diagram. DeepInfer has already processed the earlier conversation and stored the results in the green cache. Now it retrieves them and reads only the tail end of the conversation and your new question. DeepSeek reported a 97.2% cache hit rate on December 1\\[1\\]. That means it could reuse almost all of the input without recomputing it. After each reply, the new material goes back into the cache along the dashed line on the right.\n- **② Read the prompt.** The blue area at the bottom left shows standard AI servers with eight accelerators each. They process only the uncached input and pass the results to the machines on the right.\n- **③ Generate the answer.** The orange area at the bottom right shows a supernode of 64 to 128 accelerators connected by high-speed links. It writes the answer one token at a time. Prefill depends mainly on compute speed, while decoding depends largely on how fast the system can move data. Running both on the same machines would slow them down.\n- **④ Replicate the busiest experts.** The orange bars at the bottom of both areas show a process that runs continuously during both prefill and decoding. Each token in an MoE model uses just a few experts. Popular topics can overload some of them, so the system periodically copies those experts to other cards. More cards can then share the work, keeping queues short.\n- **⑤ Draft and verify.** Follow the small loop in the orange area. The system quickly predicts a few tokens, then has the model check them in a single pass. It accepts the correct predictions and repeats the process until the answer is complete. Each successful pass can generate several tokens at once.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "8e2cab79e43320b1888f1d9c0660aea5165ad60ac31b334268d1b40de240fa95": {
+      "kind": "prose",
+      "source": "***五步加起来，省下的都是卡的时间：同样多的卡，每小时能答更多问题，每个 token 就更便宜。这对华为尤其关键：==red|昇腾单卡比英伟达慢，DeepSeek 用软件把每张卡用得更满，昇腾才能在真实流量下用得起来==。***",
+      "context": "1. DeepSeek 和华为做了什么 › 1.2 两家怎么分工",
+      "translation": "***All five steps save accelerator time. The same number of cards can answer more questions per hour, bringing down the cost per token. This matters especially for Huawei. ==red|Each Ascend card is slower than its NVIDIA counterpart. DeepSeek’s software gets enough out of each card to make Ascend viable for live traffic==.***",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "16276f7a5a22b4f90cff1630560b05b9caf342b9e79cf705c9657b481e7f15de": {
+      "kind": "prose",
+      "source": "过去，华为的底层软件 CANN 不好上手，连华为自己的研究员都说它难用、不稳定；百度、腾讯这样的大客户把代码从英伟达迁过来，要华为派工程师团队帮忙。DeepSeek 公开的不是改过的 CANN，而是搭在 CANN 上面的一层现成组件，比如算矩阵乘法、在卡之间传数据的程序库。这两个库的用法和 DeepSeek 的英伟达版基本一样\\[5\\]。已经在用它们的开发者，换到昇腾时要改的代码会少很多。其他人也能从公开的代码里学到怎样把昇腾用得更充分。",
+      "context": "1. DeepSeek 和华为做了什么 › 1.2 两家怎么分工",
+      "translation": "Even Huawei’s own researchers used to describe CANN as difficult to use and unstable. When major customers such as Baidu and Tencent moved their code from NVIDIA hardware, Huawei had to send teams of engineers to help. DeepSeek released a set of ready-to-use components that run on top of CANN, leaving CANN itself unchanged. Its libraries for matrix multiplication and data transfers between cards work much like their NVIDIA counterparts\\[5\\]. Developers who already use those libraries can switch to Ascend with fewer code changes. Others can study the code to learn how to get more out of the chips.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "a3edd2a735abb9281a35a95de30110cabdd6da309f417c2e0393bb0a2846ffea": {
+      "kind": "prose",
+      "source": "## 2. 起点：买不到海外的先进芯片，被迫尝试国产芯片",
+      "context": "",
+      "translation": "## 2. Why Chinese model developers turned to local chips",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "66f90194bdeb9c296a254c23479114be51aa42e89b5c28bec5eb7117f7820169": {
+      "kind": "prose",
+      "source": "### 2.1 封锁：英伟达的好卡进不来",
+      "context": "2. 起点：买不到海外的先进芯片，被迫尝试国产芯片",
+      "translation": "### 2.1 Restrictions on access to NVIDIA’s fastest GPUs",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "e115efc9b003fc1a8fad72baff350d99fbdc402b4894e855567400530aff4cfd": {
+      "kind": "prose",
+      "source": "美国不让英伟达最先进的卡卖到中国，能卖的 H200 也要逐案审批\\[7\\]，又没有批准大规模进口 H200\\[8\\]。所以国产卡成了唯一能扩大的选项，2026 年上半年已占国内 AI 加速卡出货的一半以上\\[9\\]。",
+      "context": "2. 起点：买不到海外的先进芯片，被迫尝试国产芯片 › 2.1 封锁：英伟达的好卡进不来",
+      "translation": "The U.S. bars NVIDIA from selling its most advanced GPUs to China. Even sales of the H200 require case-by-case approval\\[7\\], and large-scale imports of the H200 have yet to be approved\\[8\\]. That leaves Chinese-made accelerators as the only option that can scale. They already accounted for more than half of AI accelerator shipments in China in the first half of 2026\\[9\\].",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "fa64ac9756fe9afd2b62fb2265e8b8312b0d964c4f1129a7353808686e9e69b6": {
+      "kind": "prose",
+      "source": "### 2.2 硬件：单卡更慢，能造的也更少",
+      "context": "2. 起点：买不到海外的先进芯片，被迫尝试国产芯片",
+      "translation": "### 2.2 Slower chips and limited supply",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "a3eadb7d0b1ea200fa8d4dd229743741544b4597dc20ec0d3738252fe9e23561": {
+      "kind": "prose",
+      "source": "下面拿华为最新的昇腾 950DT 和英伟达的 B200 比一比。",
+      "context": "2. 起点：买不到海外的先进芯片，被迫尝试国产芯片 › 2.2 硬件：单卡更慢，能造的也更少",
+      "translation": "Let’s compare Huawei’s latest Ascend 950DT with NVIDIA’s B200."
+    },
+    "c04b216ee406f4fc7c35613eafd23f0d3419fc39b13e197c9819f50ea87e6561": {
+      "kind": "prose",
+      "source": "数据来自[华为 2025 年全联接大会](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech)、英伟达[官网](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/)和 [HGX 文档](https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components.html)。",
+      "context": "2. 起点：买不到海外的先进芯片，被迫尝试国产芯片 › 2.2 硬件：单卡更慢，能造的也更少",
+      "translation": "The figures come from [Huawei Connect 2025](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech), [NVIDIA’s website](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/) and the [HGX documentation](https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components.html).",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "3647a5c6e3f786e70ccaf20e6d7c043f4e771fe46f7ed7dfdc6d14514fb2e02a": {
+      "kind": "prose",
+      "source": "- **工艺：同样大小的芯片，装的晶体管更少。** 工艺越精细，同样面积放的晶体管越多，算得越快也越省电。英伟达用的是台积电 4 纳米级工艺[（官网）](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/)。华为没有公开 950 的工艺，业内推测是中芯国际 7 纳米级的改进版[（Tech Insider）](https://tech-insider.org/huawei-ascend-950pr-ai-chip-nvidia-china-2026)。中芯国际买不到最先进的光刻机，只能用老设备多次曝光，良率和成本都要吃亏[（TechInsights）](https://library.techinsights.com/public/hg-content/b4ae2a5f-6848-45bc-b123-33224ab4ed8b?anchor=Implications%20for%20China's%20Equipment%20Market)。12 月 21 日美国国会通过的 S.6088 法案，还会收紧对中国出口造芯片的设备，影响 2027 年下半年以后的产能\\[10\\]。\n- **HBM：数据搬得只有一半快。** HBM 是贴在芯片旁边的高速内存，模型参数存在里面。写答案时要不停地把参数搬进芯片，所以 HBM 的带宽决定写得多快。950DT 的带宽只有 B200 的一半，这是 DeepSeek 实测中昇腾写答案只有英伟达 42% 速度的重要原因之一\\[1\\]。国产 HBM 也难造：据[路透社](https://thenextweb.com/news/cxmt-hbm3e-ai-memory-low-yields-reuters)，长鑫存储 HBM3E 的良率只有 20% 到 30%，SK 海力士约 70%。\n- **良率：每造 10 颗，能用的只有 4 颗多。** 良率是造出来的芯片里能用的比例。[摩根士丹利估计](https://apac.entrepreneur.com/technology/huawei-targets-over-2-mn-ai-chips-in-2027-but-memory-shortage-threatens-goal-sources-say)，中芯国际造大尺寸 AI 芯片的良率超过 40%。良率低，成本就高，能交付的也少。\n- **封装：差在规模，暂时不是瓶颈。** 封装是把计算芯片和 HBM 拼到同一块基板上。国内这类先进封装的产能，[有分析估计](https://quorsio.com/research/ai-packaging-capacity-2027)到 2026 年底一年约 21 万片晶圆，不到台积电两个月的量[（Counterpoint）](https://counterpointresearch.com/en/reports/Foundry-Monthly-Intelligence-Report-June-2026)。但同一分析认为，这已够封装 2027 年的国产 AI 芯片。这个估计只有一个来源。",
+      "context": "2. 起点：买不到海外的先进芯片，被迫尝试国产芯片 › 2.2 硬件：单卡更慢，能造的也更少",
+      "translation": "- **Manufacturing process.** Fewer transistors fit on an Ascend chip of a given size. A finer process can fit more transistors into the same area, increasing speed and reducing power consumption. [NVIDIA](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/) uses TSMC’s 4 nm-class process. Huawei hasn’t disclosed which process it uses for the 950. [Industry observers](https://tech-insider.org/huawei-ascend-950pr-ai-chip-nvidia-china-2026) suspect it is an improved version of SMIC’s 7 nm-class process. Without access to the most advanced lithography machines, SMIC must use [multiple exposures on older equipment](https://library.techinsights.com/public/hg-content/b4ae2a5f-6848-45bc-b123-33224ab4ed8b?anchor=Implications%20for%20China's%20Equipment%20Market), which reduces yields and raises costs. S.6088, a bill Congress passed on December 21, would further restrict U.S. exports of chipmaking equipment to China, affecting production capacity from the second half of 2027 onward\\[10\\].\n- **Memory bandwidth.** High-bandwidth memory (HBM) sits alongside the chip and stores the model’s parameters. The chip has to fetch those parameters repeatedly as it generates an answer. The 950DT has half the memory bandwidth of the B200. That helps explain why, in DeepSeek’s measurements, Ascend generated tokens at just 42% of NVIDIA’s rate\\[1\\]. Producing HBM in China is also difficult. [Reuters](https://thenextweb.com/news/cxmt-hbm3e-ai-memory-low-yields-reuters) reported HBM3E yields of just 20% to 30% at CXMT, compared with about 70% at SK hynix.\n- **Manufacturing yield.** Just over four chips out of ten are usable. Yield measures the share of chips that work after fabrication. [Morgan Stanley estimates](https://apac.entrepreneur.com/technology/huawei-targets-over-2-mn-ai-chips-in-2027-but-memory-shortage-threatens-goal-sources-say) that SMIC’s yield on large AI chips exceeds 40%. Lower yields mean higher costs and fewer chips to ship.\n- **Packaging capacity.** Advanced packaging places the compute chip and HBM on a common substrate. [One estimate](https://quorsio.com/research/ai-packaging-capacity-2027) puts China’s annual capacity at about 210,000 wafers by the end of 2026. That’s less than [two months of output at TSMC](https://counterpointresearch.com/en/reports/Foundry-Monthly-Intelligence-Report-June-2026). The same analysis suggests China could still have enough capacity to package its 2027 output of AI chips. That estimate rests on a single source.",
+      "termsHash": "2d4e95ac",
+      "terms": [
+        {
+          "source": "长鑫存储",
+          "target": "CXMT"
+        }
+      ],
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "56297ba6b7f3191ce5030cf4a4493d148c4590e2fba9f7b845461f406e05e804": {
+      "kind": "prose",
+      "source": "四项加起来：昇腾单卡比英伟达慢，能造出来的卡也少。这些是工艺和设备上的差距，短期很难补上。",
+      "context": "2. 起点：买不到海外的先进芯片，被迫尝试国产芯片 › 2.2 硬件：单卡更慢，能造的也更少",
+      "translation": "Taken together, these constraints leave Huawei with fewer cards, each slower than its NVIDIA counterpart. Closing the gap in manufacturing processes and equipment will take time.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "3187a806132ba8fa5983d3bd6657e2de5f7e761a7ed207929ae0f33ca0f2fc57": {
+      "kind": "prose",
+      "source": "### 2.3 软件：卡能用上多少",
+      "context": "2. 起点：买不到海外的先进芯片，被迫尝试国产芯片",
+      "translation": "### 2.3 How much performance can software unlock?",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "13b902685b985434bd58ee39ef62548afe9a1a3f6e388b972ed05ec4bb51d018": {
+      "kind": "prose",
+      "source": "硬件决定一张卡最多能算多快，软件决定实际能用上多少。",
+      "context": "2. 起点：买不到海外的先进芯片，被迫尝试国产芯片 › 2.3 软件：卡能用上多少",
+      "translation": "Hardware sets a card’s peak speed. Software determines how close it gets.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "227a01c7e7e6848b06ce470925a72ad7123f16b67b26e606dc4e7b32764685fc": {
+      "kind": "prose",
+      "source": "- **生态：在上面写代码的人少。** 生态指围绕一种芯片的开发者、工具和现成代码。英伟达的编程平台叫 CUDA，已经积累了近二十年，主流 AI 框架和模型几乎都先在它上面开发。据[与非网](https://m.eefocus.com/article/2124961.html)援引英伟达 2026 财年年报，全球超过 750 万开发者在用 CUDA，华为 CANN 的开发者不到 100 万。清华大学教授武永卫说，中国在生态上至少落后八年。华为自己也有代际断层：从 910 系列到 950，底层软件变化很大，每换一代卡，开发者都要重新适配。\n- **算子：新芯片上要一个个重写。** 在英伟达上，常用的算子都有调好的现成版本，新模型出来，大多能直接跑。换到国产卡，很多算子要针对新芯片重写，还要调到够快。武永卫还提到，新芯片刚发布时，没人在上面写过代码，大模型也帮不上忙，因为它写代码靠的是学人类写过的程序。这正是 DeepSeek 开源昇腾算子库的价值：它替别人先写好了 950 上最常用的一批。\n- **利用效率：卡的算力只用上一小部分。** 算力利用率是卡的理论算力里，真正用在计算上的比例。有[研究团队](https://www.slai.edu.cn/zh-hans/article/554)在 910C 上训练 DeepSeek 的大模型，直接用开源代码时，利用率只有 11.67%。",
+      "context": "2. 起点：买不到海外的先进芯片，被迫尝试国产芯片 › 2.3 软件：卡能用上多少",
+      "translation": "- **Developer ecosystem.** Fewer people write code for Ascend. A chip’s ecosystem includes its developers, their tools and the code they can reuse. NVIDIA has spent nearly two decades building CUDA, the programming platform on which most major AI frameworks and models first take shape. [EEFocus](https://m.eefocus.com/article/2124961.html), citing NVIDIA’s fiscal 2026 annual report, puts the number of CUDA developers worldwide at over 7.5 million. Huawei’s CANN has fewer than 1 million. Tsinghua University professor Wu Yongwei estimates that China’s ecosystem is at least eight years behind. Even within Huawei, the low-level software changed substantially between the 910 and 950 series. Developers have to adapt their code again with each generation.\n- **Operators.** NVIDIA already has optimized versions of common operators, so most new models can run on its hardware out of the box. On Chinese accelerators, developers often have to rewrite operators one at a time and tune each one for speed. Wu also points out that language models learn to code from human-written examples. When a chip is brand new, there are few examples to learn from. That’s why DeepSeek’s open-source operator libraries matter. Developers can start with working versions of the most common operators for Ascend 950.\n- **Compute utilization.** How much of a chip’s theoretical peak performance goes into useful computation? When a [research team](https://www.slai.edu.cn/zh-hans/article/554) trained a DeepSeek model on Ascend 910C cards using the open-source code as written, utilization was just 11.67%.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "8d810d40b1b0bb2cb13ff35da380e652f2ad60e2b46d7de09c76c99295e4b46f": {
+      "kind": "prose",
+      "source": "**==red|所以，硬件差距让昇腾单卡更慢、卡也更少，短期补不上；软件差距让这些卡用不满，却是更有机会先改善的一环：同样的卡，优化后利用率能从 11.67% 提到 34.22%。DeepSeek 和华为的配合，做的正是后一件事。==**",
+      "context": "2. 起点：买不到海外的先进芯片，被迫尝试国产芯片 › 2.3 软件：卡能用上多少",
+      "translation": "**==red|The hardware constraints that make Ascend cards slower and scarcer will take time to address. Software can improve sooner. On the same hardware, optimization raised compute utilization from 11.67% to 34.22%. Getting more out of each card is exactly what DeepSeek and Huawei are working on.==**",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "0c096aca4b6769078e092168a2ffc72d126ad21c8590b03fc705f15994dd2905": {
+      "kind": "prose",
+      "source": "## 3. 路径：先在推理上跑通，再往训练走",
+      "context": "",
+      "translation": "## 3. Inference first, then training",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "cfd1fd095a4087ee9ee144574df6022db07337233b2dd72d5b976886071d10e2": {
+      "kind": "prose",
+      "source": "### 3.1 推理：DeepSeek 跑通了，其他家还没证明",
+      "context": "3. 路径：先在推理上跑通，再往训练走",
+      "translation": "### 3.1 DeepSeek’s inference results and what other labs have yet to show",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "3accd1b61df6567c123f148a67da339965c16053880cf7b90ca9a7fc49824692": {
+      "kind": "prose",
+      "source": "推理上，目前 DeepSeek 公布了同一套软件在两种卡上的线上表现\\[1\\]：",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.1 推理：DeepSeek 跑通了，其他家还没证明",
+      "translation": "DeepSeek published results from running the same inference software on two types of accelerators in production\\[1\\].",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "16223d60a29d04dcf540834d64dd9c6445c19129f9c6bc7f278aece5e7e4ed25": {
+      "kind": "prose",
+      "source": "DeepSeek 没有点名对照的是哪款英伟达卡，媒体根据代号 SM100 判断是 Blackwell 一代，对应 B200、GB200 一类产品。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.1 推理：DeepSeek 跑通了，其他家还没证明",
+      "translation": "DeepSeek didn’t specify which NVIDIA accelerator it used for comparison. Based on the SM100 identifier, reporters placed it in the Blackwell generation, which includes products such as the B200 and GB200.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "26863b4bbd5b4ce0143fc17379c4b69ecfe58b09d4c18a052d95ed2c0078dd20": {
+      "kind": "prose",
+      "source": "先看速度。跑同样的软件，**==red|一张昇腾卡产出的 token，大约只有一张英伟达卡的四成==**。所以昇腾划不划算，要看它的价格能不能低到足以弥补速度上的差距。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.1 推理：DeepSeek 跑通了，其他家还没证明",
+      "translation": "Start with speed. Running the same software, **==red|an Ascend card generates about 40% as many tokens per second as its NVIDIA counterpart==**. For Ascend to be economical, its price has to make up for that difference in throughput.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "9c7b629fa335dce71e86030b909f8f537c50adc299f9f0fcaac928700c8a2da4": {
+      "kind": "prose",
+      "source": "再看价格。在国内，英伟达的 B200 只能通过转口渠道高价买到。和它比，按我的估算，昇腾每个 token 的成本大约便宜三成。如果不买卡而是租卡，按 12 月的租金算，两者差不多\\[11\\]。但如果能按海外原价买到英伟达，昇腾就明显更贵。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.1 推理：DeepSeek 跑通了，其他家还没证明",
+      "translation": "In China, buyers can get NVIDIA’s B200 only through re-export channels, at a steep premium. By my estimate, the cost per token on Ascend is about 30% lower than on a B200 purchased that way. At December rental rates, the two cost about the same per token\\[11\\]. If buyers could get NVIDIA hardware at its regular overseas price, Ascend would be considerably more expensive.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "35ae20a1a2e871d967a16d99a45d3f1c554a5c2ecba310a0a58861feabad2177": {
+      "kind": "prose",
+      "source": "**所以，昇腾现在的成本优势，主要不是因为它自己更强，而是因为英伟达在国内太贵、太难买。**",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.1 推理：DeepSeek 跑通了，其他家还没证明",
+      "translation": "**Ascend’s cost advantage today comes largely from how expensive and hard to find NVIDIA hardware is in China.**",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "03e9c16135cc319de6fe1a1accb9a533ad425772e992166a1ceae49e0527b72e": {
+      "kind": "prose",
+      "source": "反过来看，英伟达高端卡在国内的价格远高于海外。据报道，B300 在国内已经卖到海外价格的四到五倍（[与非网](https://m.eefocus.com/article/2124961.html)）。所以我认为，在国内做推理，国产卡的性价比已经反超；但按海外价格比，差距仍然很大。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.1 推理：DeepSeek 跑通了，其他家还没证明",
+      "translation": "The price gap is substantial. [EEFocus](https://m.eefocus.com/article/2124961.html) reports that the B300 sells in China for four to five times its overseas price. At the prices buyers actually pay in China, I think Chinese accelerators now offer better value for inference. At overseas prices, NVIDIA still has a substantial lead.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "f988d220bcc0864d5a7484f86433414d9f598a5cb30bc16c3091de51b7f822cd": {
+      "kind": "prose",
+      "source": "其他公司也在用国产卡推理。智谱称在 10 万张以上国产卡的集群上搭好了推理服务，并已上线接真实调用\\[12\\]。腾讯称国产卡能高效跑混元\\[13\\]。月之暗面说 Kimi K3.2 Flash 支持华为等国产芯片推理，MiniMax 说 M4 和华为合作提升了推理效率\\[14\\]。但它们都没有公开可以核对的数字。所以目前能说的是：DeepSeek 至少已经在国产芯片上跑通推理，效率过得去；其他家还没有充分证明。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.1 推理：DeepSeek 跑通了，其他家还没证明",
+      "translation": "Other companies also run inference on Chinese chips. Zhipu AI says its service is handling live requests on a cluster of at least 100,000 Chinese accelerators\\[12\\]. Tencent says Hunyuan runs efficiently on Chinese hardware\\[13\\]. Moonshot AI says Kimi K3.2 Flash supports inference on chips from Huawei and other Chinese suppliers. MiniMax says it worked with Huawei to improve inference efficiency for M4\\[14\\]. None of these companies has published figures that would let us check those claims. DeepSeek has shown that Chinese chips can handle inference at reasonable efficiency in production. The others have yet to provide comparable evidence.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "b7ee0a168711ca65f65cb468c2673d24825093aa2519166ccaf3cec3d1a92710": {
+      "kind": "prose",
+      "source": "### 3.2 训练为什么更难",
+      "context": "3. 路径：先在推理上跑通，再往训练走",
+      "translation": "### 3.2 Why training is harder",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "adcc09c91143af50a66d66be341425c9733bb7ab29973018e38605f9fad313b3": {
+      "kind": "prose",
+      "source": "训练比推理难得多。推理时，每个用户的请求各算各的。一台机器坏了，换一台接着算就行。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.2 训练为什么更难",
+      "translation": "Inference requests are largely independent. If a machine fails, another can take over. Training is much harder.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "4094ba81d22079f43c9a82f303fac326fc7e5c19e26511020035c487f8097a85": {
+      "kind": "prose",
+      "source": "训练时，上万张卡要一起算同一个模型，步调必须一致。一张卡慢了，所有卡都得等它。一张卡坏了，可能要退回到上一次存档重新算。所以训练考验的不只是单张卡的速度，还有卡稳不稳、卡之间传数据快不快、调度软件好不好。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.2 训练为什么更难",
+      "translation": "Training a single model can require more than 10,000 accelerators working in sync. One slow card can keep all the others waiting. If a card fails, the entire job may have to resume from the last checkpoint, repeating some of the work. Alongside speed, what matters is how reliable the cards are, how fast they exchange data and how well the software schedules the work.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "315be27b8be2d9c67e6db032f7a9671275e8b8391972c811070c7ea4e1d468b6": {
+      "kind": "prose",
+      "source": "也就是说，推理跑通了，不代表训练也能跑通。讯飞就称，在训练超长文本时，国产卡的效率最差只有 H200 的五分之一左右\\[15\\]。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.2 训练为什么更难",
+      "translation": "Success in inference doesn’t guarantee success in training. When training on very long sequences, iFlytek reported that Chinese accelerators were, at worst, about one-fifth as efficient as the H200\\[15\\].",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "89593b7035dcaabee6e3435f716e4f2a90dadc91c7d90b96c37b631b60b8cacb": {
+      "kind": "prose",
+      "source": "### 3.3 国产卡训练做到了哪一步",
+      "context": "3. 路径：先在推理上跑通，再往训练走",
+      "translation": "### 3.3 How far has training on Chinese chips progressed?",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "a3f9f409b45ce9579127feeab05655b726f461df8d6b540f39abce65393ed65a": {
+      "kind": "prose",
+      "source": "头部模型已经开始用国产卡训练，但关键细节大多没有公开。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.3 国产卡训练做到了哪一步",
+      "translation": "Leading AI labs have started using Chinese accelerators to train their models, though few have disclosed the details.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "a48697143a355cbbfa1aa9b8e727ede198b1e3932fb735d3b97f955784e65eb9": {
+      "kind": "prose",
+      "source": "首先最明确的来自 DeepSeek。12 月 14 日，它说 V4.1-Flash 的训练同时用了英伟达和华为的芯片\\[2\\]。在这之前，华为芯片主要用在它的推理上\\[14\\]。也就是说，==red|DeepSeek 已经从“用华为卡推理”走到了“用华为卡参与训练”==。但它没说华为卡占多少、用了多少张、做的是训练的哪一段。因为如果是后训练和 RL 来说，更加类似于推理的流程，但是如果是基模的 pretrain 阶段就不好说了。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.3 国产卡训练做到了哪一步",
+      "translation": "DeepSeek has provided the clearest evidence. On December 14, it said it had used both NVIDIA and Huawei chips to train V4.1-Flash\\[2\\]. Previously, it had used Huawei chips mainly for inference\\[14\\]. So ==red|DeepSeek now uses Huawei chips for training as well as inference==. It hasn’t said how many it used, what share of the work they handled or which stage of training they contributed to. That distinction matters. Post-training and reinforcement learning (RL) can look a lot like inference. Pretraining a base model is a different proposition.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "261c49d8fd724166016527d50c38b9ab64456f5ff33eca0dba3db78f48d58e32": {
+      "kind": "prose",
+      "source": "第二个例子，是在华为卡上接着微调 DeepSeek 的大模型。一个有华为参与的研究团队，在已经训好的 DeepSeek-V4-Pro 上，把全部参数又训练了一轮，这叫后训练\\[16\\]。据官方说法，他们用了[上千张昇腾 910C](https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-led-team-claims-it-post-trained-deepseeks-1-6-trillion-parameter-models-on-ascend-910c-chips)。这说明 1.6 万亿参数的大模型能在华为卡上做后训练。但这不是从零开始的训练，也不是 DeepSeek 自己做的。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.3 国产卡训练做到了哪一步",
+      "translation": "A second example shows why the training stage matters. A research team that included Huawei took the pretrained DeepSeek-V4-Pro model and fine-tuned all of its parameters\\[16\\]. The team reported using [more than 1,000 Ascend 910C accelerators](https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-led-team-claims-it-post-trained-deepseeks-1-6-trillion-parameter-models-on-ascend-910c-chips). This shows that Huawei hardware can handle post-training for a 1.6-trillion-parameter model. The team didn’t train the model from scratch, and DeepSeek itself didn’t run the experiment.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "a0e7f0a34496ca726dc6cbc8c503ee131f94a6ad70d7b085bea527ef293309b3": {
+      "kind": "prose",
+      "source": "第三个例子是美团。它的 LongCat-2.0 有 1.6 万亿参数，在约 5 万张国产卡上从零训练\\[17\\]。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.3 国产卡训练做到了哪一步",
+      "translation": "The third example is Meituan. It trained LongCat-2.0, a 1.6-trillion-parameter model, from scratch on roughly 50,000 Chinese accelerators\\[17\\].",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "dedcfa58af2e1b9bc749ffc263f402a1ea3fab734077c6fea67d0687aef09eff": {
+      "kind": "prose",
+      "source": "所以目前能说的是：国产卡已经进入头部模型的训练，但还没有哪家头部公司公开说过，主力训练是在华为卡上完成的。还有一点也说不清：没有任何公开数据比较过，同一个模型在国产卡和英伟达上训练各要花多少钱。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.3 国产卡训练做到了哪一步",
+      "translation": "Chinese accelerators are now part of training runs for leading models. But no leading lab has publicly said it used Huawei chips for the bulk of training. A crucial cost comparison is still missing, too. There are no public figures for what it costs to train the same model on Chinese accelerators and on NVIDIA GPUs.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "ed2e05cf641683a6aeddda5856f121753d26cb390471f6edb0273c48bff44664": {
+      "kind": "prose",
+      "source": "我认为，推理和微调已经基本跑通，真正的难点是从零训练基座模型。它要同时做到算力用得满、吞吐高、卡与卡之间的通信不堵。几千亿参数的模型已经能在国产卡上训练，万亿参数以上的模型仍主要靠英伟达。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.3 国产卡训练做到了哪一步",
+      "translation": "In my view, inference and fine-tuning are largely working. The real challenge is training a base model from scratch. That requires high utilization and throughput while keeping communication between cards from slowing the cluster down. Chinese accelerators can already train models with hundreds of billions of parameters. Training models with a trillion parameters or more still relies mainly on NVIDIA.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "75d8e1bc308e5804d584084c06db27db5d44c867e199b9bb889d397bdb5924b6": {
+      "kind": "prose",
+      "source": "### 3.4 速度看产能和效率",
+      "context": "3. 路径：先在推理上跑通，再往训练走",
+      "translation": "### 3.4 What sets the pace of adoption?",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "a7165912bc8c0ac26a7898ca03802fe6f9427c4311f63edb31fb4f571f01f0b9": {
+      "kind": "prose",
+      "source": "训练能走多快，取决于两件事：华为能造出多少卡，这些卡又能用得多充分。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.4 速度看产能和效率",
+      "translation": "How quickly training shifts to Ascend depends on how many cards Huawei can produce and how much work each one can do.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "cbf32b4826a2b6dadb06eeec26c7cfb5c9c073ee6a71b4f4599927584e4f54cf": {
+      "kind": "prose",
+      "source": "- **先看计划。** 华为的徐直军 12 月 11 日说，2026 年昇腾出货已经超过 100 万颗，计划五年内增长到 10 倍\\[14\\]。他还说：“我相信从明年开始，大量模型的训练会构筑在 950DT 超节点上。”但他也承认，这个超节点还在测试，要到年底或明年初才能大规模供货\\[18\\]。\n- 华为的芯片路线图已经排到 2029 年：960DT 在 2027 年一季度，960PR 在三季度，970、980 在 2028 和 2029 年陆续推出\\[19\\]。但超节点落地的规模比当初说的小。据[南方都市报](https://news.qq.com/rain/a/20260522A0B2KM00)报道，华为 2025 年说 950 超节点最多能连 8,192 张卡，现在预计先上市的是 1,024 张卡一组的版本。\n- **再看产能。** 产能卡在 **==red|HBM 和良率==**上。摩根士丹利估计，国产 HBM3E 到 2027 年只够装约 80 万颗芯片\\[20\\]。中芯国际三季度的开工率已经到了 97%，现有产线基本排满\\[14\\]。\n- **所以计划和实际差得很远。** 华为让供应商按 2027 年 200 万颗以上备货，但这只是备货计划，不是实际产量\\[20\\]。而按上面摩根士丹利的估算，国产 HBM 到 2027 年只够装约 80 万颗，不到计划的一半。\n- **再看效率。** 我认为，国产卡从零训练卡在四个地方：集群能力、稳定性、HBM 带宽和底层算子库的覆盖。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.4 速度看产能和效率",
+      "translation": "- **Huawei’s plans.** On December 11, Huawei’s Xu Zhijun said Ascend shipments had already exceeded 1 million chips in 2026. Huawei aims to increase that figure tenfold within five years\\[14\\]. He added, “I believe that starting next year, many models will be trained on 950DT supernodes.” He also acknowledged that the supernode was still in testing. Volume shipments would have to wait until the end of 2026 or early 2027\\[18\\].\n- Huawei’s roadmap calls for the 960DT in the first quarter of 2027 and the 960PR in the third, followed by the 970 in 2028 and the 980 in 2029\\[19\\]. The first supernodes are likely to be smaller than originally announced. According to [Southern Metropolis Daily](https://news.qq.com/rain/a/20260522A0B2KM00), Huawei said in 2025 that a 950 supernode could connect up to 8,192 cards. The first version on the market is now expected to connect 1,024.\n- **Production capacity.** The main constraints are **==red|HBM supply and manufacturing yields==**. Morgan Stanley estimates that China will produce enough HBM3E in 2027 to equip only about 800,000 chips\\[20\\]. SMIC’s capacity utilization reached 97% in the third quarter, leaving little room on existing production lines\\[14\\].\n- **The gap between plans and supply.** Huawei has asked suppliers to prepare for more than 2 million chips in 2027. The figure is a planning target. Actual output remains uncertain\\[20\\]. If Morgan Stanley’s estimate is right, Chinese HBM will cover only about 800,000 chips, less than half the planned volume.\n- **Efficiency.** In my view, four factors constrain training from scratch on Chinese chips. The cluster has to perform well at scale, the cards must run reliably, HBM needs enough bandwidth and the low-level libraries have to support the operations the model uses.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "114e9e71d6bb0516ca720688bee7b478b3d96b8933267dd595335f1be2bfd1ce": {
+      "kind": "prose",
+      "source": "不过，推理跑通对训练（RL post-training）也有直接帮助。训练模型需要大量由模型自己生成的训练样本，而生成样本本身就是推理。有业内讨论称，头部实验室光生成样本就可能用掉几十万张 GPU，这件事不一定需要最先进的训练卡\\[21\\]。所以国产卡在推理上跑通以后，可以先接住训练流程里的这部分工作。这一点来自闭门讨论。",
+      "context": "3. 路径：先在推理上跑通，再往训练走 › 3.4 速度看产能和效率",
+      "translation": "An accelerator that handles inference well can already help with reinforcement learning during post-training. The model needs to generate a large number of training examples for itself. Generating them is an inference task. One estimate from a closed-door industry discussion suggests leading labs may use hundreds of thousands of GPUs for sample generation alone. That work may not require the most advanced training chips\\[21\\]. It’s one part of training that Chinese accelerators could take on early.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "6e1d692e39611a52bf47042fc80a463ee19676886eaa36d7a7fa3dbaf279274d": {
+      "kind": "prose",
+      "source": "## 4. 方向：模型和芯片一起设计",
+      "context": "",
+      "translation": "## 4. Designing chips and models together",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "e860c06fe0ddae6f55cb00b88f5d021ed3a226a30c7a0bee5043fb199c8c29c4": {
+      "kind": "prose",
+      "source": "前面说到，国产卡又少、效率又低。卡越少，每张卡能训出多少就越关键。软件和芯片各做各的，能挖出的效率有限；一起设计，才能把同一张卡用得更满。目前能看到三种做法：",
+      "context": "4. 方向：模型和芯片一起设计",
+      "translation": "When accelerators are scarce and underused, the amount of training each card can handle matters even more. Chipmakers and software teams can only get so far working separately. I see three ways they’re working together to get more out of the same hardware.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "3fd66a22ee5f2d01647026843ba72ead725281822c158e78c4409326eaad6425": {
+      "kind": "prose",
+      "source": "- **模型公司参与定义硬件。** DeepSeek 和华为一起定义 128 卡超节点里卡与卡怎么连\\[4\\]；据 The Information 报道，华为派工程师驻在 DeepSeek 办公室，把 DeepSeek 的反馈带进后续昇腾芯片的设计，比如模型怎么计算、数据怎么在卡之间传\\[22\\]。\n- **芯片方帮模型调优。** 有华为参与的研究团队，在 910C 上给 DeepSeek-V4-Pro 做后训练时做了大量优化。他们把算力利用率从直接用开源代码时的 11.67% 提到 34.22%，大约是原来的三倍\\[16\\]。\n- **自家芯片配自家模型。** 阿里称千问已在平头哥芯片上训练下一代模型\\[23\\]；百度文心 5.1 有一个重要版本在昆仑芯集群上训练\\[24\\]。",
+      "context": "4. 方向：模型和芯片一起设计",
+      "translation": "- **Model developers help design the hardware.** DeepSeek and Huawei worked out how to interconnect the cards in a 128-card supernode\\[4\\]. According to The Information, Huawei stationed engineers at DeepSeek’s offices so that feedback on how the model performs computations and moves data between cards could inform future Ascend designs\\[22\\].\n- **Chipmakers help optimize the model.** Huawei researchers and their collaborators optimized the way DeepSeek-V4-Pro runs on the 910C during post-training. Compute utilization rose from 11.67% with the unmodified open-source code to 34.22%, nearly triple the original level\\[16\\].\n- **Companies pair their own models with their own chips.** Alibaba says its Qwen team is training its next model on T-Head chips\\[23\\]. Baidu trained a major version of ERNIE 5.1 on a cluster of Kunlunxin chips\\[24\\].",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "6da1ca8c8696a7b2feac84f2449a248653900532f0da2f489bac58b4249606f8": {
+      "kind": "prose",
+      "source": "**反方证据：** 公开的跨公司联合设计，目前只有 DeepSeek 和华为这一对。阿里和百度用的是自家芯片，不算跨公司。其他模型公司公开说的，大多只是“支持在华为芯片上推理”，比如 Kimi 和 MiniMax\\[14\\]。所以“一起设计”目前还是个别案例，不是行业的普遍做法。",
+      "context": "4. 方向：模型和芯片一起设计",
+      "translation": "**The evidence against my view.** DeepSeek and Huawei are still the only pair of companies to have disclosed this kind of joint design. Alibaba and Baidu use their own chips. Other model developers have mostly announced support for inference on Huawei hardware, as Kimi and MiniMax have done\\[14\\]. Designing models and chips together across companies is still rare.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "d6de8188739280454e48344e61767dfb81f16324854d2f395f4e230fdc18f0b3": {
+      "kind": "prose",
+      "source": "**但我认为这是一个开头，不是特例。** 第一，英伟达的好卡进不来，国产卡已经占了国内出货的一半以上，其他模型公司迟早也要在国产卡上推理和训练。第二，只做适配不够。国产卡单卡更慢、数量更少，短期补不上，能挖的空间主要在软件。而软件要挖深，离不开芯片方配合：同样是 910C，有华为参与的研究团队优化以后，利用率从 11.67% 提到了 34.22%。第三，迁移到昇腾，模型本身就要改。KV Cache 留多大、专家之间怎么通信、每次激活多少参数，都要配合 HBM 容量、卡间带宽和算子成熟度一起定。分工上，越往底层越靠华为，芯片和基础软件由华为负责；模型专属的算子、专家并行、路由和通信策略，必须由模型公司自己主导。所以只靠华为单方面适配不够，模型公司必须自己下场。",
+      "context": "4. 方向：模型和芯片一起设计",
+      "translation": "**I expect other partnerships to follow.** First, access to NVIDIA’s best hardware is restricted, and Chinese accelerators already account for more than half of shipments in China. Other labs will eventually have to use them for inference and training. Second, simply porting code only goes so far. Chinese chips are slower and harder to produce in volume. Most of the near-term gains will have to come from software, and achieving them takes the chipmaker’s help. On the same 910C hardware, a team working with Huawei raised utilization from 11.67% to 34.22%. Third, moving to Ascend requires changes to the model itself. The size of the key-value (KV) cache, how experts communicate and how many parameters each token activates all depend on HBM capacity, bandwidth between cards and the maturity of the operators. Huawei supplies the chips and low-level software. Model developers have to lead the work on model-specific operators, expert parallelism, routing and communication. Huawei can’t do that for them.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "330454e6e0febbd9d893664541d3bfc9fd626336c84c5c0465ca78c22a10cce7": {
+      "kind": "prose",
+      "source": "各家进度差别很大。DeepSeek 做原生适配最早，算子、通信库和训练框架都对齐了昇腾，还开源了工具链。据 The Information 报道，它计划在 950DT 上做预训练\\[22\\]。我认为它会先在小集群上验证，再逐步放大。MiniMax 推理侧适配得好，但大规模训练经验偏少；智谱和 Kimi 更多停在微调。我也认为，到 2027 年，纯国产集群还替代不了英伟达，训练要走国产卡和英伟达混用的路线。",
+      "context": "4. 方向：模型和芯片一起设计",
+      "translation": "Progress varies widely. DeepSeek was the first to build native support for Ascend into its operators, communication libraries and training framework. It has also open-sourced the toolchain. The Information reports that DeepSeek plans to pretrain on the 950DT\\[22\\]. I expect it to start with small clusters and scale up gradually. MiniMax has made good progress on inference but has less experience with large training runs. Zhipu AI and Kimi have focused mainly on fine-tuning. I doubt that clusters built entirely with Chinese chips will be able to replace NVIDIA hardware in 2027. Training will likely use a mix of Chinese accelerators and NVIDIA GPUs.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "13f507a372872717308e31d35714abc9ac838f3ddb9a54fe73ce9d53b8b3dea9": {
+      "kind": "prose",
+      "source": "## 5. 延伸判断：推理便宜以后，产品敢用 AI",
+      "context": "",
+      "translation": "## 5. What cheaper inference could mean for AI products",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "f037b783b09ec7b862cae37b3092d988c63088a84c6f3b01c553ebcc4f0a90aa": {
+      "kind": "prose",
+      "source": "推理再便宜下去，产品会从“省着用 AI”变成“敢用 AI”，也就是会多探索之前未完成的领域，或者做更多主动的探索。问题是，国产芯片能不能让国内的推理也便宜下来？",
+      "context": "5. 延伸判断：推理便宜以后，产品敢用 AI",
+      "translation": "When inference gets cheaper, product teams can spend less time rationing tokens and more time experimenting. They can put AI to work on tasks they previously left unfinished and let it explore more possibilities on its own. Can Chinese chips bring inference costs down enough for that to happen in China?",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "bc60e09a4823e020601decf41015cf8cf7334d5a7a2b69edc9b516905f049795": {
+      "kind": "prose",
+      "source": "全球的推理成本降得很快。Epoch 统计，要达到同样的能力，成本自 2023 年起每年降到原来的十三分之一左右\\[25\\]。但国内享受不到全部好处：英伟达在国内太贵、太难买，昇腾现在的成本优势也主要来自这一点。所以国内的推理要真正便宜下来，靠的是两件事：国产卡的产量上来，每张卡用得更满。",
+      "context": "5. 延伸判断：推理便宜以后，产品敢用 AI",
+      "translation": "Inference costs are falling fast worldwide. Epoch AI estimates that, since 2023, the cost of achieving a given level of capability has fallen by a factor of about 13 each year\\[25\\]. China captures only part of those savings. NVIDIA hardware is expensive and hard to obtain there, which explains much of Ascend’s current cost advantage. For inference to get substantially cheaper in China, manufacturers will have to produce more accelerators and developers will have to get more out of each one.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "85564f7f1f079f6efd68d1be8729329044f077c63165ed3837c98f494d563067": {
+      "kind": "prose",
+      "source": "今天很多 AI 产品都在帮用户省 token：难题交给贵模型，简单题交给便宜模型。推理足够便宜以后，产品可以换一种做法：让 AI 把同一件事做很多遍，挑最好的结果，或者让多个 AI 讨论和对齐，而且在后台一直做。也就是 agent swarming，和类似 Grok bot 在云端持续运行这两种做法。",
+      "context": "5. 延伸判断：推理便宜以后，产品敢用 AI",
+      "translation": "Many AI products today try to conserve tokens by sending difficult tasks to expensive models and easier ones to cheaper models. With cheap enough inference, a product could run the same task many times and pick the best result. It could also have several agents compare answers and work toward agreement. Teams could deploy agent swarms or keep a bot like Grok running continuously in the cloud.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "7a4877c15a1e5e81bbc731f8b8d959c342a896c9ef150d43df496edf070cd111": {
+      "kind": "prose",
+      "source": "已经有迹象。一个中档开源模型做编程题，只试 1 次能解决 15.9%；试 250 次能解决 56%，超过了当时最强模型只试 1 次的 43%\\[26\\]。所以多花 token，换来的是更好的结果。",
+      "context": "5. 延伸判断：推理便宜以后，产品敢用 AI",
+      "translation": "There are early signs that this works. A midrange open-source model solved 15.9% of a set of programming problems on its first try. With 250 attempts per problem, it solved 56%, beating the 43% that the strongest model at the time achieved in a single attempt\\[26\\]. In this case, spending more tokens bought better results.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "09b34ac020d49659c5a86b9d7249f5a89003eba7d5051cd964aa2ba4f0ca6e46": {
+      "kind": "prose",
+      "source": "边界在前沿任务。芯片设计、AI for Science 这类任务，仍然需要最强的模型和很多个 AI agent 分工协作。但日常任务、普通编程、工具调用、文件处理和调研，以后不必再按难度挑模型。国内什么时候走到这一步，取决于前面说的产能和效率。",
+      "context": "5. 延伸判断：推理便宜以后，产品敢用 AI",
+      "translation": "Frontier tasks such as chip design and AI for science will still require the most capable models and many AI agents working together. For everyday tasks, routine coding, tool use, file processing and research, I expect product teams will no longer need to switch models based on how hard each task is. How soon China gets there depends on how many accelerators it can produce and how efficiently it can use them.",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "cd03800f944b5ffa6f417f4796f235b48f423640f78ddf0a75f97a73f7fc2e34": {
+      "kind": "prose",
+      "source": "## 关键来源",
+      "context": "",
+      "translation": "## Key sources",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "5fe1a306acf79cfd82be18a1da20404929fb2c9f45b4a08ed2bbaf5b89a8cfad": {
+      "kind": "prose",
+      "source": "1. [news.sulat.com · DeepSeek 在昇腾 950 上的推理数据](https://news.sulat.com/2026/12/02/deepseek-ascend-deepinfer/)\n1. [DeepSeek API 更新日志 · V4.1-Flash 联合训练](https://api-docs.deepseek.com/zh-cn/updates)\n1. [DeepSeek · V4.1-Flash 模型发布说明](https://api-docs.deepseek.com/zh-cn/news/news260910)\n1. [华为昇腾 · DeepSeek 与华为联合定义 128 卡超节点](https://www.hiascend.com/activities/dynamic-news/796)\n1. [TechRadar · 华为和 DeepSeek 开源算子库及迁移成本](https://www.techradar.com/pro/huawei-and-deepseek-release-open-source-ai-tools-in-a-bid-to-lower-nvidia-exposure-but-will-programmers-make-the-switch)\n1. [DeepSeek · DeepInfer 推理部署问答](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md)\n1. [美国国会研究处 · 对华先进计算芯片出口管制](https://www.everycrsreport.com/files/2026-12-11_R48642_0e835b076c79911bf65bdb7ddee154b5bac89a82.html)\n1. [bdnews24 · H200 对华出口与进口审批](https://bdnews24.com/business/pyentjtvr9)\n1. [虎嗅 · 2026 年上半年国内 AI 加速卡出货情况](https://www.huxiu.com/article/4917716.html)\n1. [美国政府出版局 · S.6088 法案文本](https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm)\n1. [上海有色网 · 昇腾 950DT 等算力卡的租金](https://news.metal.com/newscontent/6TUEY5STH5RPZG5EZJEV6DCD7VDJ2H7HEED6NEI-smm-computing-power-weekly-950dt-average-price-up-117-910b3-lower-bound-retreats-27)\n1. [IT 之家 · 智谱在国产算力集群上部署推理服务](https://www.ithome.com/1/003/705.htm)\n1. [腾讯 · 2026 年第三季度业绩会记录](https://www.roic.ai/quote/HKEX-700/transcripts/2026-year/3-quarter)\n1. [IT 之家 · 国产芯片供给与大模型适配进展](https://www.ithome.com/1/049/101.htm)\n1. [Pandaily · 科大讯飞在国产算力上的训练效率](https://pandaily.com/iflytek-domestic-compute-engineering-path-aug2026)\n1. [slai.edu.cn · 昇腾 910C 上的 DeepSeek-V4-Pro 后训练优化](https://www.slai.edu.cn/zh-hans/article/554)\n1. [美团技术团队 · LongCat-2.0 训练实践](https://tech.meituan.com/2026/06/30/LongCat2.0.html)\n1. [界面新闻 · 华为昇腾 950DT 超节点供货进度](https://m.jiemian.com/article/15163143.html)\n1. [华为全联接大会 · 昇腾芯片路线图](https://www.huawei.com/cn/news/2026/9/hc-wang-keynote)\n1. [Entrepreneur · 华为 2027 年芯片出货目标与 HBM 供应](https://apac.entrepreneur.com/technology/huawei-targets-over-2-mn-ai-chips-in-2027-but-memory-shortage-threatens-goal-sources-say)\n1. [微信公众号 · 关于训练样本生成所需算力的业内讨论](https://mp.weixin.qq.com/s/0wuOz-00MrCMsfDEYfM62g)\n1. [AI Weekly 转述 The Information · DeepSeek 在昇腾 950DT 上的预训练计划](https://aiweekly.co/alerts/the-information-deepseek-will-pre-train-on-huawei-ascend-950dt-by-end-of-2026)",
+      "context": "关键来源",
+      "translation": "1. [news.sulat.com · DeepSeek’s inference results on Ascend 950](https://news.sulat.com/2026/12/02/deepseek-ascend-deepinfer/)\n1. [DeepSeek API release notes · Training V4.1-Flash on two types of accelerators](https://api-docs.deepseek.com/zh-cn/updates)\n1. [DeepSeek · V4.1-Flash release announcement](https://api-docs.deepseek.com/zh-cn/news/news260910)\n1. [Huawei Ascend · The 128-card supernode designed with DeepSeek](https://www.hiascend.com/activities/dynamic-news/796)\n1. [TechRadar · Open-source libraries for Ascend and the cost of switching](https://www.techradar.com/pro/huawei-and-deepseek-release-open-source-ai-tools-in-a-bid-to-lower-nvidia-exposure-but-will-programmers-make-the-switch)\n1. [DeepSeek · DeepInfer deployment FAQ](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md)\n1. [U.S. Congressional Research Service · Export controls on advanced computing chips for China](https://www.everycrsreport.com/files/2026-12-11_R48642_0e835b076c79911bf65bdb7ddee154b5bac89a82.html)\n1. [bdnews24 · Approvals for H200 shipments to China](https://bdnews24.com/business/pyentjtvr9)\n1. [Huxiu · Chinese AI accelerator shipments in the first half of 2026](https://www.huxiu.com/article/4917716.html)\n1. [U.S. Government Publishing Office · Text of S.6088](https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm)\n1. [Shanghai Metals Market · Rental rates for Ascend 950DT and other accelerators](https://news.metal.com/newscontent/6TUEY5STH5RPZG5EZJEV6DCD7VDJ2H7HEED6NEI-smm-computing-power-weekly-950dt-average-price-up-117-910b3-lower-bound-retreats-27)\n1. [IT Home · Zhipu AI’s inference service on Chinese accelerators](https://www.ithome.com/1/003/705.htm)\n1. [Tencent · Q3 2026 earnings call transcript](https://www.roic.ai/quote/HKEX-700/transcripts/2026-year/3-quarter)\n1. [IT Home · Chinese chip supply and support for large language models](https://www.ithome.com/1/049/101.htm)\n1. [Pandaily · iFlytek’s training efficiency on Chinese hardware](https://pandaily.com/iflytek-domestic-compute-engineering-path-aug2026)\n1. [slai.edu.cn · Optimizing DeepSeek-V4-Pro post-training on Ascend 910C](https://www.slai.edu.cn/zh-hans/article/554)\n1. [Meituan Engineering · Training LongCat-2.0](https://tech.meituan.com/2026/06/30/LongCat2.0.html)\n1. [Jiemian News · Availability of Huawei’s Ascend 950DT supernodes](https://m.jiemian.com/article/15163143.html)\n1. [Huawei Connect · Ascend chip roadmap](https://www.huawei.com/cn/news/2026/9/hc-wang-keynote)\n1. [Entrepreneur · Huawei’s 2027 shipment target and HBM supply](https://apac.entrepreneur.com/technology/huawei-targets-over-2-mn-ai-chips-in-2027-but-memory-shortage-threatens-goal-sources-say)\n1. [WeChat · An industry discussion of compute requirements for generating training samples](https://mp.weixin.qq.com/s/0wuOz-00MrCMsfDEYfM62g)\n1. [AI Weekly, citing The Information · DeepSeek’s plans to pretrain on Ascend 950DT](https://aiweekly.co/alerts/the-information-deepseek-will-pre-train-on-huawei-ascend-950dt-by-end-of-2026)",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    },
+    "fb8c7d30f491ee284f6a667b16ce7c22b568cacb99f36dcd8af2f22603998ef8": {
+      "kind": "prose",
+      "source": "1. [搜狐 · 千问在平头哥芯片上训练下一代模型](https://m.sohu.com/a/1103790133_114760)\n1. [南方新闻 · 文心 5.1 在昆仑芯集群上的训练](https://static.nfnews.com/content/202605/13/c12424011.html)\n1. [Epoch AI · 同等能力下的推理成本变化](https://epoch.ai/publications/the-plunging-price-of-thought)\n1. [tianpan.co · 编程任务中多次采样与择优的效果](https://tianpan.co/blog/2026/07/02/best-of-n-is-an-architecture-not-a-benchmark-trick)",
+      "context": "关键来源",
+      "translation": "1. [Sohu · Training the next Qwen model on T-Head chips](https://m.sohu.com/a/1103790133_114760)\n1. [NF News · Training ERNIE 5.1 on a Kunlunxin cluster](https://static.nfnews.com/content/202605/13/c12424011.html)\n1. [Epoch AI · Inference costs at a fixed level of capability](https://epoch.ai/publications/the-plunging-price-of-thought)\n1. [tianpan.co · Sampling and selecting among multiple solutions to programming problems](https://tianpan.co/blog/2026/07/02/best-of-n-is-an-architecture-not-a-benchmark-trick)",
+      "origin": "Codex (bilingual review of Hy-MT2 translation)"
+    }
+  }
+}
