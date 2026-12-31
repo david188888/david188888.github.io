@@ -62,6 +62,19 @@ describe("EditorialMasthead", () => {
     expect(html).toContain('aria-expanded="false"');
   });
 
+  it.each([
+    ["zh", "中文", "English", "/en/", "en"],
+    ["en", "English", "中文", "/", "zh-CN"],
+  ] as const)("shows the current %s language and keeps the alternate link in a closed picker", (locale, label, alternate, href, lang) => {
+    const html = renderToStaticMarkup(<EditorialMasthead locale={locale} />);
+    const trigger = html.split('class="language-toggle"')[1].split("</button>")[0];
+    expect(trigger).toContain('aria-controls="language-options" aria-expanded="false"');
+    expect(trigger).toContain(`</svg>${label}<svg`);
+    expect(html).toContain('id="language-options" class="language-options" hidden=""');
+    expect(html).toContain(`aria-pressed="true">${label}`);
+    expect(html).toContain(`href="${href}" class="masthead-lang" hrefLang="${lang}" lang="${lang}">${alternate}</a>`);
+  });
+
   it("renders only localized light and dark theme controls", () => {
     const html = renderToStaticMarkup(<EditorialMasthead locale="zh" />);
 

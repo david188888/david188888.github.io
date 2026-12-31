@@ -122,6 +122,27 @@ html[data-ed-theme="dark"] body:has(.ed-root) { background: #17191c; }
   width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.6;
   fill: none; stroke-linecap: round; stroke-linejoin: round;
 }
+.ed-root .language-picker { position: relative; }
+.ed-root .language-picker::before {
+  content: ""; position: absolute; top: 50%; right: calc(100% + 18px);
+  height: 18px; transform: translateY(-50%); border-left: 1px solid var(--ed-line);
+}
+.ed-root .masthead .language-toggle { display: flex; align-items: center; width: auto; gap: 7px; }
+.ed-root .masthead .language-chevron { width: 12px; height: 12px; stroke-width: 1.2; }
+.ed-root .language-toggle[aria-expanded="true"] { color: var(--ed-accent-text); }
+.ed-root .language-toggle[aria-expanded="true"] .language-chevron { transform: rotate(180deg); }
+.ed-root .language-options {
+  position: absolute; top: 100%; right: -12px; z-index: 10;
+  min-width: 128px; padding: 4px;
+  background: var(--ed-bg); border: 1px solid var(--ed-line); border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+}
+.ed-root .language-options :is(a, button) {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding-inline: 12px; border-radius: 4px; outline-offset: -2px;
+}
+.ed-root .language-options button { color: var(--ed-accent-text); font-weight: 550; }
+.ed-root .language-options :is(a, button):is(:hover, :focus-visible) { background: var(--ed-wash); }
 .ed-root .masthead .menu-toggle, .ed-root .to-light,
 html[data-ed-theme="dark"] .ed-root .to-dark { display: none; }
 html[data-ed-theme="dark"] .ed-root .to-light { display: block; }
@@ -129,10 +150,12 @@ html[data-ed-theme="dark"] .ed-root .to-light { display: block; }
   .ed-root .masthead { gap: 22px; font-size: .825rem; }
   .ed-root .masthead-nav { gap: 20px; }
   .ed-root .masthead-tools { gap: 14px; }
+  .ed-root .language-picker::before { right: calc(100% + 11px); }
 }
 @media (max-width: 850px) {
   .ed-root .masthead { height: 65px; gap: 12px; }
   .ed-root .masthead-tools { gap: 12px; }
+  .ed-root .language-picker::before { display: none; }
   .ed-root .masthead .menu-toggle { display: grid; order: 3; margin-inline: -6px -8px; }
   .ed-root .masthead-nav {
     position: absolute; right: 0; top: calc(100% - 5px); z-index: 10;
